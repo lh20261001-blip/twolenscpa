@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30초 자가진단 · 3영업일 사전접수 | TwoLens CPA</title>
+  <meta name="description" content="실시간 채팅 대신 담당 파트너가 직접 검토합니다. 3트랙 30초 자가진단과 핵심 서류 1부 비동기 사전접수 창구.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">TWOLENS<span class="brand-dot">.</span></span>
+        <span class="brand-sub">ACCOUNTING · TAX · IT ADVISORY</span>
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-label="메뉴 열기">메뉴</button>
+      <nav id="mainNav" class="main-nav">
+        <a href="index.html">홈</a>
+        <a href="services.html">업무 영역</a>
+        <a href="track-record.html">익명 실적</a>
+        <a href="partners.html">파트너 · 제휴</a>
+        <a href="insights.html">실무 가이드 · 블로그</a>
+        <a href="diagnose.html" class="nav-cta">사전진단 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span>&gt;</span>3영업일 사전진단
+      </nav>
+    </div>
+
+    <section class="section section-tight">
+      <div class="container">
+        <span class="eyebrow">30초 자가진단 · 비동기 사전접수</span>
+        <h1>서류를 다 모으기 전에,<br>핵심 1부로 3영업일 안에 방향부터 확인하세요<span class="accent-dot">.</span></h1>
+        <p class="lead">
+          파트너 2인이 직접 검토하기 위해 실시간 채팅을 운영하지 않습니다.
+          아래에서 해당 트랙을 고르고 체크리스트를 점검한 뒤 접수해 주시면, 3영업일 안에 검토 의견을 회신드립니다.
+        </p>
+
+        <div class="notice-bar">
+          <strong>안내 사항:</strong> 단순 월 세무기장 견적이나 소액 종합소득세 단순 신고는 수행하지 않습니다.
+          접수된 기관명과 자료는 사전 비밀유지 원칙에 따라 담당 파트너 외 외부로 공유하지 않습니다.
+        </div>
+
+        <h2 style="font-size:1.25rem;">1단계 · 대상 트랙 선택</h2>
+        <div class="track-tabs" role="tablist" aria-label="대상 트랙 선택">
+          <button type="button" class="track-tab active" data-track-tab="enterprise">
+            <strong>트랙 A · 법인 · 병원 · 대학 · 교구 · M&amp;A</strong>
+            <span>보유세 · 법인세 · 부가세 · IT감사 · KISA · K-IFRS 18 · 승계/매각</span>
+          </button>
+          <button type="button" class="track-tab" data-track-tab="growth">
+            <strong>트랙 B · 개원의 · 시리즈A+ 스타트업</strong>
+            <span>연매출 5~50억 법인전환 · R&amp;D/고용 · RCPS · 임의감사</span>
+          </button>
+          <button type="button" class="track-tab" data-track-tab="partner">
+            <strong>트랙 C · 세무사 · GA · 은행 RM 제휴</strong>
+            <span>기장 비침범 약정 · 1차 무료 선별 · 백오피스 협업</span>
+          </button>
+        </div>
+
+        <h2 style="font-size:1.25rem;">2단계 · 30초 자가진단 체크</h2>
+        <p id="docHintText" class="small-note" style="margin-bottom:8px;"></p>
+        <div id="diagCheckContainer" class="check-list"></div>
+
+        <div class="diag-result-box" aria-live="polite">
+          <strong id="diagScoreTitle">해당 항목을 선택하시면 권장 점검 방식과 필요 서류 1부를 안내합니다.</strong>
+          <span id="diagScoreBody" class="small-note"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">3단계 · 비동기 사전접수</span>
+        <h2>담당 파트너 3영업일 검토 요청<span class="accent-dot">.</span></h2>
+        <p class="lead">전용 접수 창구(lh20261001@gmail.com)로 전달되며, 필요 시 서류 1부는 이메일 답장 또는 보안 공유 링크로 안전하게 수취합니다.</p>
+
+        <form id="diagnoseForm" data-webhook="">
+          <input type="hidden" id="selectedTrack" name="selected_track" value="">
+          <div style="display:none;" aria-hidden="true">
+            <input type="text" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="contactName">성함 및 직책 *</label>
+              <input id="contactName" type="text" required placeholder="예: 김OO 재무팀장 / 박OO 대표">
+            </div>
+            <div class="form-group">
+              <label for="orgName">소속 기관명 (또는 업종) *</label>
+              <input id="orgName" type="text" required placeholder="예: OO의료재단 / 코스닥 제조법인">
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">회신받을 이메일 *</label>
+              <input id="contactEmail" type="email" required placeholder="name@organization.co.kr">
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">연락처 *</label>
+              <input id="contactPhone" type="tel" required placeholder="010-0000-0000 또는 02-0000-0000">
+            </div>
+            <div class="form-group">
+              <label for="inquiryArea">우선 점검 영역 *</label>
+              <select id="inquiryArea" required></select>
+            </div>
+            <div class="form-group">
+              <label for="leadSource">알게 된 경로 *</label>
+              <select id="leadSource" required>
+                <option value="">선택해 주세요</option>
+                <option value="제안 이메일 · 서한">제안 이메일 · 서한</option>
+                <option value="네이버 블로그(twolenscpa)">네이버 블로그 (twolenscpa)</option>
+                <option value="외부 전문지 기고">외부 전문지 기고 (조세일보 · 병원신문 · 보안뉴스 등)</option>
+                <option value="구글 · AI 검색(ChatGPT 등)">구글 · AI 검색 (ChatGPT · Perplexity 등)</option>
+                <option value="특강 · 세미나 · 웨비나">특강 · 세미나 · 웨비나</option>
+                <option value="지인 · 제휴 파트너 추천">지인 · 제휴 파트너(세무사 · GA · RM) 추천</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="docReady">핵심 서류 1부 전달 방식</label>
+              <select id="docReady">
+                <option value="접수 후 이메일로 1부 송부 예정">접수 후 안내 메일에 답장으로 1부 송부 예정</option>
+                <option value="아직 서류 없음 · 현안 메모로 1차 방향만 문의">아직 서류 없음 · 현안 메모로 1차 방향만 문의</option>
+                <option value="제휴 파트너 · 대상 법인명 목록 전달 예정">제휴 파트너 · 1차 선별 대상 법인명 목록 전달 예정</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="inquiryMemo">
+                <span>현안 메모 (선택)</span>
+                <span id="memoCounter" class="char-counter">0 / 500</span>
+              </label>
+              <textarea id="inquiryMemo" rows="4" maxlength="500" placeholder="예: 7월 건물분은 감면인데 9월 토지분만 일반과세로 나오고 있습니다. / 2027 정보보호공시 대상 여부와 원장 정합성 점검을 문의합니다."></textarea>
+            </div>
+            <div class="form-group full">
+              <label style="display:flex; align-items:flex-start; gap:10px; font-weight:500; color:var(--ink);">
+                <input type="checkbox" required style="margin-top:4px; accent-color:var(--accent);">
+                <span>(필수) 사전진단 검토 및 회신을 위한 개인 · 기관 정보 수집에 동의합니다. <a href="#" data-open-privacy style="color:var(--accent); text-decoration:underline; font-weight:600;">개인정보처리방침 보기</a></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">사전진단 접수 요약 생성하기 →</button>
+          </div>
+        </form>
+
+        <div id="submitFeedback" class="submit-feedback" role="status">
+          <h3 style="margin:0 0 8px;">접수 요약이 준비되었습니다</h3>
+          <p id="submitFeedbackText" style="margin:0 0 16px; font-size:0.93rem; color:var(--ink);"></p>
+          <div class="btn-row" style="margin-top:0;">
+            <a id="mailtoFallbackBtn" href="mailto:lh20261001@gmail.com" class="btn btn-primary">전용 메일로 바로 발송하기 (서류 1부 첨부 가능)</a>
+            <button type="button" id="copySummaryBtn" class="btn btn-outline">접수 요약 텍스트 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">TWOLENS<span class="brand-dot">.</span></div>
+          <p style="margin:0 0 12px;">회계 · 세무와 전산 · 감사의 두 시선으로 기업의 핵심 세무 · 회계 · IT 현안을 진단합니다.</p>
+          <p style="margin:0;">전용 접수 메일: <a href="mailto:lh20261001@gmail.com" style="color:var(--accent); font-weight:600;">lh20261001@gmail.com</a></p>
+        </div>
+        <div>
+          <div class="footer-heading">메뉴</div>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="services.html">업무 영역</a></li>
+            <li><a href="track-record.html">익명 수행 실적</a></li>
+            <li><a href="partners.html">파트너 · B2B 제휴</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">연동 채널</div>
+          <ul class="footer-links">
+            <li><a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">TwoLens CPA 네이버 블로그 ↗</a></li>
+            <li><a href="insights.html">실무 가이드 · 양면 판례</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>TwoLens CPA | 수행 총괄 허세환 · 교차검증 이다니엘</span>
+        <span>모든 사례는 비밀유지 원칙에 따라 익명 처리되었습니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="privacyModalTitle" style="margin:0;">개인 · 기관 정보 수집 및 비밀유지 안내</h3>
+        <button id="closePrivacyModal" class="modal-close" aria-label="닫기">&times;</button>
+      </div>
+      <p class="small-note" style="margin:0 0 12px;">
+        1. 수집 항목: 성함 · 직책, 소속 기관명, 이메일, 연락처, 문의 영역, 현안 메모.<br>
+        2. 이용 목적: TwoLens CPA(허세환 · 이다니엘 회계사)의 3영업일 사전진단 검토 및 회신.<br>
+        3. 보유 기간: 검토 회신 완료 후 1년 또는 요청 시 즉시 파기.<br>
+        4. 비밀유지: 공인회계사법 비밀유지 의무에 따라 접수된 정보와 서류는 담당 파트너 외 제3자에게 제공하지 않습니다.
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -84,7 +84,7 @@
   const heroDocPresets = {
     property: {
       doc: '최근 1개년 재산세·종부세 과세내역서 1부',
-      precheck: '자체 구축 보유세·취득세 정밀분석 IT 시스템 (대장·246개 조례)',
+      precheck: 'TWOLENS 보유세·취득세 경정 시스템 (대장·246개 조례 선행 대조)',
       result: '5개년 안전 환급액 · 추징 위험 제외 필지 · 정기 감액폭',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비')
     },
@@ -539,7 +539,7 @@
 
       const checkedTexts = Array.from(document.querySelectorAll('#diagCheckContainer input:checked')).map(function (c) { return '- ' + c.value; });
       const payload = {
-        _subject: '[투렌즈 사전검토 신청] ' + ((document.getElementById('orgName') || {}).value || '') + ' / ' + ((areaSelect || {}).value || ''),
+        _subject: '[TWOLENS 사전검토 신청] ' + ((document.getElementById('orgName') || {}).value || '') + ' / ' + ((areaSelect || {}).value || ''),
         _template: 'table',
         문의유형: (trackInput ? trackInput.value : currentGroup),
         성함직책: (document.getElementById('contactName') || {}).value || '',
@@ -554,7 +554,7 @@
       };
 
       const lines = [
-        '[투렌즈 무료 사전검토 신청]',
+        '[TWOLENS 무료 사전검토 신청]',
         '문의 유형: ' + payload.문의유형,
         '성함 및 직책: ' + payload.성함직책,
         '소속 기관명: ' + payload.소속기관,
@@ -668,7 +668,7 @@
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const nlPayload = {
-        _subject: '[투렌즈 레터 구독 신청] ' + ((document.getElementById('nlOrg') || {}).value || ''),
+        _subject: '[TWOLENS 레터 구독 신청] ' + ((document.getElementById('nlOrg') || {}).value || ''),
         성함직책: (document.getElementById('nlName') || {}).value || '',
         소속기관: (document.getElementById('nlOrg') || {}).value || '',
         구독이메일: (document.getElementById('nlEmail') || {}).value || ''

@@ -2455,6 +2455,105 @@ table.mck-table tr:last-child td { border-bottom: none; }
   .partner-strip-band { padding: 22px 20px; }
   .brief-sheet { margin: 16px; padding: 24px 20px; }
   .brief-header-row { flex-direction: column; align-items: flex-start; }
+  .sys-arch-grid { grid-template-columns: 1fr; }
+  .sys-arch-band { padding: 18px 16px; }
+  .bar-val, .impact-delta-pill, .sys-kpi-tag { white-space: normal; line-height: 1.32; }
+  .partner-mini-card, .sys-arch-step, .cred-item { min-width: 0; }
+}
+
+@media (max-width: 600px) {
+  .cred-strip-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* 6. TWOLENS Property/Comprehensive/Acquisition Tax System Architecture Band */
+.sys-arch-band {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--deep-ink);
+  border-radius: 4px 4px var(--radius-md) var(--radius-md);
+  padding: 24px 26px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.sys-arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sys-arch-head h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+}
+
+.sys-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sys-arch-step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sys-step-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--deep-ink);
+  margin-bottom: 4px;
+}
+
+.sys-arch-step strong {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.sys-arch-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.56;
+}
+
+.sys-kpi-tag {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.partner-role-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 5px;
 }
 
 @media print {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://twolenscpa.com/sitemap.xml
+Sitemap: https://lh20261001-blip.github.io/twolenscpa/sitemap.xml

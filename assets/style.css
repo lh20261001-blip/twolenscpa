@@ -5163,3 +5163,932 @@ table.mck-table tr:last-child td { border-bottom: none; }
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   v24 MILESTONE 1:1 EXACT VISUAL CLONE SYSTEM (TWOLENS CPA&CTA)
+   - Pure #FFFFFF / #FAFAFA / #222222 / #1C1C1C charcoal editorial canvas
+   - Zero AI stock clutter, zero heavy navy walls, zero rounded card shadows
+   - Signature 2% Deep Ink accent (#0F4C75 / #63A4D4 on dark) on periods (.),
+     KPI symbols (+ / %), 01-04 indices, active tab underline, and pill CTAs
+   ========================================================================== */
+:root {
+  --ms24-ink: #191919;
+  --ms24-body: #555555;
+  --ms24-muted: #767676;
+  --ms24-line: #EAEAEA;
+  --ms24-fafafa: #FAFAFA;
+  --ms24-dark: #222222;
+  --ms24-footer: #1C1C1C;
+  --ms24-accent: #051C2C;
+  --ms24-accent-hero: #DCE6F0;
+}
+
+body.ms24 {
+  background: #FFFFFF;
+  color: var(--ms24-ink);
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  letter-spacing: -0.018em;
+}
+
+body.ms24 .container {
+  max-width: 1240px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.ms24-dot {
+  color: var(--ms24-accent);
+  font-weight: 800;
+}
+
+.ms24-dot-hero {
+  color: var(--ms24-accent-hero);
+  font-weight: 800;
+}
+
+/* 1. Exact Milestone Header (84px, transparent over hero -> white on scroll) */
+body.ms24 .site-header {
+  height: 84px;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #EFEFEF;
+  backdrop-filter: blur(10px);
+}
+
+body.ms24 .site-header .header-inner {
+  height: 84px;
+}
+
+body.ms24 .site-header.ms-overlay {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  backdrop-filter: none;
+}
+
+body.ms24 .site-header.ms-overlay.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid #EFEFEF;
+  backdrop-filter: blur(10px);
+}
+
+body.ms24 .brand-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+body.ms24 .brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+body.ms24 .main-nav {
+  gap: 28px;
+}
+
+body.ms24 .main-nav > a:not(.nav-cta),
+body.ms24 .main-nav > .nav-item > a {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #222222;
+  padding: 6px 0;
+  position: relative;
+}
+
+body.ms24 .main-nav > a.active:not(.nav-cta),
+body.ms24 .main-nav > .nav-item > a.active {
+  color: var(--ms24-accent);
+  font-weight: 700;
+}
+
+body.ms24 .main-nav > a.active:not(.nav-cta)::after,
+body.ms24 .main-nav > .nav-item > a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--ms24-accent);
+}
+
+body.ms24 .site-header.ms-overlay:not(.is-scrolled) .main-nav > a:not(.nav-cta),
+body.ms24 .site-header.ms-overlay:not(.is-scrolled) .main-nav > .nav-item > a {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+body.ms24 .main-nav .nav-cta {
+  background: var(--ms24-accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+}
+
+body.ms24 .main-nav .nav-cta:hover {
+  background: #083452 !important;
+}
+
+body.ms24 .site-header.ms-overlay:not(.is-scrolled) .main-nav a.nav-cta {
+  background: #FFFFFF !important;
+  color: #051C2C !important;
+}
+
+body.ms24 .ms-feat-left[style*="background:#222222"] .ms-slider-btn,
+body.ms24 .ms-feat-left[style*="background:#051C2C"] .ms-slider-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+body.ms24 .form-group label {
+  justify-content: flex-start !important;
+  gap: 4px;
+}
+
+/* 2. Exact Milestone Hero (Full-bleed architectural backdrop, 2-line centered headline, 88% open air) */
+.ms24-hero {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  min-height: 620px;
+  background: #14171A url("img/arch_02.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 84px 24px 48px;
+  overflow: hidden;
+}
+
+.ms24-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0.56) 0%, rgba(16, 18, 22, 0.52) 55%, rgba(16, 18, 22, 0.66) 100%);
+  pointer-events: none;
+}
+
+.ms24-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.ms24-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.032em;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.ms24-hero-partner {
+  margin: 22px 0 0;
+  font-size: clamp(0.92rem, 1.2vw, 1.04rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  letter-spacing: -0.01em;
+}
+
+.ms24-scroll-pill {
+  position: absolute;
+  right: 48px;
+  bottom: 38px;
+  z-index: 2;
+  width: 32px;
+  height: 54px;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.ms24-scroll-pill::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 3px;
+  height: 9px;
+  margin-left: -1.5px;
+  border-radius: 99px;
+  background: #FFFFFF;
+}
+
+/* 3. Section 2: Exact Milestone Stats (Centered 2-line H2 + 4 borderless huge numbers) */
+.ms24-stats {
+  background: #FFFFFF;
+  padding: 124px 0 118px;
+  text-align: center;
+}
+
+.ms24-stats h2 {
+  font-size: clamp(1.7rem, 2.55vw, 2.25rem);
+  font-weight: 700;
+  color: var(--ms24-ink);
+  line-height: 1.44;
+  letter-spacing: -0.028em;
+  margin: 0 auto 68px;
+  word-break: keep-all;
+}
+
+.ms24-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.ms24-stat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ms24-stat-num {
+  font-size: clamp(2.6rem, 4.1vw, 3.55rem);
+  font-weight: 800;
+  color: var(--ms24-ink);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.ms24-stat-num .sym {
+  color: var(--ms24-accent);
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+.ms24-stat-lbl {
+  margin-top: 14px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #444444;
+}
+
+/* 4. Milestone Section Display Headings (Difference / Client / Services / Blog) */
+.ms24-sec-white {
+  background: #FFFFFF;
+  padding: 112px 0;
+}
+
+.ms24-sec-gray {
+  background: var(--ms24-fafafa);
+  padding: 112px 0;
+}
+
+.ms24-sec-head {
+  margin-bottom: 48px;
+}
+
+.ms24-sec-title {
+  font-size: clamp(2.15rem, 3.1vw, 2.75rem);
+  font-weight: 800;
+  color: var(--ms24-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.ms24-sec-title.light {
+  color: #FFFFFF;
+}
+
+.ms24-sec-desc {
+  margin: 16px 0 0;
+  font-size: 0.98rem;
+  color: var(--ms24-body);
+  line-height: 1.68;
+}
+
+.ms24-sec-desc.light {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 5. Difference 2x2 Flat White Cards (border: 1px solid #EAEAEA, 0 radius, stacked 01 -> H3 -> P) */
+.ms24-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.ms24-diff-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ms24-line);
+  padding: 42px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.ms24-idx {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ms24-accent);
+  line-height: 1.2;
+}
+
+.ms24-diff-card h3 {
+  margin: 16px 0 18px;
+  font-size: 1.44rem;
+  font-weight: 700;
+  color: var(--ms24-ink);
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+.ms24-diff-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ms24-body);
+  line-height: 1.72;
+  word-break: keep-all;
+}
+
+/* 6. Client Dark Charcoal (#222222) Full-Bleed Horizontal Snap Carousel */
+.ms24-client-sec {
+  background: var(--ms24-dark);
+  color: #FFFFFF;
+  padding: 104px 0 108px;
+  overflow: hidden;
+}
+
+.ms24-client-wrap {
+  position: relative;
+  margin-top: 44px;
+}
+
+.ms24-client-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 32px 6px;
+  scrollbar-width: none;
+}
+
+.ms24-client-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ms24-client-tile {
+  flex: 0 0 228px;
+  height: 256px;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 22px;
+  text-decoration: none;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ms24-client-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ms24-client-tile.t1 { background: linear-gradient(160deg, #2E343B 0%, #171A1E 100%); }
+.ms24-client-tile.t2 { background: linear-gradient(160deg, #1E2D3B 0%, #111921 100%); }
+.ms24-client-tile.t3 { background: linear-gradient(160deg, #2A2A2A 0%, #141414 100%); }
+.ms24-client-tile.t4 { background: linear-gradient(160deg, #24333A 0%, #131B1F 100%); }
+
+.ms24-tile-kpi {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.ms24-tile-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.45;
+}
+
+.ms24-tile-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+}
+
+.ms24-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.ms24-carousel-arrow:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.ms24-carousel-arrow.prev { left: 18%; }
+.ms24-carousel-arrow.next { right: 18%; }
+
+/* 7. Services 4-Column Flat Square-ish White Grid (Title + Accent Period + Calm Copy + Bottom-Right Arrow) */
+.ms24-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  grid-auto-rows: minmax(256px, 1fr);
+}
+
+.ms24-svc-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ms24-svc-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ms24-line);
+  padding: 32px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--ms24-ink);
+  transition: border-color 0.18s ease;
+}
+
+.ms24-svc-card:hover {
+  border-color: #B8B8B8;
+}
+
+.ms24-svc-card h3 {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ms24-ink);
+  margin: 0 0 14px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.ms24-svc-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ms24-muted);
+  line-height: 1.66;
+  word-break: keep-all;
+}
+
+.ms24-svc-arrow {
+  text-align: right;
+  font-size: 1.15rem;
+  color: var(--ms24-ink);
+  margin-top: 18px;
+}
+
+/* 8. Milestone-Flat Pre-Calculator (#simulator) - Zero heavy navy box, pure #FFFFFF + 1px #EAEAEA */
+.ms24-sim-box {
+  background: #FFFFFF;
+  border: 1px solid var(--ms24-line);
+}
+
+.ms24-sim-box .ms-sim-top-tabs {
+  background: var(--ms24-fafafa);
+  border-bottom: 1px solid var(--ms24-line);
+}
+
+.ms24-sim-box .ms-sim-top-tab {
+  border-right: 1px solid var(--ms24-line);
+  padding: 18px 22px;
+}
+
+.ms24-sim-box .ms-sim-top-tab.active {
+  background: #FFFFFF;
+  box-shadow: inset 0 -2px 0 var(--ms24-accent);
+}
+
+.ms24-sim-box .ms-sim-readout {
+  background: var(--ms24-fafafa);
+  color: var(--ms24-ink);
+  border: 1px solid var(--ms24-line);
+}
+
+.ms24-sim-box .ms-sim-readout-kicker {
+  color: var(--ms24-muted);
+  border-bottom: 1px solid var(--ms24-line);
+}
+
+.ms24-sim-box .ms-sim-big-figure {
+  color: var(--ms24-ink);
+}
+
+.ms24-sim-box .ms-sim-bar-lbl {
+  color: var(--ms24-body);
+}
+
+.ms24-sim-box .ms-sim-bar-rail {
+  background: #EAECEF;
+}
+
+.ms24-sim-box .ms-sim-bar-fill {
+  background: #D0D7DF;
+}
+
+.ms24-sim-box .ms-sim-bar-fill.hi {
+  background: rgba(15, 76, 117, 0.2);
+}
+
+.ms24-sim-box .ms-sim-bar-txt {
+  color: var(--ms24-ink);
+}
+
+.ms24-sim-box .ms-sim-note-dark {
+  background: #FFFFFF;
+  border: 1px solid var(--ms24-line);
+  color: var(--ms24-body);
+}
+
+/* 9. Blog 3-Column Visual Cards + Bottom-Right "Learn more (→)" */
+.ms24-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ms24-learn-more {
+  margin-top: 34px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ms24-learn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ms24-ink);
+  text-decoration: none;
+}
+
+.ms24-learn-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #DCDCDC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.ms24-learn-link:hover .ms24-learn-circle {
+  border-color: var(--ms24-ink);
+  background: var(--ms24-fafafa);
+}
+
+/* 10. Subpage White Intro & Sticky Underline Tabs (Milestone /about, /services, /client, /blog, /contact) */
+.ms24-sub-hero {
+  background: #FFFFFF;
+  padding: 72px 0 44px;
+}
+
+.ms24-sub-hero h1 {
+  font-size: clamp(2.05rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  color: var(--ms24-ink);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+  word-break: keep-all;
+}
+
+.ms24-sub-hero p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 0.98rem;
+  color: var(--ms24-muted);
+  line-height: 1.72;
+}
+
+body.ms24 .ms-view-nav {
+  top: 84px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ms24-line);
+}
+
+body.ms24 .ms-view-tab {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #666666;
+  padding: 17px 0;
+}
+
+body.ms24 .ms-view-tab.active {
+  color: var(--ms24-accent);
+  font-weight: 700;
+  border-bottom: 2px solid var(--ms24-accent);
+}
+
+/* Milestone /client Horizontal Bordered Row List */
+.ms24-review-list {
+  border-top: 1px solid var(--ms24-ink);
+}
+
+.ms24-review-row {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 36px;
+  padding: 38px 0;
+  border-bottom: 1px solid #EBEBEB;
+  align-items: start;
+}
+
+.ms24-review-sector {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ms24-accent);
+  margin-bottom: 6px;
+}
+
+.ms24-review-kpi {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ms24-ink);
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.ms24-review-doc {
+  font-size: 0.8rem;
+  color: var(--ms24-muted);
+}
+
+.ms24-review-body h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ms24-ink);
+  margin: 0 0 10px;
+  line-height: 1.42;
+}
+
+.ms24-review-body p {
+  font-size: 0.93rem;
+  color: var(--ms24-body);
+  line-height: 1.72;
+  margin: 0 0 14px;
+}
+
+.ms24-review- figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ms24-figure-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  background: var(--ms24-fafafa);
+  border: 1px solid var(--ms24-line);
+  font-size: 0.81rem;
+  color: var(--ms24-ink);
+}
+
+/* Milestone /contact Centered Single-Column Form (max-w-2xl = 672px) */
+.ms24-contact-wrap {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 76px 20px 108px;
+}
+
+.ms24-contact-wrap h1 {
+  font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--ms24-ink);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.ms24-contact-sub {
+  font-size: 0.98rem;
+  color: var(--ms24-muted);
+  margin: 0 0 28px;
+}
+
+.ms24-contact-divider {
+  border: none;
+  border-top: 1px solid var(--ms24-line);
+  margin: 0 0 24px;
+}
+
+.ms24-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ms24-topic-chip {
+  padding: 11px 10px;
+  background: #FFFFFF;
+  border: 1px solid #DFDFDF;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #444444;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+
+.ms24-topic-chip:hover {
+  border-color: var(--ms24-ink);
+  color: var(--ms24-ink);
+}
+
+.ms24-topic-chip.active {
+  background: var(--ms24-accent);
+  border-color: var(--ms24-accent);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.ms24-contact-wrap input[type="text"],
+.ms24-contact-wrap input[type="email"],
+.ms24-contact-wrap input[type="tel"],
+.ms24-contact-wrap select,
+.ms24-contact-wrap textarea {
+  border-radius: 0 !important;
+  border: 1px solid #E0E0E0 !important;
+  padding: 13px 14px !important;
+  font-size: 0.93rem !important;
+  background: #FFFFFF !important;
+}
+
+.ms24-contact-wrap input:focus,
+.ms24-contact-wrap select:focus,
+.ms24-contact-wrap textarea:focus {
+  border-color: var(--ms24-ink) !important;
+  outline: none !important;
+}
+
+/* Milestone Pre-Footer #F2F2F2 CTA Band & #1C1C1C Footer + White Floating Dock */
+.ms24-prefooter {
+  background: #F2F2F2;
+  padding: 76px 0;
+  text-align: center;
+}
+
+.ms24-prefooter h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  color: var(--ms24-ink);
+  line-height: 1.45;
+  margin: 0 0 24px;
+}
+
+body.ms24 .ms-dark-footer {
+  background: var(--ms24-footer) !important;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 64px 0 54px;
+}
+
+body.ms24 .floating-bar.ms-dock {
+  background: #FFFFFF;
+  padding: 7px;
+  border-radius: 14px;
+  border: 1px solid #EAEAEA;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  gap: 8px;
+}
+
+body.ms24 .ms-dock-iconbtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #EAEAEA;
+  background: #FFFFFF;
+  color: var(--ms24-accent);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+body.ms24 .ms-dock-cta {
+  background: var(--ms24-accent);
+  color: #FFFFFF;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.ms24 .ms-dock-cta:hover {
+  background: #083452;
+}
+
+body.ms24 .ms-top-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #191919;
+  border: 1px solid #E2E2E2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Flat border override on V8 blog cards inside ms24 */
+body.ms24 .ms-v8-card {
+  border: 1px solid var(--ms24-line);
+  border-top: 1px solid var(--ms24-line);
+}
+
+body.ms24 .ms-v8-card:hover {
+  border-color: #B5B5B5;
+}
+
+@media (max-width: 1024px) {
+  .ms24-svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ms24-blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ms24-carousel-arrow.prev { left: 16px; }
+  .ms24-carousel-arrow.next { right: 16px; }
+}
+
+@media (max-width: 760px) {
+  body.ms24 .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .ms24-hero {
+    height: auto;
+    min-height: 540px;
+    padding: 104px 20px 64px;
+  }
+  .ms24-scroll-pill {
+    display: none;
+  }
+  .ms24-stats {
+    padding: 76px 0;
+  }
+  .ms24-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 16px;
+  }
+  .ms24-sec-white,
+  .ms24-sec-gray,
+  .ms24-client-sec {
+    padding: 76px 0;
+  }
+  .ms24-diff-grid,
+  .ms24-svc-grid,
+  .ms24-svc-grid.cols-3,
+  .ms24-blog-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms24-diff-card {
+    padding: 28px 24px;
+  }
+  .ms24-review-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 28px 0;
+  }
+  .ms24-topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

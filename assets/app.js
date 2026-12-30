@@ -271,13 +271,13 @@
     renderExitSim();
   }
 
-  // 6. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
+  // 6. 네이버 블로그 최신 글 연동 (assets/blog_posts.json · 가로 슬라이드 트랙 12편 연동)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        const latest = (data.posts || []).slice(0, 3);
+        const latest = (data.posts || []).slice(0, 12);
         if (!latest.length) return;
         homeFeed.innerHTML = latest.map(function (p) {
           return (
@@ -289,7 +289,7 @@
                 '<p>' + p.summary + '</p>' +
               '</div>' +
               '<div class="card-actions">' +
-                '<a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">원문 읽기 →</a>' +
+                '<a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">원문 읽기 ↗</a>' +
                 '<span class="small-note">' + p.author + '</span>' +
               '</div>' +
             '</article>'
@@ -297,6 +297,76 @@
         }).join('');
       })
       .catch(function () {});
+  }
+
+  // 6-B. 가로 탭 데크 (.ms-tab-btn), 가로 스냅 캐러셀 (‹ › 및 전체 보기 토글), 스티키 섹션 스크롤스파이
+  document.querySelectorAll('[data-ms-tabs]').forEach(function (deck) {
+    const btns = deck.querySelectorAll('[data-ms-tab]');
+    const panes = deck.querySelectorAll('[data-ms-pane]');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-ms-tab');
+        btns.forEach(function (b) {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panes.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-ms-pane') === key);
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-h-prev], [data-h-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetId = btn.getAttribute('data-h-prev') || btn.getAttribute('data-h-next');
+      const track = document.getElementById(targetId);
+      if (!track) return;
+      if (track.classList.contains('is-grid')) {
+        track.classList.remove('is-grid');
+        const tog = document.querySelector('[data-h-toggle="' + targetId + '"]');
+        if (tog) {
+          tog.classList.remove('expanded');
+          tog.textContent = '전체 펼치기';
+        }
+      }
+      const firstCard = Array.from(track.children).find(function (c) { return c.style.display !== 'none'; });
+      const step = firstCard ? firstCard.getBoundingClientRect().width + 22 : Math.round(track.clientWidth * 0.8);
+      const dir = btn.hasAttribute('data-h-prev') ? -1 : 1;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-h-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetId = btn.getAttribute('data-h-toggle');
+      const track = document.getElementById(targetId);
+      if (!track) return;
+      const expanded = track.classList.toggle('is-grid');
+      btn.classList.toggle('expanded', expanded);
+      btn.textContent = expanded ? '가로 슬라이드' : '전체 펼치기';
+    });
+  });
+
+  const subnavLinks = document.querySelectorAll('.sec-subnav-link[href^="#"]');
+  if (subnavLinks.length) {
+    const sections = Array.from(subnavLinks).map(function (lnk) {
+      return document.querySelector(lnk.getAttribute('href'));
+    }).filter(Boolean);
+
+    function syncSubnav() {
+      const y = (window.scrollY || document.documentElement.scrollTop) + 170;
+      let activeId = sections[0] ? sections[0].id : '';
+      sections.forEach(function (sec) {
+        if (sec.offsetTop <= y) activeId = sec.id;
+      });
+      subnavLinks.forEach(function (lnk) {
+        lnk.classList.toggle('active', lnk.getAttribute('href') === '#' + activeId);
+      });
+    }
+    window.addEventListener('scroll', syncSubnav, { passive: true });
+    syncSubnav();
   }
 
   // 7. 수행 사례 업종 필터 + 상세 모달

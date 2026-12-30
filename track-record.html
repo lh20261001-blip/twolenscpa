@@ -7,7 +7,7 @@
   <meta name="description" content="고객사 실명은 비공개로 지키고, 업종별 12건 수행 사례의 점검 전후 세액 변화, 추징 예방 규모, 원장 정합성 개선 결과를 도표로 공개합니다.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/track-record.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body>
   <header class="site-header">
@@ -51,10 +51,10 @@
 
     <section class="section section-tight">
       <div class="container">
-        <span class="eyebrow">TWOLENS TRACK RECORD</span>
-        <h1>익명 보호 원칙 아래, 모든 수행 성과는<br>정정 전후 세액과 원장 지표로 검증합니다<span class="accent-dot">.</span></h1>
+        <span class="eyebrow">수행 성과</span>
+        <h1>익명 보호 원칙 아래, 모든 수행 성과는<br>정정 전후 세액과 원장 지표로 검증합니다.</h1>
         <p class="hero-sub-concise">
-          직접 구축한 <strong>세목별(재산세·종부세·취득세·법인세·부가세 등) 자체 정밀분석 시스템</strong>으로 고객사 요청 서류는 핵심 1부로 최소화하면서도 필지·층·세무조정 서식 단위로 정밀 분석하고, 전) 삼정회계법인 10·12년차 세무사·회계사의 교차감리를 거쳐 확정한 실증 지표입니다.
+          세목별(재산세·종부세·취득세·법인세·부가세 등) 자체 정밀분석 시스템으로 요청 서류는 핵심 1부로 줄이면서도 필지·층·세무조정 서식 단위로 정밀 분석합니다. 전) 삼정회계법인 10·12년차 세무사·회계사의 교차감리를 거쳐 확정한 실증 지표입니다.
         </p>
 
         <div class="kpi-strip reveal" style="margin-top:28px; padding-top:28px;">
@@ -81,10 +81,19 @@
     <!-- 4대 핵심 영역 정밀 전후 비교 도표 -->
     <section id="impact-tables" class="section section-tint">
       <div class="container">
-        <span class="eyebrow">4대 대표 영역 전후 도표</span>
-        <h2>보유세 감액부터 추징 예방, 법인세 실수령, 승계 현금 비교까지<span class="accent-dot">.</span></h2>
+        <div class="sec-head-row">
+          <div>
+            <span class="eyebrow">4대 대표 영역 전후 도표</span>
+            <h2>보유세 감액부터 추징 예방, 법인세 실수령, 승계 현금 비교까지.</h2>
+          </div>
+          <div class="h-controls">
+            <button type="button" class="h-arrow-btn" data-h-prev="trFlagshipTrack" aria-label="이전 대표 도표">‹</button>
+            <button type="button" class="h-arrow-btn" data-h-next="trFlagshipTrack" aria-label="다음 대표 도표">›</button>
+            <button type="button" class="h-view-toggle" data-h-toggle="trFlagshipTrack">전체 펼치기</button>
+          </div>
+        </div>
 
-        <div class="impact-grid reveal">
+        <div id="trFlagshipTrack" class="h-track reveal">
           <!-- 도표 01 -->
           <article class="impact-card">
             <div>
@@ -164,7 +173,7 @@
                 <div class="bar-row">
                   <span class="bar-label">임대·가설물 제외</span>
                   <div class="bar-track">
-                    <div class="bar-fill prevent" style="width:60%; --target-w:60%;"></div>
+                    <div class="bar-fill prevent" style="width:74%; --target-w:74%;"></div>
                     <span class="bar-val-inside">30억 원대 추징 예방</span>
                   </div>
                 </div>
@@ -286,8 +295,17 @@
     <!-- 12건 업종별 사례 도표 카드 -->
     <section class="section section-alt">
       <div class="container">
-        <span class="eyebrow">TWOLENS INDUSTRY CASES (12)</span>
-        <h2>12대 업종별 진단 전후 세액 및 원장 정합성 비교<span class="accent-dot">.</span></h2>
+        <div class="sec-head-row" style="margin-bottom:16px;">
+          <div>
+            <span class="eyebrow">업종별 수행 사례</span>
+            <h2>12대 업종별 진단 전후 세액 및 원장 정합성 비교.</h2>
+          </div>
+          <div class="h-controls">
+            <button type="button" class="h-arrow-btn" data-h-prev="trIndustryTrack" aria-label="이전 업종 사례">‹</button>
+            <button type="button" class="h-arrow-btn" data-h-next="trIndustryTrack" aria-label="다음 업종 사례">›</button>
+            <button type="button" class="h-view-toggle" data-h-toggle="trIndustryTrack">전체 펼치기</button>
+          </div>
+        </div>
         <div class="filter-bar" role="tablist" aria-label="업종 필터">
           <button class="filter-btn active" data-filter-btn="all">전체 (12건)</button>
           <button class="filter-btn" data-filter-btn="mfg">상장·제조·유통</button>
@@ -297,9 +315,9 @@
           <button class="filter-btn" data-filter-btn="deal">M&amp;A·승계·리조트</button>
           <button class="filter-btn" data-filter-btn="growth">법인전환·성장기업</button>
         </div>
-        <p id="caseCountLabel" class="small-note" style="margin-top:-8px; margin-bottom:22px;">조회된 수행 사례: 12건</p>
+        <p id="caseCountLabel" class="small-note" style="margin-top:12px; margin-bottom:22px;">조회된 수행 사례: 12건</p>
 
-        <div class="grid-2">
+        <div id="trIndustryTrack" class="h-track">
           <!-- Case 01 -->
           <article class="case-chart-card" data-case-cat="hosp">
             <div>
@@ -761,8 +779,8 @@
 
     <section class="section">
       <div class="container">
-        <span class="eyebrow">CLIENT FEEDBACK</span>
-        <h2>수행 기관 CFO 및 재무·관재 책임자 검토 의견<span class="accent-dot">.</span></h2>
+        <span class="eyebrow">수행 기관 의견</span>
+        <h2>수행 기관 CFO 및 재무·관재 책임자 검토 의견.</h2>
         <div class="grid-2 reveal" style="margin-top:24px;">
           <blockquote class="quote-card">
             <p class="quote-text">"과세내역서 1부만 드렸는데 3일 만에 어느 필지가 추징 위험인지 도표로 먼저 짚어 주셔서 내부 보고가 훨씬 수월했습니다."</p>
@@ -857,11 +875,10 @@
   </div>
 
   <div id="floatingBar" class="floating-bar" aria-label="빠른 실행 메뉴">
-    <a href="diagnose.html" class="float-btn-primary">무료 사전검토 신청 →</a>
-    <a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener" class="float-btn-ghost">블로그 ↗</a>
+    <a href="diagnose.html" class="float-btn-primary">사전검토 신청하기</a>
     <button type="button" id="scrollTopBtn" class="float-btn-ghost" aria-label="맨 위로 이동">↑</button>
   </div>
 
-  <script src="assets/app.js?v=17"></script>
+  <script src="assets/app.js?v=19"></script>
 </body>
 </html>

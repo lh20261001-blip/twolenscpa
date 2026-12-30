@@ -4616,3 +4616,550 @@ table.mck-table tr:last-child td { border-bottom: none; }
     height: 38px;
   }
 }
+
+/* ==========================================================================
+   v22: 초경량 인라인 SVG/CSS 마이크로 모션 3종 (MP4·네온·3D 배제, 90-8-2 무채색)
+   1) Hero 두 렌즈 교차 드로잉 (1회 정지)
+   2) 1부 진단 3단계 흐름도 순차 드로잉
+   3) Reduced-motion 접근성 존중
+   ========================================================================== */
+.tl-hero-draw .tl-ring {
+  stroke-dasharray: 1040;
+  stroke-dashoffset: 1040;
+  animation: tlDrawStroke 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tl-hero-draw .tl-ring-right {
+  animation-delay: 0.18s;
+}
+
+.tl-hero-draw .tl-ring-sub {
+  opacity: 0;
+  animation: tlFadeInSoft 0.9s ease 0.55s forwards;
+}
+
+.tl-hero-draw .tl-axis {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: tlDrawStroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.tl-hero-draw .tl-focus-dot {
+  opacity: 0;
+  transform-origin: 340px 230px;
+  animation: tlFocusDotIn 0.5s ease 1.15s forwards;
+}
+
+@keyframes tlDrawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tlFadeInSoft {
+  to { opacity: 1; }
+}
+
+@keyframes tlFocusDotIn {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 0.9; transform: scale(1); }
+}
+
+/* 1부 사전진단 3단계 흐름도 */
+.tl-flow-wrap {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid #E5E8EC;
+  text-align: left;
+}
+
+.tl-flow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 22px;
+}
+
+.tl-flow-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #051C2C;
+}
+
+.tl-flow-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #595959;
+  font-weight: 500;
+}
+
+.tl-flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.js-ready .tl-flow-wrap .tl-flow-node {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready .tl-flow-wrap .tl-node-2 { transition-delay: 0.22s; }
+.js-ready .tl-flow-wrap .tl-node-3 { transition-delay: 0.44s; }
+
+.js-ready .tl-flow-wrap.tl-flow-active .tl-flow-node {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .tl-flow-wrap .tl-conn-line {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.js-ready .tl-flow-wrap .tl-conn-2 .tl-conn-line {
+  transition-delay: 0.38s;
+}
+
+.js-ready .tl-flow-wrap .tl-conn-arrow {
+  opacity: 0;
+  transition: opacity 0.25s ease 0.55s;
+}
+
+.js-ready .tl-flow-wrap .tl-conn-2 .tl-conn-arrow {
+  transition-delay: 0.78s;
+}
+
+.js-ready .tl-flow-wrap.tl-flow-active .tl-conn-line {
+  stroke-dashoffset: 0;
+}
+
+.js-ready .tl-flow-wrap.tl-flow-active .tl-conn-arrow {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .tl-flow-wrap {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-hero-draw .tl-ring,
+  .tl-hero-draw .tl-axis,
+  .tl-hero-draw .tl-ring-sub,
+  .tl-hero-draw .tl-focus-dot {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js-ready .tl-flow-wrap .tl-flow-node,
+  .js-ready .tl-flow-wrap .tl-conn-line,
+  .js-ready .tl-flow-wrap .tl-conn-arrow {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   v23: 가시성 강화 · 회계사&세무사 메인 전면 배치 · V8 실물원문 문서 프레임 · 탈AI 정돈
+   ========================================================================== */
+
+/* 1. Hero 가시성 대폭 강화 (배경 명도 억제 + 회계사·세무사 2인 기명 배너 + 고대비 CTA) */
+.ms-home-hero.ms-cinema {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(7, 16, 26, 0.84) 0%, rgba(7, 16, 26, 0.92) 100%),
+    url("img/arch_02.jpg") center 40% / cover no-repeat;
+}
+
+.ms-hero-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+
+.ms-home-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2.2rem, 4.0vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
+}
+
+.ms-hero-partners-bar {
+  margin: 22px auto 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 11px 22px;
+  background: rgba(5, 28, 44, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ms-hero-partners-bar .sep {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.ms-home-hero-sub {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 1.02rem !important;
+  font-weight: 400;
+  max-width: 650px;
+  margin-top: 16px !important;
+}
+
+.ms-hero-cta-row {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ms-hero-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #051C2C;
+  font-size: 0.93rem;
+  font-weight: 700;
+  border: 1px solid #FFFFFF;
+  transition: background 0.16s ease, transform 0.15s ease;
+}
+
+.ms-hero-btn-solid:hover {
+  background: #EDF2F7;
+  transform: translateY(-1px);
+}
+
+.ms-hero-btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.93rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.ms-hero-btn-line:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #FFFFFF;
+}
+
+/* 2. 전반 본문·카드 가시성 향상 (흐린 회색 제거 + 선명한 한글 섹션 타이틀) */
+.ms-display-ko {
+  display: block;
+  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.03em;
+  line-height: 1.26;
+  margin: 0 0 10px;
+}
+
+.ms-display-ko.light {
+  color: #FFFFFF;
+}
+
+.ms-display-sub {
+  color: #363F4A !important;
+  font-size: 1rem !important;
+}
+
+.ms-display-sub.light {
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.ms-diff-box {
+  border: 1px solid #D5DCE3 !important;
+  border-top: 2px solid #051C2C !important;
+  padding: 32px 30px;
+}
+
+.ms-diff-box p,
+.ms-svc-card p,
+.ms-card p {
+  color: #333C47 !important;
+  font-size: 0.93rem !important;
+  line-height: 1.72 !important;
+}
+
+.ms-svc-card {
+  border: 1px solid #D5DCE3 !important;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.ms-svc-card:hover {
+  border-color: #051C2C !important;
+  background: #FFFFFF;
+  transform: none;
+}
+
+/* 3. 다크 실적 캐러셀 AI 배경 제거 → 고대비 무채색 다크 카드 */
+.ms-client-card,
+.ms-client-card.bg-1,
+.ms-client-card.bg-2,
+.ms-client-card.bg-3,
+.ms-client-card.bg-4,
+.ms-client-card.bg-5,
+.ms-client-card.bg-6 {
+  background: #212630 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top: 2px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.ms-client-card:hover {
+  background: #282F3B !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.ms-client-sector {
+  color: #C7D2DF !important;
+  font-weight: 600;
+}
+
+.ms-client-desc {
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-size: 0.89rem !important;
+  line-height: 1.64 !important;
+}
+
+.ms-client-foot {
+  color: #B8C5D4 !important;
+}
+
+/* 4. 메인 페이지 전담 회계사 · 세무사 2인 전면 배치 카드 */
+.ms-main-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.ms-main-partner-card {
+  background: #FFFFFF;
+  border: 1px solid #D5DCE3;
+  border-top: 2px solid #051C2C;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ms-main-partner-top {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.ms-partner-role-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #051C2C;
+  background: #EEF2F6;
+  padding: 3px 9px;
+  margin-bottom: 6px;
+}
+
+.ms-main-partner-top h3 {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 3px;
+}
+
+.ms-main-partner-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #46505C;
+}
+
+.ms-main-partner-list {
+  margin: 0;
+  padding-left: 17px;
+  border-top: 1px solid #E5E9EE;
+  padding-top: 14px;
+  font-size: 0.9rem;
+  color: #262E38;
+  line-height: 1.72;
+}
+
+.ms-main-partner-list li {
+  margin-bottom: 5px;
+}
+
+/* 5. V8.1 실물 원문 캡처(law.go.kr 조문 · 실제 엑셀 시트) 고가시성 화이트 문서 프레임 카드 */
+.ms-v8-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 1px solid #D5DCE3;
+  transition: border-color 0.16s ease;
+}
+
+.ms-v8-card:hover {
+  border-color: #051C2C;
+}
+
+.ms-v8-docframe {
+  background: #F6F8FA;
+  border-bottom: 1px solid #E2E7ED;
+  padding: 14px;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ms-v8-docframe img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid #E5E9EE;
+}
+
+.ms-v8-body {
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.ms-v8-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #051C2C;
+  margin-bottom: 8px;
+}
+
+.ms-v8-date {
+  font-weight: 500;
+  color: #5E6875;
+}
+
+.ms-v8-body h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.44;
+  margin: 0 0 10px;
+}
+
+.ms-v8-desc {
+  font-size: 0.87rem;
+  color: #3A434F;
+  line-height: 1.64;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ms-v8-foot {
+  padding-top: 12px;
+  border-top: 1px solid #ECEFF3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #4D5763;
+}
+
+.ms-v8-foot strong {
+  color: #051C2C;
+  font-weight: 700;
+}
+
+/* 서브페이지 상단 추천 슬라이더용 V8 실물 문서 패널 */
+.ms-feat-doc-panel {
+  background: #F4F6F9;
+  border-left: 1px solid #E2E7ED;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+}
+
+.ms-feat-doc-panel img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid #D8DFE7;
+  padding: 6px;
+}
+
+@media (max-width: 960px) {
+  .ms-main-partner-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms-hero-partners-bar {
+    font-size: 0.84rem;
+    padding: 9px 14px;
+  }
+  .ms-feat-doc-panel {
+    border-left: none;
+    border-top: 1px solid #E2E7ED;
+    min-height: 210px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ms-hero-stage {
+    min-height: auto;
+    padding: 108px 0 60px;
+  }
+  .ms-hero-inner {
+    padding-top: 8px;
+  }
+  .ms-hero-kicker-pill {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+    margin-bottom: 16px;
+  }
+  .ms-scroll-cue {
+    display: none;
+  }
+}

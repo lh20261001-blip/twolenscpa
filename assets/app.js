@@ -339,36 +339,80 @@
     renderExitSim();
   }
 
-  // 6. 네이버 블로그 최신 3편 홈 연동 (마일스톤 Home 6번 섹션 오버레이 에디토리얼 타일)
+  // 6. 네이버 블로그 V8.1 최신 최종본 자동 연동 (메인 3편 + 실무 칼럼 페이지 전체 동적 바인딩)
+  function renderV8BlogCard(p, withFilterAttr) {
+    const attr = withFilterAttr ? ' data-insight-cat="' + (p.cat || 'all') + '"' : '';
+    return (
+      '<a class="ms-v8-card"' + attr + ' href="' + p.url + '" target="_blank" rel="noopener">' +
+        '<div class="ms-v8-docframe"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="580" height="340"></div>' +
+        '<div class="ms-v8-body">' +
+          '<div>' +
+            '<div class="ms-v8-meta"><span>' + p.badge + '</span><span class="ms-v8-date">' + p.updated + '</span></div>' +
+            '<h3>' + p.title + '</h3>' +
+            '<p class="ms-v8-desc">' + (p.summary || '') + '</p>' +
+          '</div>' +
+          '<div class="ms-v8-foot"><span>' + (p.author || 'TWOLENS 회계사·세무사') + '</span><strong>원문 보기 ↗</strong></div>' +
+        '</div>' +
+      '</a>'
+    );
+  }
+
   const homeFeed = document.getElementById('homeBlogFeed');
-  if (homeFeed) {
+  const insightsTrack = document.getElementById('insightsCardTrack');
+  const insightsFeatSlider = document.getElementById('insightsFeaturedSlider');
+  const syncStampEl = document.getElementById('blogSyncStamp');
+
+  if (homeFeed || insightsTrack) {
     fetch('assets/blog_posts.json')
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        const latest = (data.posts || []).slice(0, 3);
-        if (!latest.length) return;
-        homeFeed.innerHTML = latest.map(function (p) {
-          return (
-            '<a class="ms-blog-overlay-card" href="' + p.url + '" target="_blank" rel="noopener">' +
-              '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="900" height="534">' +
-              '<div class="ms-blog-overlay-body">' +
-                '<span class="ms-blog-overlay-cat">' + p.badge + '</span>' +
-                '<h3>' + p.title + '</h3>' +
-              '</div>' +
-              '<span class="ms-blog-wm">TWOLENS.</span>' +
-            '</a>'
-          );
-        }).join('');
+        const posts = data.posts || [];
+        if (!posts.length) return;
+        if (syncStampEl && data.updated_at) {
+          syncStampEl.textContent = '네이버 블로그 동기화 기준: ' + data.updated_at + ' (' + posts.length + '편)';
+        }
+        if (homeFeed) {
+          homeFeed.innerHTML = posts.slice(0, 3).map(function (p) { return renderV8BlogCard(p, false); }).join('');
+        }
+        if (insightsFeatSlider && posts.length >= 4) {
+          const top4 = posts.slice(0, 4);
+          insightsFeatSlider.innerHTML = top4.map(function (p, i) {
+            return (
+              '<div class="ms-feat-slide' + (i === 0 ? ' active' : '') + '">' +
+                '<div class="ms-feat-left">' +
+                  '<div>' +
+                    '<span class="ms-en-label">' + p.badge + ' · ' + p.updated + '</span>' +
+                    '<h2 style="font-size:1.48rem; margin:0 0 12px; line-height:1.36;">' + p.title + '</h2>' +
+                    '<p style="font-size:0.93rem; color:#363F4A; margin:0; line-height:1.72;">' + (p.summary || '') + '</p>' +
+                    '<div style="margin-top:16px;"><a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">네이버 블로그 원문 읽기 ↗</a></div>' +
+                  '</div>' +
+                  '<div class="ms-slider-nav">' +
+                    '<button type="button" class="ms-slider-btn" data-feat-prev aria-label="이전 글">‹</button>' +
+                    '<span class="ms-slider-count" data-feat-count>' + (i + 1) + ' / ' + top4.length + '</span>' +
+                    '<button type="button" class="ms-slider-btn" data-feat-next aria-label="다음 글">›</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ms-feat-doc-panel"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="580" height="340"></div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        if (insightsTrack) {
+          insightsTrack.innerHTML = posts.map(function (p) { return renderV8BlogCard(p, true); }).join('');
+          if (typeof refreshInsightsAfterSync === 'function') {
+            refreshInsightsAfterSync();
+          }
+        }
       })
       .catch(function () {});
   }
 
-  // 6-A. 서브페이지 추천 슬라이더 ([data-feat-slider])
+  // 6-A. 서브페이지 추천 슬라이더 ([data-feat-slider], 동적 갱신 대응)
   document.querySelectorAll('[data-feat-slider]').forEach(function (slider) {
-    const slides = Array.from(slider.querySelectorAll('.ms-feat-slide'));
-    if (!slides.length) return;
     let idx = 0;
     function showSlide(nextIdx) {
+      const slides = Array.from(slider.querySelectorAll('.ms-feat-slide'));
+      if (!slides.length) return;
       idx = (nextIdx + slides.length) % slides.length;
       slides.forEach(function (s, i) {
         s.classList.toggle('active', i === idx);
@@ -620,32 +664,36 @@
     caseModal.addEventListener('click', function (e) { if (e.target === caseModal) caseModal.classList.remove('open'); });
   }
 
-  // 8. 칼럼 검색 · 필터 · 아코디언
+  // 8. 칼럼 검색 · 필터 · 아코디언 (동적 RSS 동기화 반영)
   const insightTabs = document.querySelectorAll('[data-insight-tab]');
   const insightSearch = document.getElementById('insightSearch');
-  const insightCards = document.querySelectorAll('[data-insight-cat]');
   const insightCount = document.getElementById('insightCount');
   let activeInsightCat = 'all';
 
   function filterInsights() {
-    if (!insightCards.length) return;
+    const liveCards = document.querySelectorAll('#insightsCardTrack [data-insight-cat]');
+    if (!liveCards.length) return;
     const q = (insightSearch ? insightSearch.value : '').trim().toLowerCase();
     let visible = 0;
-    insightCards.forEach(function (card) {
+    liveCards.forEach(function (card) {
       const cat = card.getAttribute('data-insight-cat') || '';
       const text = (card.textContent || '').toLowerCase();
       const show = (activeInsightCat === 'all' || cat.indexOf(activeInsightCat) !== -1) && (!q || text.indexOf(q) !== -1);
       card.setAttribute('data-filtered-out', show ? '0' : '1');
       if (show) visible += 1;
     });
-    if (insightCount) insightCount.textContent = '검색 결과: ' + visible + '편';
+    if (insightCount) insightCount.textContent = '조회된 실무 칼럼: ' + visible + '편';
     if (insightPager) {
       insightPager.renderPage(1);
     } else {
-      insightCards.forEach(function (card) {
+      liveCards.forEach(function (card) {
         card.style.display = card.getAttribute('data-filtered-out') === '1' ? 'none' : '';
       });
     }
+  }
+
+  function refreshInsightsAfterSync() {
+    filterInsights();
   }
   if (insightTabs.length) {
     insightTabs.forEach(function (tab) {
@@ -721,7 +769,7 @@
         '세무법인·개인 세무사 공동 수행 협업',
         '법인영업 GA 협업 문의',
         '은행 RM·증권사 PB 협업 문의',
-        '고객사 5~10곳 무료 1차 선별 검토 요청'
+        '고객사 5~10곳 1차 예비 선별 검토 요청'
       ]
     }
   };
@@ -878,7 +926,7 @@
       };
 
       const lines = [
-        '[TWOLENS 무료 사전검토 신청]',
+        '[TWOLENS 1차 사전검토 신청]',
         '문의 유형: ' + payload.문의유형,
         '성함 및 직책: ' + payload.성함직책,
         '소속 기관명: ' + payload.소속기관,
@@ -1006,5 +1054,59 @@
       newsMsg.textContent = '구독 신청이 접수되었습니다. 격주 화요일 오전에 핵심 실무 해설과 주요 세법 일정을 보내드립니다.';
       newsMsg.style.display = 'block';
     });
+  }
+
+  // 12. v22 초경량 마이크로 모션 (KPI 숫자 카운트업 + 1부 진단 흐름도 SVG 트리거)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const kpiGroup = document.querySelector('[data-tl-kpi-group]');
+  if (kpiGroup && !reduceMotion) {
+    const kpiTargets = kpiGroup.querySelectorAll('[data-count-to]');
+    function runKpiCount() {
+      const duration = 850;
+      const startTime = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        kpiTargets.forEach(function (el) {
+          const target = parseInt(el.getAttribute('data-count-to'), 10);
+          if (isNaN(target)) return;
+          const current = target <= 1 ? (t >= 0.45 ? 1 : 0) : Math.round(target * eased);
+          el.textContent = String(current);
+        });
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      const kpiIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runKpiCount();
+            kpiIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      kpiIo.observe(kpiGroup);
+    } else {
+      runKpiCount();
+    }
+  }
+
+  const flowWraps = document.querySelectorAll('[data-tl-flow]');
+  if (flowWraps.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      flowWraps.forEach(function (el) { el.classList.add('tl-flow-active'); });
+    } else {
+      const flowIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('tl-flow-active');
+            flowIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      flowWraps.forEach(function (el) { flowIo.observe(el); });
+    }
   }
 })();

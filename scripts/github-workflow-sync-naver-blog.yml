@@ -1,0 +1,37 @@
+name: Periodic Naver Blog V8 Sync
+
+on:
+  schedule:
+    # 매 6시간마다 네이버 블로그(blog.naver.com/twolenscpa) 최신 최종본 자동 동기화
+    - cron: "20 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync Naver Blog RSS into assets/blog_posts.json
+        run: python scripts/sync_naver_blog.py
+
+      - name: Commit and push if blog posts changed
+        run: |
+          git config user.name "twolens-blog-sync[bot]"
+          git config user.email "lh20261001@gmail.com"
+          git add assets/blog_posts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(blog): auto-sync latest Naver Blog posts into blog_posts.json"
+            git push origin main
+          else
+            echo "No blog changes detected."
+          fi

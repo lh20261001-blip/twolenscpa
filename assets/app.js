@@ -28,6 +28,9 @@
     if (floatBar) {
       floatBar.classList.toggle('visible', scrollTop > 340);
     }
+    if (scrollTopBtn) {
+      scrollTopBtn.classList.toggle('visible', scrollTop > 340);
+    }
     if (progressBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
@@ -150,35 +153,38 @@
     });
   }
 
-  // 5-A. 보유세 · 2027 부속토지 5% 진단 시뮬레이터
+  // 5-A. 보유세 · 2027 부속토지 5% 진단 시뮬레이터 (구체적 금액 구간 실시간 계산)
   const propSimRoot = document.getElementById('propSimPanel');
   if (propSimRoot) {
     const propState = { asset: 'hosp', tax: 'mid', issue: 'split' };
     const assetCfg = {
-      hosp: { name: '병원·의료재단', refundBase: 72, riskBase: 68, y27Base: 82, focus: '7월 건물 감면 대 9월 토지 과세 단절 복원 및 종부세 3개월 후발 연동' },
-      factory: { name: '공장·산업단지', refundBase: 66, riskBase: 48, y27Base: 78, focus: '공장용지 기준면적 0.2% 분리과세 누락 복원 및 지자체 감면조례 대조' },
-      hq: { name: '사옥·복합시설', refundBase: 54, riskBase: 52, y27Base: 88, focus: '복합건물 공용면적·법정 부설주차장 별도합산 정정 및 2027년 5% 기준 대비' },
-      nonprofit: { name: '대학·종교·재단', refundBase: 76, riskBase: 64, y27Base: 85, focus: '고유목적 직접사용 토지 감면 복원, 장기미집행 도시계획 감경 및 관할청별 분리 청구' }
+      hosp: { name: '병원·의료재단', lowM: 1.1, highM: 2.8, riskBase: 68, y27Base: 84, focus: '7월 건물 감면 대 9월 토지 일반과세 단절 복원 및 종부세 3개월 후발 연동' },
+      factory: { name: '공장·산업단지', lowM: 0.9, highM: 2.3, riskBase: 48, y27Base: 80, focus: '공장용지 기준면적 0.2% 분리과세 누락 복원 및 산단 감면조례 대조' },
+      hq: { name: '사옥·복합시설', lowM: 0.7, highM: 1.9, riskBase: 54, y27Base: 90, focus: '공용면적·부설주차장 별도합산 정정 및 2027년 부속토지 5% 상향 대비' },
+      nonprofit: { name: '대학·종교·재단', lowM: 1.2, highM: 3.0, riskBase: 64, y27Base: 86, focus: '고유목적 직접사용 토지 감면 복원 및 관할 구청별 분리 청구' }
     };
     const taxScale = {
-      low: { label: '연 3천만~1억 원', mult: 0.82, rangeTxt: '수천만~수억 원대' },
-      mid: { label: '연 1억~5억 원', mult: 1.0, rangeTxt: '수억~십수억 원대' },
-      high: { label: '연 5억 원 이상', mult: 1.15, rangeTxt: '10억~30억 원대' }
+      low: { label: '연 5천만~1억 원', annualBase: 0.75 },
+      mid: { label: '연 1억~3억 원', annualBase: 2.0 },
+      high: { label: '연 5억 원 이상', annualBase: 6.0 }
     };
     const issueCfg = {
-      split: { label: '7월 감면 · 9월 토지 과세', refundAdd: 14, riskAdd: -8, y27Add: 4, caution: '과세대장 코드 단절 가능성이 높습니다. 다툼 없는 토지분부터 환급과 정기분 감액을 추진합니다.' },
-      mixed: { label: '임대 · 가설물 일부 혼재', refundAdd: -10, riskAdd: 26, y27Add: 8, caution: '일괄 청구 시 현장실사 추징 위험이 큽니다. 임대·가설물 필지를 청구 전 먼저 제외하고 안전 필지만 선별해야 합니다.' },
-      newbuild: { label: '최근 5년 신·증축 / 넓은 토지', refundAdd: 8, riskAdd: 12, y27Add: 12, caution: '신·증축 취득세 과표 제외 설비와 유예기한, 2027년 6월 법인 부속토지 5% 미달 여부를 함께 점검해야 합니다.' }
+      split: { label: '7월 감면 · 9월 토지 과세', factor: 1.25, riskAdd: -8, caution: '과세대장 감면 코드 단절 가능성이 높습니다. 안전 필지부터 5개년 환급과 정기분 감액을 추진합니다.' },
+      mixed: { label: '임대 · 가설물 일부 혼재', factor: 0.85, riskAdd: 26, caution: '일괄 청구 시 현장실사 추징 위험이 큽니다. 임대·가설물 필지를 청구 전 먼저 제외하고 안전 필지만 선별합니다.' },
+      newbuild: { label: '최근 5년 신·증축 / 넓은 토지', factor: 1.1, riskAdd: 12, caution: '신·증축 취득세 과표 제외 설비 분리와 2027년 6월 법인 부속토지 5% 기준을 함께 점검해야 합니다.' }
     };
 
     function renderPropSim() {
       const a = assetCfg[propState.asset];
       const t = taxScale[propState.tax];
       const i = issueCfg[propState.issue];
-      const wRefund = Math.min(96, Math.max(24, Math.round((a.refundBase + i.refundAdd) * t.mult)));
-      const wRisk = Math.min(96, Math.max(22, Math.round(a.riskBase + i.riskAdd)));
-      const wY27 = Math.min(98, Math.max(30, Math.round(a.y27Base + i.y27Add)));
+      const estLow = (t.annualBase * a.lowM * i.factor).toFixed(1);
+      const estHigh = (t.annualBase * a.highM * i.factor).toFixed(1);
+      const wRefund = Math.min(94, Math.max(30, Math.round(58 * i.factor + t.annualBase * 4)));
+      const wRisk = Math.min(96, Math.max(24, Math.round(a.riskBase + i.riskAdd)));
+      const wY27 = a.y27Base;
 
+      const heroBig = document.getElementById('simPropHeroVal');
       const b1 = document.getElementById('simPropBarRefund');
       const b2 = document.getElementById('simPropBarRisk');
       const b3 = document.getElementById('simPropBarY27');
@@ -189,16 +195,17 @@
       const note = document.getElementById('simPropNote');
       const cta = document.getElementById('simPropCta');
 
+      if (heroBig) heroBig.textContent = '약 ' + estLow + '억 ~ ' + estHigh + '억 원';
       if (b1) b1.style.width = wRefund + '%';
       if (b2) b2.style.width = wRisk + '%';
       if (b3) b3.style.width = wY27 + '%';
-      if (t1) t1.textContent = '5년 환급·감액 여력 (' + t.rangeTxt + ' 구간 점검)';
-      if (t2) t2.textContent = wRisk >= 75 ? '높음 · 위험 필지 사전 분리 필수' : '보통 · 공부·현황 대조 후 안전 청구';
-      if (t3) t3.textContent = '2027.06 부속토지 5% 상향 선제 점검 권고';
+      if (t1) t1.textContent = '5개년 환급·정기 감액 점검 구간 (' + estLow + '~' + estHigh + '억 원)';
+      if (t2) t2.textContent = wRisk >= 75 ? '높음 · 임대·가설물 필지 사전 제외 필수' : '보통 · 대장·현황 선행 대조 후 청구';
+      if (t3) t3.textContent = '2027.06 부속토지 5% 상향 영향 점검 필요';
       if (badge) badge.textContent = a.name + ' · ' + t.label;
-      if (note) note.innerHTML = '<strong>중점 검토 포인트:</strong> ' + a.focus + '<br><strong>추징 통제 의견:</strong> ' + i.caution;
+      if (note) note.innerHTML = '<strong>검토 초점:</strong> ' + a.focus + '<br><strong>추징 통제:</strong> ' + i.caution;
       if (cta) {
-        const memoPreset = '[시뮬레이터 선택] ' + a.name + ' / 보유세 ' + t.label + ' / ' + i.label;
+        const memoPreset = '[사전진단기 계산] ' + a.name + ' / 보유세 ' + t.label + ' / ' + i.label + ' (점검구간 ' + estLow + '~' + estHigh + '억)';
         cta.setAttribute('href', 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비') + '&memo=' + encodeURIComponent(memoPreset));
       }
     }
@@ -215,6 +222,61 @@
       });
     });
     renderPropSim();
+  }
+
+  // 5-A2. 법인세 · 세액공제 5개년 실수령 사전 계산기 (농특세 20% 대 비과세 R&D 순서 재설계)
+  const corpSimRoot = document.getElementById('corpSimPanel');
+  if (corpSimRoot) {
+    const corpState = { scale: '3', mix: 'both' };
+    const mixCfg = {
+      emp: { label: '고용·투자공제 위주 신고', ratioLow: 0.22, ratioHigh: 0.48, note: '상시근로자 연중 채용 2년 분할 반영 여부와 사회보험료 공제 중복·누락, 농특세 20% 차감 후 실수령액을 재계산합니다.' },
+      both: { label: '고용·투자 + 연구소(R&D) 병행', ratioLow: 0.35, ratioHigh: 0.75, note: '농특세 20% 과세 공제 대신 비과세 R&D(조특법 제10조)를 최저한세 구간에 우선 배정해 통장 실수령 환급액을 높입니다.' },
+      proto: { label: '시제품·금형·출연금 일부 포함', ratioLow: 0.18, ratioHigh: 0.42, note: '세무조사 부인 위험이 큰 납품용 시제품·정부출연금 혼재분은 청구 전 먼저 제외하고 안전 인건비·네트워킹 구간만 선별합니다.' }
+    };
+
+    function renderCorpSim() {
+      const annualTax = parseFloat(corpState.scale) || 3;
+      const m = mixCfg[corpState.mix];
+      const lowGain = (annualTax * m.ratioLow).toFixed(1);
+      const highGain = (annualTax * m.ratioHigh).toFixed(1);
+
+      const heroVal = document.getElementById('simCorpHeroVal');
+      const badge = document.getElementById('simCorpBadge');
+      const bar1 = document.getElementById('simCorpBar1');
+      const bar2 = document.getElementById('simCorpBar2');
+      const txt1 = document.getElementById('simCorpTxt1');
+      const txt2 = document.getElementById('simCorpTxt2');
+      const note = document.getElementById('simCorpNote');
+      const cta = document.getElementById('simCorpCta');
+
+      if (heroVal) heroVal.textContent = '약 +' + lowGain + '억 ~ +' + highGain + '억 원';
+      if (badge) badge.textContent = '연 법인세 ' + annualTax + '억 원 기준 · 5개년 누적';
+      if (bar1) bar1.style.width = (corpState.mix === 'both' ? '88%' : '66%');
+      if (bar2) bar2.style.width = (corpState.mix === 'proto' ? '82%' : '46%');
+      if (txt1) txt1.textContent = '5개년 순서 재편 추가 실수령 (' + lowGain + '~' + highGain + '억 원 구간)';
+      if (txt2) txt2.textContent = corpState.mix === 'proto' ? '높음 · 시제품·출연금 사전 분리 필수' : '보통 · 최저한세·농특세 연동 검증';
+      if (note) note.innerHTML = '<strong>재설계 포인트:</strong> ' + m.note;
+      if (cta) {
+        const memoPreset = '[사전진단기 계산] 연 법인세 ' + annualTax + '억 원 규모 / ' + m.label + ' (5개년 점검 +' + lowGain + '~' + highGain + '억)';
+        cta.setAttribute('href', 'diagnose.html?type=enterprise&area=' + encodeURIComponent('법인세 세액공제 및 특수 쟁점 5개년 점검') + '&memo=' + encodeURIComponent(memoPreset));
+      }
+    }
+
+    corpSimRoot.querySelectorAll('[data-corp-scale]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        corpState.scale = btn.getAttribute('data-corp-scale');
+        corpSimRoot.querySelectorAll('[data-corp-scale]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderCorpSim();
+      });
+    });
+    corpSimRoot.querySelectorAll('[data-corp-mix]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        corpState.mix = btn.getAttribute('data-corp-mix');
+        corpSimRoot.querySelectorAll('[data-corp-mix]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderCorpSim();
+      });
+    });
+    renderCorpSim();
   }
 
   // 5-B. 창업주 승계 · 배당 · 제3자 지분매각 세후 순현금 비교 시뮬레이터
@@ -241,6 +303,8 @@
       const note = document.getElementById('simExitNote');
       const cta = document.getElementById('simExitCta');
 
+      const heroExit = document.getElementById('simExitHeroVal');
+      if (heroExit) heroExit.textContent = '세후 +' + diffGain.toLocaleString() + '억 원 보전';
       if (bInh) bInh.style.width = '50%';
       if (bDiv) bDiv.style.width = '51%';
       if (bSale) bSale.style.width = '74%';
@@ -275,7 +339,7 @@
     renderExitSim();
   }
 
-  // 6. 네이버 블로그 최신 3편 홈 연동 (마일스톤 Home 6번 섹션 1x3 구조)
+  // 6. 네이버 블로그 최신 3편 홈 연동 (마일스톤 Home 6번 섹션 오버레이 에디토리얼 타일)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
@@ -285,10 +349,13 @@
         if (!latest.length) return;
         homeFeed.innerHTML = latest.map(function (p) {
           return (
-            '<a class="ms-blog-card" href="' + p.url + '" target="_blank" rel="noopener">' +
-              '<div class="ms-blog-thumb"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="900" height="600"></div>' +
-              '<span class="ms-blog-cat">' + p.badge + ' · ' + p.updated + '</span>' +
-              '<h3>' + p.title + '</h3>' +
+            '<a class="ms-blog-overlay-card" href="' + p.url + '" target="_blank" rel="noopener">' +
+              '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="900" height="534">' +
+              '<div class="ms-blog-overlay-body">' +
+                '<span class="ms-blog-overlay-cat">' + p.badge + '</span>' +
+                '<h3>' + p.title + '</h3>' +
+              '</div>' +
+              '<span class="ms-blog-wm">TWOLENS.</span>' +
             '</a>'
           );
         }).join('');

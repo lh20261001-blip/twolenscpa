@@ -3041,7 +3041,7 @@ table.mck-table tr:last-child td { border-bottom: none; }
   font-variant-numeric: tabular-nums;
 }
 
-.ms-stat-item span {
+.ms-stat-item > span {
   display: block;
   font-size: 0.9rem;
   color: var(--muted);
@@ -3906,5 +3906,713 @@ table.mck-table tr:last-child td { border-bottom: none; }
   }
   .h-track > * {
     flex: 0 0 84%;
+  }
+}
+
+/* ==========================================================================
+   v21 Milestone Visual & UX Precision Transplant (Zero AI Feel · Monochrome + Deep Ink)
+   ========================================================================== */
+
+/* 1. Architectural Sharp 0px Cards (Milestone exact card geometry) */
+.ms-diff-box,
+.ms-svc-card,
+.ms-card,
+.partner-card-clean,
+.ms-feat-slider,
+.quote-card,
+.accordion-item,
+.table-wrap,
+.ms-chip-btn,
+.ms-opt-drawer,
+.ms-page-btn {
+  border-radius: 0 !important;
+}
+
+.partner-emblem-tile {
+  border-radius: 0 !important;
+}
+
+/* 2. Real Architectural Facade Cinema Hero + Vertical Mouse Scroll Capsule */
+.ms-home-hero.ms-cinema {
+  background:
+    linear-gradient(180deg, rgba(8, 15, 24, 0.72) 0%, rgba(8, 15, 24, 0.66) 52%, rgba(8, 15, 24, 0.84) 100%),
+    url("img/arch_01.jpg") center 36% / cover no-repeat;
+}
+
+.ms-home-hero.ms-cinema::before {
+  display: none;
+}
+
+.ms-hero-quicklink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.ms-hero-quicklink:hover {
+  background: #FFFFFF;
+  color: #051C2C;
+  border-color: #FFFFFF;
+}
+
+.ms-mouse-capsule {
+  position: absolute;
+  right: 40px;
+  bottom: 34px;
+  z-index: 2;
+  width: 28px;
+  height: 48px;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-radius: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 9px;
+}
+
+.ms-mouse-capsule::after {
+  content: "";
+  width: 3px;
+  height: 9px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  animation: msScrollPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes msScrollPulse {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  55% { transform: translateY(11px); opacity: 0.3; }
+}
+
+/* 3. Milestone Left-Aligned Bold 44px Display Headers + Stats 54px Numerals */
+.ms-display-head {
+  margin-bottom: 42px;
+  text-align: left;
+}
+
+.ms-display-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.ms-display-en {
+  display: block;
+  font-size: clamp(2.15rem, 3.3vw, 2.85rem);
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+
+.ms-display-en.light {
+  color: #FFFFFF;
+}
+
+.ms-display-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: #595959;
+  line-height: 1.65;
+}
+
+.ms-display-sub.light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ms-stats-lead {
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #111111;
+  margin: 0 0 56px;
+}
+
+.ms-stat-item strong {
+  font-size: clamp(2.45rem, 3.7vw, 3.35rem);
+  font-weight: 800;
+  color: #111111;
+}
+
+.ms-stat-sym {
+  display: inline !important;
+  color: #4A6580;
+  font-weight: 700;
+}
+
+/* 4. Milestone Service Card Minimalist Arrow (Bottom-Right Vector Arrow Only) */
+.ms-svc-card {
+  padding: 32px 28px 26px;
+  border-color: #E6E8EB;
+}
+
+.ms-svc-arrow-row {
+  margin-top: 26px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 1.25rem;
+  color: #111111;
+  line-height: 1;
+}
+
+/* 5. Milestone Dark #181B20 Full-Bleed Track Record Carousel with Floating Edge Arrows */
+.ms-dark-carousel-sec {
+  background: #181B20;
+  padding: 84px 0;
+}
+
+.ms-carousel-stage {
+  position: relative;
+}
+
+.ms-edge-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(24, 27, 32, 0.72);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.ms-edge-arrow:hover {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ms-edge-arrow.prev { left: -18px; }
+.ms-edge-arrow.next { right: -18px; }
+
+.ms-client-card {
+  flex: 0 0 232px;
+  min-height: 274px;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: hidden;
+  background: #22262E;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 28px 24px;
+}
+
+.ms-client-card.bg-1 { background: linear-gradient(180deg, rgba(13,27,42,0.58), rgba(13,27,42,0.92)), url("img/arch_01.jpg") center/cover; }
+.ms-client-card.bg-2 { background: linear-gradient(180deg, rgba(18,22,28,0.62), rgba(18,22,28,0.94)), url("img/arch_02.jpg") center/cover; }
+.ms-client-card.bg-3 { background: linear-gradient(180deg, rgba(13,27,42,0.62), rgba(13,27,42,0.94)), url("img/arch_03.jpg") center/cover; }
+.ms-client-card.bg-4 { background: linear-gradient(180deg, rgba(18,22,28,0.60), rgba(18,22,28,0.93)), url("img/arch_05.jpg") center/cover; }
+.ms-client-card.bg-5 { background: linear-gradient(180deg, rgba(13,27,42,0.60), rgba(13,27,42,0.93)), url("img/arch_04.jpg") center/cover; }
+.ms-client-card.bg-6 { background: linear-gradient(180deg, rgba(18,22,28,0.62), rgba(18,22,28,0.94)), url("img/arch_06.jpg") center/cover; }
+
+/* 6. Architectural 3-Mode Pre-Calculation Diagnostic Simulator (Zero AI Clutter) */
+.ms-sim-arch {
+  background: #FFFFFF;
+  border: 1px solid #D9DDE2;
+}
+
+.ms-sim-top-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #D9DDE2;
+  background: #FAFAFA;
+}
+
+.ms-sim-top-tab {
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  border-right: 1px solid #E5E8EC;
+  border-bottom: 2px solid transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.ms-sim-top-tab:last-child {
+  border-right: none;
+}
+
+.ms-sim-top-tab strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #595959;
+  margin-bottom: 3px;
+}
+
+.ms-sim-top-tab span {
+  display: block;
+  font-size: 0.78rem;
+  color: #848E9B;
+}
+
+.ms-sim-top-tab.active {
+  background: #FFFFFF;
+  border-bottom-color: #051C2C;
+}
+
+.ms-sim-top-tab.active strong {
+  color: #111111;
+}
+
+.ms-sim-body.sim-panel {
+  display: none;
+  padding: 32px;
+}
+
+.ms-sim-body.sim-panel.active {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.ms-sim-arch .sim-pill {
+  border-radius: 0 !important;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  border-color: #D9DDE2;
+}
+
+.ms-sim-arch .sim-pill.active {
+  background: #051C2C;
+  border-color: #051C2C;
+  color: #FFFFFF;
+}
+
+.ms-sim-readout {
+  background: #051C2C;
+  color: #FFFFFF;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ms-sim-readout-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8px;
+}
+
+.ms-sim-big-figure {
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-sim-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ms-sim-bar-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.ms-sim-bar-lbl {
+  color: rgba(255, 255, 255, 0.70);
+  font-weight: 600;
+}
+
+.ms-sim-bar-rail {
+  position: relative;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ms-sim-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.26);
+  transition: width 0.25s ease;
+}
+
+.ms-sim-bar-fill.hi {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.ms-sim-bar-txt {
+  position: relative;
+  z-index: 2;
+  padding: 0 10px;
+  font-size: 0.77rem;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ms-sim-note-dark {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.62;
+  margin-bottom: 18px;
+}
+
+.ms-sim-note-dark strong {
+  color: #FFFFFF;
+}
+
+/* 7. Milestone Dark-Overlay Photographic Blog Tiles (Zero AI Card-News PNGs) */
+.ms-blog-overlay-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #14181F;
+  color: #FFFFFF;
+}
+
+.ms-blog-overlay-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.76;
+  transition: transform 0.42s ease, opacity 0.3s ease;
+}
+
+.ms-blog-overlay-card:hover img {
+  transform: scale(1.04);
+  opacity: 0.64;
+}
+
+.ms-blog-overlay-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 15, 24, 0.12) 0%, rgba(8, 15, 24, 0.55) 52%, rgba(8, 15, 24, 0.92) 100%);
+  pointer-events: none;
+}
+
+.ms-blog-overlay-body {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+}
+
+.ms-blog-overlay-cat {
+  display: inline-block;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+
+.ms-blog-overlay-body h3 {
+  color: #FFFFFF;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.42;
+  margin: 0;
+}
+
+.ms-blog-wm {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ms-learn-more-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.ms-learn-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ms-learn-more-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #D9DDE2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.98rem;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ms-learn-more-link:hover .ms-learn-more-circle {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+
+/* Featured Editorial Media Panel (Constrained height on tablet/mobile) */
+.ms-feat-photo-panel {
+  position: relative;
+  overflow: hidden;
+  background: #0D1B2A;
+  min-height: 320px;
+  max-height: 370px;
+}
+
+.ms-feat-photo-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.ms-feat-photo-caption {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 22px;
+  z-index: 2;
+  color: #FFFFFF;
+}
+
+.ms-feat-photo-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,15,24,0.10) 0%, rgba(8,15,24,0.82) 100%);
+}
+
+/* 8. Milestone Dark #181A1F Architectural Footer + Floating White Dock + Right Top Button */
+.site-footer.ms-dark-footer {
+  background: #181A1F;
+  color: rgba(255, 255, 255, 0.68);
+  padding: 64px 0 96px;
+  border-top: none;
+}
+
+.ms-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  flex-wrap: wrap;
+}
+
+.ms-footer-brand {
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.ms-footer-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.48);
+  margin-bottom: 20px;
+}
+
+.ms-footer-meta {
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 640px;
+}
+
+.ms-footer-meta a {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ms-footer-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.ms-footer-nav li {
+  margin-bottom: 10px;
+}
+
+.ms-footer-nav a {
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ms-footer-nav a:hover {
+  opacity: 0.75;
+}
+
+.ms-footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.ms-footer-bottom a {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+}
+
+/* Milestone White Elevated Center Dock + Independent Bottom-Right Scroll-Top Circle */
+.floating-bar.ms-dock {
+  background: #FFFFFF;
+  border: 1px solid #E2E5E9;
+  border-radius: 14px;
+  padding: 7px 8px;
+  gap: 8px;
+  box-shadow: 0 14px 36px rgba(8, 15, 24, 0.18);
+}
+
+.ms-dock-iconbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #E5E8EC;
+  background: #FAFAFA;
+  color: #051C2C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ms-dock-cta {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #051C2C;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ms-dock-cta:hover {
+  background: #132F47;
+}
+
+.ms-top-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  z-index: 140;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #D9DDE2;
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(8, 15, 24, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ms-top-fab.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .ms-sim-top-tabs {
+    grid-template-columns: 1fr;
+  }
+  .ms-sim-top-tab {
+    border-right: none;
+    border-bottom: 1px solid #E5E8EC;
+    padding: 14px 16px;
+  }
+  .ms-sim-body.sim-panel.active {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+    gap: 20px;
+  }
+  .ms-sim-readout {
+    padding: 22px 20px;
+  }
+  .ms-feat-photo-panel {
+    min-height: 200px;
+    max-height: 220px;
+  }
+  .ms-edge-arrow {
+    display: none;
+  }
+  .ms-footer-nav {
+    text-align: left;
+  }
+  .ms-top-fab {
+    right: 16px;
+    bottom: 82px;
+    width: 38px;
+    height: 38px;
   }
 }

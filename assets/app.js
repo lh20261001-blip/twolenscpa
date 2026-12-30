@@ -89,9 +89,9 @@
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비')
     },
     corp: {
-      doc: '최근 사업연도 법인세 세무조정계산서 핵심 서식 1부',
-      precheck: '감사보고서, 고용·투자·R&D 요건, 농특세·최저한세 연동',
-      result: '실수령 기준 추가 환급액 · 시제품·임원 인건비 추징 경계',
+      doc: '법인세 세무조정계산서 핵심 서식(별지 3·4·8호) 1부',
+      precheck: 'TWOLENS 법인세 자체 시스템 (감사보고서·최저한세·농특세 선행 대조)',
+      result: '5개년 실수령 환급액 · 시제품·임원 인건비 추징 위험 분리',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('법인세 세액공제 및 특수 쟁점 5개년 점검')
     },
     it: {

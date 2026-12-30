@@ -84,7 +84,7 @@
   const heroDocPresets = {
     property: {
       doc: '최근 1개년 재산세·종부세 과세내역서 1부',
-      precheck: '건축물·토지대장, 고시문, 전국 246개 지자체 조례',
+      precheck: '자체 구축 보유세·취득세 정밀분석 IT 시스템 (대장·246개 조례)',
       result: '5개년 안전 환급액 · 추징 위험 제외 필지 · 정기 감액폭',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비')
     },

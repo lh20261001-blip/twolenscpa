@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="TWOLENS CPA&amp;CTA 공식 로고">
+  <defs>
+    <style>
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+      .tl-title {
+        font-family: "Pretendard Variable", "Pretendard", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 22.5px;
+        font-weight: 500;
+        fill: #FFFFFF;
+        letter-spacing: 0.065em;
+      }
+      .tl-sub {
+        font-family: "Pretendard Variable", "Pretendard", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        fill: #A9B4C0;
+        letter-spacing: 0.215em;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="320" height="440" fill="#0D1B2A"/>
+  <rect x="320" y="0" width="8" height="440" fill="#D2D7DD"/>
+  <rect x="328" y="0" width="632" height="440" fill="#F5F6F8"/>
+
+  <g transform="translate(36, 204)">
+    <text x="0" y="0" class="tl-title">TWOLENS CPA&amp;CTA</text>
+    <line x1="1" y1="17" x2="246" y2="17" stroke="#6E7D8E" stroke-width="1"/>
+    <text x="1" y="38" class="tl-sub">ACCOUNTING · TAX · IT AUDIT</text>
+  </g>
+
+  <g>
+    <circle cx="578" cy="220" r="118" fill="none" stroke="#C2C8D0" stroke-width="1.1"/>
+    <circle cx="710" cy="220" r="118" fill="none" stroke="#C2C8D0" stroke-width="1.1"/>
+
+    <line x1="644" y1="86" x2="644" y2="354" stroke="#B0B7C0" stroke-width="1.1"/>
+    <line x1="568" y1="220" x2="720" y2="220" stroke="#B0B7C0" stroke-width="1.1"/>
+
+    <line x1="502.3" y1="295.7" x2="474.8" y2="323.2" stroke="#B6BDC6" stroke-width="1.15"/>
+    <line x1="710" y1="72" x2="710" y2="112" stroke="#B6BDC6" stroke-width="1.15"/>
+    <line x1="785.7" y1="144.3" x2="813.2" y2="116.8" stroke="#B6BDC6" stroke-width="1.15"/>
+
+    <circle cx="578" cy="220" r="130" fill="none" stroke="#303841" stroke-width="1.75"/>
+    <circle cx="710" cy="220" r="130" fill="none" stroke="#303841" stroke-width="1.75"/>
+  </g>
+</svg>

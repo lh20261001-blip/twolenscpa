@@ -2551,9 +2551,14 @@ table.mck-table tr:last-child td { border-bottom: none; }
   color: var(--accent);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+  border-radius: 4px;
   margin-bottom: 5px;
+}
+
+.partner-strip-band .partner-duo-row {
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 /* 7. WHY TWOLENS Dual-Perspective Brand Philosophy */

@@ -2108,3 +2108,358 @@ table.mck-table tr:last-child td { border-bottom: none; }
   .case-3col-metrics { grid-template-columns: 1fr; }
   .case-chart-top { flex-direction: column; gap: 8px; }
 }
+
+/* ==========================================================================
+   v8 Competitor-Beating Upgrades:
+   1) Partner Monochrome Portraits
+   2) Verifiable Authority Credential Strip
+   3) Zero-Login 15-Second Interactive Simulators (2 Modes)
+   4) 3-Way Platform Comparison & Audit-Defense Guarantee
+   5) A4 Printable 2-Page Executive Brief (@media print)
+   ========================================================================== */
+
+/* 1. Partner Monochrome Editorial Portraits */
+.partner-photo {
+  width: 84px;
+  height: 105px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  filter: grayscale(100%) contrast(1.04);
+}
+
+.partner-photo-sm {
+  width: 58px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #1A2B3C;
+  filter: grayscale(100%) contrast(1.04);
+}
+
+.partner-strip-band {
+  margin-top: 36px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--deep-ink);
+  border-radius: 4px 4px var(--radius-lg) var(--radius-lg);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.partner-duo-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.partner-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.partner-mini-card strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.partner-mini-card span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* 2. Authority Credential Strip (공신력 배지 스트립) */
+.cred-strip {
+  background: var(--deep-ink);
+  color: #FFFFFF;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cred-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.cred-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cred-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.cred-item strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.cred-item span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 3. Zero-Login 15-Second Interactive Simulators */
+.sim-shell {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--deep-ink);
+  border-radius: 4px 4px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  margin-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sim-mode-btn {
+  padding: 16px 20px;
+  border: none;
+  border-right: 1px solid var(--line-strong);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.sim-mode-btn:last-child { border-right: none; }
+
+.sim-mode-btn span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--subtle);
+  margin-top: 2px;
+}
+
+.sim-mode-btn.active {
+  background: #FFFFFF;
+  color: var(--deep-ink);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.sim-mode-btn.active span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sim-panel {
+  display: none;
+  padding: 28px 30px;
+}
+
+.sim-panel.active {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.sim-control-group {
+  margin-bottom: 18px;
+}
+
+.sim-control-group:last-child { margin-bottom: 0; }
+
+.sim-control-label {
+  display: block;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.sim-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sim-pill {
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sim-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sim-pill.active {
+  background: var(--deep-ink);
+  border-color: var(--deep-ink);
+  color: #FFFFFF;
+}
+
+.sim-output-box {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+}
+
+.sim-output-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sim-output-badge {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--deep-ink);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sim-result-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.83rem;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* 4. Audit Defense & Post-Care Guarantee Banner */
+.safety-law-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.safety-law-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--deep-ink);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+}
+
+.safety-law-tag {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+}
+
+/* 5. Executive Brief A4 Printable Layout (executive-brief.html) */
+.brief-toolbar {
+  background: var(--deep-ink);
+  color: #FFFFFF;
+  padding: 14px 0;
+}
+
+.brief-toolbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brief-sheet {
+  max-width: 920px;
+  margin: 32px auto;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--deep-ink);
+  border-radius: 4px;
+  padding: 44px 48px;
+  box-shadow: var(--shadow-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.brief-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--deep-ink);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .cred-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cred-item { border-right: none; padding-right: 0; }
+  .sim-mode-tabs { grid-template-columns: 1fr; }
+  .sim-mode-btn { border-right: none; border-bottom: 1px solid var(--line-strong); }
+  .sim-panel.active { grid-template-columns: 1fr; gap: 20px; padding: 20px 18px; }
+  .partner-strip-band, .partner-duo-row, .safety-law-grid { grid-template-columns: 1fr; }
+  .partner-strip-band { padding: 22px 20px; }
+  .brief-sheet { margin: 16px; padding: 24px 20px; }
+  .brief-header-row { flex-direction: column; align-items: flex-start; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 11mm 12mm; }
+  body { background: #FFFFFF !important; font-size: 10pt; line-height: 1.48; }
+  .site-header, .site-footer, .floating-bar, .brief-toolbar, .no-print { display: none !important; }
+  .brief-sheet {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .brief-page-break { page-break-before: always; padding-top: 8mm; }
+  a { text-decoration: none !important; color: inherit !important; }
+}

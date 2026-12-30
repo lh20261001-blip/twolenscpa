@@ -1,7 +1,8 @@
-/* TwoLens CPA v6: 인터랙션, 서류 1부 미리보기, 스크롤 모션 및 무마찰 상담 전환 스크립트 */
+/* TwoLens CPA v8: 무로그인 15초 시뮬레이터 2종, 서류 1부 위젯, 1클릭 자동 접수(AJAX) 및 도표 모션 */
 (function () {
   document.documentElement.classList.add('js-ready');
   const CONTACT_EMAIL = 'lh20261001@gmail.com';
+  const AJAX_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
   // 1. 모바일 메뉴
   const menuBtn = document.getElementById('mobileMenuBtn');
@@ -67,7 +68,7 @@
           barIo.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.16 });
+    }, { threshold: 0.14 });
     barContainers.forEach(function (card) {
       if (card.getBoundingClientRect().top < window.innerHeight * 0.92) {
         card.classList.add('bars-animated');
@@ -79,30 +80,30 @@
     barContainers.forEach(function (card) { card.classList.add('bars-animated'); });
   }
 
-  // 4. 첫 화면 "분야별 필요한 서류 1부 미리보기" 인터랙티브 스위처
+  // 4. 첫 화면 "분야별 필요한 서류 1부" 스위처
   const heroDocPresets = {
     property: {
       doc: '최근 1개년 재산세·종부세 과세내역서 1부',
-      precheck: '건축물·토지대장, 도시계획 고시문, 전국 246개 지자체 감면조례 선행 확인',
-      result: '5개년 안전 환급액 · 제외할 추징 위험 필지 · 2027년 정기 고지 감소액',
+      precheck: '건축물·토지대장, 고시문, 전국 246개 지자체 조례',
+      result: '5개년 안전 환급액 · 추징 위험 제외 필지 · 정기 감액폭',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비')
     },
     corp: {
       doc: '최근 사업연도 법인세 세무조정계산서 핵심 서식 1부',
-      precheck: '감사보고서, 고용·투자·R&D 공제 요건, 농특세·최저한세 연동 구조 점검',
-      result: '실수령 기준 추가 환급 가능액 · 시제품·임원 인건비 등 추징 경계선',
+      precheck: '감사보고서, 고용·투자·R&D 요건, 농특세·최저한세 연동',
+      result: '실수령 기준 추가 환급액 · 시제품·임원 인건비 추징 경계',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('법인세 세액공제 및 특수 쟁점 5개년 점검')
     },
     it: {
-      doc: '전년도 정보보호 투자·인력 집계표 또는 IT감사 지적 메모 1부',
-      precheck: 'KISA 정보보호공시 23개 기준 및 결산 계정과목 매핑 기준 대조',
-      result: '수정공시·과태료 위험 항목 · 회계원장과 전산 집계 일치 보완안',
+      doc: '정보보호 투자·인력 집계표 또는 IT감사 지적 메모 1부',
+      precheck: 'KISA 정보보호공시 23개 기준 및 결산 계정과목 매핑',
+      result: '비보안 8대 오분류 제외 · 회계원장 1:1 일치 보완안',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('IT전산감사 및 2027 정보보호공시(KISA) 대응')
     },
     deal: {
       doc: '최근 결산 재무제표(또는 주주 구성 요약 메모) 1부',
-      precheck: '감사보고서 기준 정규화 영업현금흐름, 순차입금, 세율 구간 계산',
-      result: '상속 · 배당 · 제3자 지분매각 3안의 세후 순현금 비교표',
+      precheck: '정규화 영업현금흐름(EBITDA), 순차입금, 세율 구간 계산',
+      result: '상속 · 배당 · 제3자 지분매각 3안 세후 순현금 비교표',
       href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('M&A, 가업승계, 기업구조개편 자문')
     }
   };
@@ -132,7 +133,145 @@
     });
   }
 
-  // 5. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
+  // 5. 무로그인 15초 자가 시뮬레이터 2종 (보유세·2027 진단기 / 승계·배당·매각 세후 순현금 비교기)
+  const simModeBtns = document.querySelectorAll('[data-sim-mode]');
+  const simPanels = document.querySelectorAll('[data-sim-panel]');
+  if (simModeBtns.length && simPanels.length) {
+    simModeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-sim-mode');
+        simModeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        simPanels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-sim-panel') === target); });
+      });
+    });
+  }
+
+  // 5-A. 보유세 · 2027 부속토지 5% 진단 시뮬레이터
+  const propSimRoot = document.getElementById('propSimPanel');
+  if (propSimRoot) {
+    const propState = { asset: 'hosp', tax: 'mid', issue: 'split' };
+    const assetCfg = {
+      hosp: { name: '병원·의료재단', refundBase: 72, riskBase: 68, y27Base: 82, focus: '7월 건물 감면 대 9월 토지 과세 단절 복원 및 종부세 3개월 후발 연동' },
+      factory: { name: '공장·산업단지', refundBase: 66, riskBase: 48, y27Base: 78, focus: '공장용지 기준면적 0.2% 분리과세 누락 복원 및 지자체 감면조례 대조' },
+      hq: { name: '사옥·복합시설', refundBase: 54, riskBase: 52, y27Base: 88, focus: '복합건물 공용면적·법정 부설주차장 별도합산 정정 및 2027년 5% 기준 대비' },
+      nonprofit: { name: '대학·종교·재단', refundBase: 76, riskBase: 64, y27Base: 85, focus: '고유목적 직접사용 토지 감면 복원, 장기미집행 도시계획 감경 및 관할청별 분리 청구' }
+    };
+    const taxScale = {
+      low: { label: '연 3천만~1억 원', mult: 0.82, rangeTxt: '수천만~수억 원대' },
+      mid: { label: '연 1억~5억 원', mult: 1.0, rangeTxt: '수억~십수억 원대' },
+      high: { label: '연 5억 원 이상', mult: 1.15, rangeTxt: '10억~30억 원대' }
+    };
+    const issueCfg = {
+      split: { label: '7월 감면 · 9월 토지 과세', refundAdd: 14, riskAdd: -8, y27Add: 4, caution: '과세대장 코드 단절 가능성이 높습니다. 다툼 없는 토지분부터 환급과 정기분 감액을 추진합니다.' },
+      mixed: { label: '임대 · 가설물 일부 혼재', refundAdd: -10, riskAdd: 26, y27Add: 8, caution: '일괄 청구 시 현장실사 추징 위험이 큽니다. 임대·가설물 필지를 청구 전 먼저 제외하고 안전 필지만 선별해야 합니다.' },
+      newbuild: { label: '최근 5년 신·증축 / 넓은 토지', refundAdd: 8, riskAdd: 12, y27Add: 12, caution: '신·증축 취득세 과표 제외 설비와 유예기한, 2027년 6월 법인 부속토지 5% 미달 여부를 함께 점검해야 합니다.' }
+    };
+
+    function renderPropSim() {
+      const a = assetCfg[propState.asset];
+      const t = taxScale[propState.tax];
+      const i = issueCfg[propState.issue];
+      const wRefund = Math.min(96, Math.max(24, Math.round((a.refundBase + i.refundAdd) * t.mult)));
+      const wRisk = Math.min(96, Math.max(22, Math.round(a.riskBase + i.riskAdd)));
+      const wY27 = Math.min(98, Math.max(30, Math.round(a.y27Base + i.y27Add)));
+
+      const b1 = document.getElementById('simPropBarRefund');
+      const b2 = document.getElementById('simPropBarRisk');
+      const b3 = document.getElementById('simPropBarY27');
+      const t1 = document.getElementById('simPropTxtRefund');
+      const t2 = document.getElementById('simPropTxtRisk');
+      const t3 = document.getElementById('simPropTxtY27');
+      const badge = document.getElementById('simPropBadge');
+      const note = document.getElementById('simPropNote');
+      const cta = document.getElementById('simPropCta');
+
+      if (b1) b1.style.width = wRefund + '%';
+      if (b2) b2.style.width = wRisk + '%';
+      if (b3) b3.style.width = wY27 + '%';
+      if (t1) t1.textContent = '5년 환급·감액 여력 (' + t.rangeTxt + ' 구간 점검)';
+      if (t2) t2.textContent = wRisk >= 75 ? '높음 · 위험 필지 사전 분리 필수' : '보통 · 공부·현황 대조 후 안전 청구';
+      if (t3) t3.textContent = '2027.06 부속토지 5% 상향 선제 점검 권고';
+      if (badge) badge.textContent = a.name + ' · ' + t.label;
+      if (note) note.innerHTML = '<strong>중점 검토 포인트:</strong> ' + a.focus + '<br><strong>추징 통제 의견:</strong> ' + i.caution;
+      if (cta) {
+        const memoPreset = '[시뮬레이터 선택] ' + a.name + ' / 보유세 ' + t.label + ' / ' + i.label;
+        cta.setAttribute('href', 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비') + '&memo=' + encodeURIComponent(memoPreset));
+      }
+    }
+
+    propSimRoot.querySelectorAll('[data-prop-group]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const grp = btn.getAttribute('data-prop-group');
+        const val = btn.getAttribute('data-prop-val');
+        propState[grp] = val;
+        propSimRoot.querySelectorAll('[data-prop-group="' + grp + '"]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderPropSim();
+      });
+    });
+    renderPropSim();
+  }
+
+  // 5-B. 창업주 승계 · 배당 · 제3자 지분매각 세후 순현금 비교 시뮬레이터
+  const exitSimRoot = document.getElementById('exitSimPanel');
+  if (exitSimRoot) {
+    let evBillion = 100; // 단위: 억 원
+    let shareRatio = 1.0; // 대표·가족 지분율
+
+    function renderExitSim() {
+      const targetVal = Math.round(evBillion * shareRatio);
+      // 법정 최고세율 구간 단순 비교(개별 공제 전 기준): 일반 상속 최고 50%, 종합 배당 최고 49.5%, 중소·중견 대주주 주식 양도세(지방세 포함) 27.5%(3억 이하 22%)
+      const netInherit = Math.round(targetVal * 0.50 * 10) / 10;
+      const netDividend = Math.round(targetVal * 0.505 * 10) / 10;
+      const netSale = Math.round((targetVal * 0.725 + 0.16) * 10) / 10;
+      const diffGain = Math.round((netSale - netInherit) * 10) / 10;
+
+      const bInh = document.getElementById('simExitBarInh');
+      const bDiv = document.getElementById('simExitBarDiv');
+      const bSale = document.getElementById('simExitBarSale');
+      const tInh = document.getElementById('simExitTxtInh');
+      const tDiv = document.getElementById('simExitTxtDiv');
+      const tSale = document.getElementById('simExitTxtSale');
+      const badge = document.getElementById('simExitBadge');
+      const note = document.getElementById('simExitNote');
+      const cta = document.getElementById('simExitCta');
+
+      if (bInh) bInh.style.width = '50%';
+      if (bDiv) bDiv.style.width = '51%';
+      if (bSale) bSale.style.width = '74%';
+      if (tInh) tInh.textContent = '세후 약 ' + netInherit.toLocaleString() + '억 원 (일반 상속 최고 50% 가정)';
+      if (tDiv) tDiv.textContent = '세후 약 ' + netDividend.toLocaleString() + '억 원 (배당 종합과세 최고 49.5%)';
+      if (tSale) tSale.textContent = '세후 약 ' + netSale.toLocaleString() + '억 원 (양도세·지방세 22~27.5%)';
+      if (badge) badge.textContent = '지분가치 ' + targetVal.toLocaleString() + '억 원 기준';
+      if (note) {
+        note.innerHTML = '<strong>세후 보유 현금 차이:</strong> 일반 상속 최고세율 구간 대비 제3자 지분매각 시 세후 현금이 <strong>약 +' + diffGain.toLocaleString() + '억 원</strong> 더 보전됩니다. (가업상속공제 5년 사후관리 적격 여부는 최근 재무제표 1부로 함께 판별해 드립니다.)';
+      }
+      if (cta) {
+        const memoPreset = '[시뮬레이터 선택] 예상 기업가치 ' + evBillion + '억 원 (지분율 ' + Math.round(shareRatio * 100) + '%) 승계·배당·매각 세후 순현금 비교 요청';
+        cta.setAttribute('href', 'diagnose.html?type=enterprise&area=' + encodeURIComponent('M&A, 가업승계, 기업구조개편 자문') + '&memo=' + encodeURIComponent(memoPreset));
+      }
+    }
+
+    exitSimRoot.querySelectorAll('[data-ev-val]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        evBillion = parseInt(btn.getAttribute('data-ev-val'), 10) || 100;
+        exitSimRoot.querySelectorAll('[data-ev-val]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderExitSim();
+      });
+    });
+
+    exitSimRoot.querySelectorAll('[data-share-val]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        shareRatio = parseFloat(btn.getAttribute('data-share-val')) || 1.0;
+        exitSimRoot.querySelectorAll('[data-share-val]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderExitSim();
+      });
+    });
+    renderExitSim();
+  }
+
+  // 6. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
@@ -159,22 +298,6 @@
       })
       .catch(function () {});
   }
-
-  // 6. 대표 사례 캐러셀 (/track-record)
-  const slides = document.querySelectorAll('[data-carousel-slide]');
-  const prevBtn = document.getElementById('carouselPrev');
-  const nextBtn = document.getElementById('carouselNext');
-  const counterEl = document.getElementById('carouselCounter');
-  let slideIdx = 0;
-
-  function showSlide(n) {
-    if (!slides.length) return;
-    slideIdx = (n + slides.length) % slides.length;
-    slides.forEach(function (s, i) { s.classList.toggle('active', i === slideIdx); });
-    if (counterEl) counterEl.textContent = (slideIdx + 1) + ' / ' + slides.length;
-  }
-  if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(slideIdx - 1); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(slideIdx + 1); });
 
   // 7. 수행 사례 업종 필터 + 상세 모달
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
@@ -218,7 +341,7 @@
     caseModal.addEventListener('click', function (e) { if (e.target === caseModal) caseModal.classList.remove('open'); });
   }
 
-  // 8. 칼럼 검색 · 필터 · 아코디언 (/insights 및 메인 FAQ)
+  // 8. 칼럼 검색 · 필터 · 아코디언
   const insightTabs = document.querySelectorAll('[data-insight-tab]');
   const insightSearch = document.getElementById('insightSearch');
   const insightCards = document.querySelectorAll('[data-insight-cat]');
@@ -260,7 +383,7 @@
     });
   });
 
-  // 9. 상담 문의 유형 전환 및 무마찰 발송 (/diagnose)
+  // 9. 상담 문의 유형 전환 및 1클릭 자동 서버 접수 (AJAX + 웹메일 백업)
   const groupData = {
     enterprise: {
       title: '기업, 병원, 대학, 재단 자문',
@@ -324,6 +447,8 @@
   const docHintEl = document.getElementById('docHintText');
   const areaSelect = document.getElementById('inquiryArea');
   const trackInput = document.getElementById('selectedTrack');
+  const memoField = document.getElementById('inquiryMemo');
+  const memoCounter = document.getElementById('memoCounter');
   let currentGroup = 'enterprise';
 
   function updateScore() {
@@ -383,17 +508,22 @@
     const params = new URLSearchParams(window.location.search);
     const preset = params.get('type') || params.get('track');
     const presetArea = params.get('area') || '';
+    const presetMemo = params.get('memo') || '';
     renderGroup(groupData[preset] ? preset : 'enterprise', presetArea);
+    if (presetMemo && memoField) {
+      memoField.value = presetMemo;
+      if (memoCounter) memoCounter.textContent = memoField.value.length + ' / 500';
+    }
   }
 
-  const memoField = document.getElementById('inquiryMemo');
-  const memoCounter = document.getElementById('memoCounter');
   if (memoField && memoCounter) {
     memoField.addEventListener('input', function () { memoCounter.textContent = memoField.value.length + ' / 500'; });
   }
 
   const diagForm = document.getElementById('diagnoseForm');
+  const submitBtn = document.getElementById('diagSubmitBtn');
   const feedbackBox = document.getElementById('submitFeedback');
+  const feedbackTitle = document.getElementById('submitFeedbackTitle');
   const feedbackText = document.getElementById('submitFeedbackText');
   const mailtoBtn = document.getElementById('mailtoFallbackBtn');
   const gmailWebBtn = document.getElementById('gmailWebBtn');
@@ -409,61 +539,86 @@
 
       const checkedTexts = Array.from(document.querySelectorAll('#diagCheckContainer input:checked')).map(function (c) { return '- ' + c.value; });
       const payload = {
-        submitted_at: new Date().toISOString(),
-        group: (trackInput ? trackInput.value : currentGroup),
-        name_title: (document.getElementById('contactName') || {}).value || '',
-        org_name: (document.getElementById('orgName') || {}).value || '',
-        email: (document.getElementById('contactEmail') || {}).value || '',
-        phone: (document.getElementById('contactPhone') || {}).value || '',
-        area: (areaSelect || {}).value || '',
-        source: (document.getElementById('leadSource') || {}).value || '',
-        doc_ready: (document.getElementById('docReady') || {}).value || '',
-        memo: (memoField || {}).value || '',
-        checked_count: checkedTexts.length,
-        checked_items: checkedTexts
+        _subject: '[투렌즈 사전검토 신청] ' + ((document.getElementById('orgName') || {}).value || '') + ' / ' + ((areaSelect || {}).value || ''),
+        _template: 'table',
+        문의유형: (trackInput ? trackInput.value : currentGroup),
+        성함직책: (document.getElementById('contactName') || {}).value || '',
+        소속기관: (document.getElementById('orgName') || {}).value || '',
+        회신이메일: (document.getElementById('contactEmail') || {}).value || '',
+        연락처: (document.getElementById('contactPhone') || {}).value || '',
+        상담분야: (areaSelect || {}).value || '',
+        알게된경로: (document.getElementById('leadSource') || {}).value || '',
+        서류전달: (document.getElementById('docReady') || {}).value || '',
+        체크항목: checkedTexts.join(' | ') || '미선택',
+        문의내용: (memoField || {}).value || '(없음)'
       };
-
-      const webhookUrl = diagForm.getAttribute('data-webhook');
-      if (webhookUrl && webhookUrl.indexOf('https://') === 0) {
-        fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
-      }
 
       const lines = [
         '[투렌즈 무료 사전검토 신청]',
-        '문의 유형: ' + payload.group,
-        '성함 및 직책: ' + payload.name_title,
-        '소속 기관명: ' + payload.org_name,
-        '회신 이메일: ' + payload.email,
-        '연락처: ' + payload.phone,
-        '상담 분야: ' + payload.area,
-        '알게 된 경로: ' + payload.source,
-        '서류 전달 방식: ' + payload.doc_ready,
-        '체크 항목(' + payload.checked_count + '건):',
+        '문의 유형: ' + payload.문의유형,
+        '성함 및 직책: ' + payload.성함직책,
+        '소속 기관명: ' + payload.소속기관,
+        '회신 이메일: ' + payload.회신이메일,
+        '연락처: ' + payload.연락처,
+        '상담 분야: ' + payload.상담분야,
+        '알게 된 경로: ' + payload.알게된경로,
+        '서류 전달 방식: ' + payload.서류전달,
+        '체크 항목(' + checkedTexts.length + '건):',
         checkedTexts.join('\n') || '- 미선택',
         '',
         '문의 내용:',
-        payload.memo || '(없음)'
+        payload.문의내용
       ];
       latestSummaryText = lines.join('\n');
 
-      const subjectRaw = '[투렌즈 사전검토] ' + payload.org_name + ' / ' + payload.area;
-      const subject = encodeURIComponent(subjectRaw);
+      const subject = encodeURIComponent(payload._subject);
       const bodyEnc = encodeURIComponent(latestSummaryText);
-
-      if (mailtoBtn) {
-        mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + bodyEnc);
-      }
-      if (gmailWebBtn) {
-        gmailWebBtn.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL) + '&su=' + subject + '&body=' + bodyEnc);
-      }
+      if (mailtoBtn) mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + bodyEnc);
+      if (gmailWebBtn) gmailWebBtn.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL) + '&su=' + subject + '&body=' + bodyEnc);
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(latestSummaryText).catch(function () {});
       }
 
-      feedbackText.textContent = payload.org_name + ' (' + payload.name_title + ') 상담 신청 내용이 클립보드에도 자동 복사되었습니다. 편하신 메일 방식(기본 메일 앱, Gmail 웹, 또는 사내 웹메일 붙여넣기)으로 보내주시면 3영업일 안에 담당 회계사가 직접 회신드립니다.';
-      feedbackBox.classList.add('visible');
-      feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 전송 중...';
+      }
+
+      const customWebhook = diagForm.getAttribute('data-webhook');
+      const targetEndpoint = (customWebhook && customWebhook.indexOf('https://') === 0) ? customWebhook : AJAX_SUBMIT_ENDPOINT;
+
+      fetch(targetEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '접수 완료';
+          }
+          if (res && (res.success === 'true' || res.success === true)) {
+            if (feedbackTitle) feedbackTitle.textContent = '담당 회계사 앞으로 상담 접수가 완료되었습니다';
+            feedbackText.textContent = payload.소속기관 + ' (' + payload.성함직책 + ') 신청 내역이 전용 메일(lh20261001@gmail.com)로 자동 전송되었습니다. 과세내역서 등 참고 서류 1부를 바로 첨부해 보내시려면 아래 메일 버튼을 이용해 주십시오.';
+          } else {
+            if (feedbackTitle) feedbackTitle.textContent = '상담 신청 내용이 정리·자동 복사되었습니다';
+            feedbackText.textContent = payload.소속기관 + ' (' + payload.성함직책 + ') 상담 신청 내용이 클립보드에 자동 복사되었습니다. 아래 버튼 중 편하신 방식으로 발송해 주시면 3영업일 안에 담당 회계사가 직접 회신드립니다.';
+          }
+          feedbackBox.classList.add('visible');
+          feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        })
+        .catch(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '상담 신청하기 →';
+          }
+          if (feedbackTitle) feedbackTitle.textContent = '상담 신청 내용이 정리·자동 복사되었습니다';
+          feedbackText.textContent = payload.소속기관 + ' (' + payload.성함직책 + ') 상담 신청 내용이 클립보드에 자동 복사되었습니다. 아래 버튼(기본 메일 앱, Gmail 웹, 사내 웹메일 붙여넣기)으로 보내주시면 3영업일 안에 담당 회계사가 직접 회신드립니다.';
+          feedbackBox.classList.add('visible');
+          feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
     });
   }
 
@@ -487,7 +642,13 @@
     });
   }
 
-  // 10. 뉴스레터 및 개인정보 모달
+  // 10. 인쇄 버튼 (executive-brief.html)
+  const printBriefBtn = document.getElementById('printBriefBtn');
+  if (printBriefBtn) {
+    printBriefBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  // 11. 뉴스레터 및 개인정보 모달
   function bindModal(openSelector, modalId, closeId) {
     const modal = document.getElementById(modalId);
     const closeBtn = document.getElementById(closeId);
@@ -506,7 +667,18 @@
   if (newsForm && newsMsg) {
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      newsMsg.textContent = '구독 신청이 완료되었습니다. 격주 화요일 오전에 핵심 실무 해설과 주요 세법 일정을 보내드립니다.';
+      const nlPayload = {
+        _subject: '[투렌즈 레터 구독 신청] ' + ((document.getElementById('nlOrg') || {}).value || ''),
+        성함직책: (document.getElementById('nlName') || {}).value || '',
+        소속기관: (document.getElementById('nlOrg') || {}).value || '',
+        구독이메일: (document.getElementById('nlEmail') || {}).value || ''
+      };
+      fetch(AJAX_SUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(nlPayload)
+      }).catch(function () {});
+      newsMsg.textContent = '구독 신청이 접수되었습니다. 격주 화요일 오전에 핵심 실무 해설과 주요 세법 일정을 보내드립니다.';
       newsMsg.style.display = 'block';
     });
   }

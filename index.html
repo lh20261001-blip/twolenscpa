@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://lh20261001-blip.github.io/twolenscpa/">
   <meta property="og:image" content="https://lh20261001-blip.github.io/twolenscpa/assets/img/hero_vesica.jpg">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
         "name": "재산세나 법인세 경정청구를 하면 현장실사나 세무조사 불이익이 생기지 않나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "임대나 미신고 가설물이 섞인 필지, 양산 시제품 구간처럼 다툼 소지가 있는 항목은 청구 전에 먼저 제외합니다. 추징 위험을 사전에 걸러내고 근거가 명확한 안전 구간만 선별해 진행합니다."
+          "text": "국세기본법 제81조의6에 따라 적법한 경정청구 자체는 세무조사 선정 사유에 해당하지 않습니다. 또한 임대나 미신고 가설물이 섞인 필지, 양산 시제품 구간은 청구 전에 먼저 제외하고 근거가 명확한 안전 구간만 선별합니다."
         }
       },
       {
@@ -98,7 +98,7 @@
   </header>
 
   <main>
-    <!-- 1. 첫 화면: 줄글 제거 + 핵심 3대 실적 카드 + 고전 이중 원 교차 비주얼 & 표 형식 1부 안내 -->
+    <!-- 1. 첫 화면: 핵심 3대 실적 카드 + 고전 이중 원 교차 비주얼 & 표 형식 1부 안내 -->
     <section class="hero-v7">
       <div class="container">
         <div class="hero-editorial">
@@ -126,13 +126,14 @@
 
             <div class="btn-row" style="margin-top:0;">
               <a href="diagnose.html" class="btn btn-primary">무료 사전검토 신청 →</a>
-              <a href="track-record.html" class="btn btn-outline">사례 도표 전체 보기</a>
+              <a href="#simulator" class="btn btn-outline">15초 자가 시뮬레이터</a>
+              <a href="executive-brief.html" class="btn btn-subtle">임원 보고용 요약서 (PDF)</a>
             </div>
           </div>
 
           <aside class="hero-ledger" aria-label="이중 원장 대조 구조 및 분야별 준비 서류 1부">
             <div class="hero-ledger-banner">
-              <img src="assets/img/hero_vesica.jpg" alt="회계원장과 부동산·전산 대장의 교차 대조를 상징하는 고전 기하학 이중 원 문양" width="1200" height="675">
+              <img src="assets/img/hero_vesica.jpg" alt="회계원장과 부동산·전산 대장의 대조를 상징하는 고전 기하학 이중 원 문양" width="1200" height="675">
               <span class="hero-ledger-caption">회계·결산 원장 × 부동산·전산 대장 1:1 대조</span>
             </div>
             <div class="hero-ledger-body">
@@ -172,7 +173,29 @@
       </div>
     </section>
 
-    <!-- 2. 주요 수행 사례 4대 핵심 도표 (보유세 감액 · 추징 예방 · 법인세 실수령 · 승계 현금 비교) -->
+    <!-- 공신력 배지 스트립 (제언 6: 삼정KPMG 대표강사 · XBRL 대표 · 90개사 IT감사 · 17종 특강) -->
+    <div class="cred-strip" aria-label="수행 파트너 검증 이력">
+      <div class="container cred-strip-grid">
+        <div class="cred-item">
+          <strong>전 삼정KPMG 법인 대표강사 2인</strong>
+          <span>회계사 대상 감사 · IFRS 18 · IT감사 직강</span>
+        </div>
+        <div class="cred-item">
+          <strong>상장·대기업 90여 개사 IT·회계감사</strong>
+          <span>상장사 16개사 XBRL 구축 전담 대표 경력</span>
+        </div>
+        <div class="cred-item">
+          <strong>75개+ 병원·대학·재단·외감 진단</strong>
+          <span>전국 246개 지자체 감면조례 연혁 대조</span>
+        </div>
+        <div class="cred-item">
+          <strong>표준 17종·28모듈 특강 · 전문지 기고</strong>
+          <span>상장사 협회 · 병원 단체 · 상공회의소 초빙</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 주요 수행 사례 4대 핵심 도표 -->
     <section class="section section-tint">
       <div class="container">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:8px;">
@@ -334,7 +357,7 @@
               </div>
               <div class="chart-group">
                 <div class="chart-group-title">
-                  <span>동일 세액공제 원장 기준 적용 순서 재편</span>
+                  <span>당초 50.0억 → 35.0억으로 세액 감액 (순환급 15.0억)</span>
                   <span class="chart-delta">농특세 20% 차감 해소</span>
                 </div>
                 <div class="bar-row">
@@ -438,11 +461,145 @@
       </div>
     </section>
 
-    <!-- 3. 재무팀이 망설이는 4가지 이유: 줄글 대신 기존 방식 vs 투렌즈 비교 매트릭스 -->
+    <!-- 3. 무로그인 15초 자가 시뮬레이터 도표 2종 (제언 2: 인증·연락처 입력 없이 즉시 시뮬레이션) -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <span class="eyebrow">무로그인 15초 자가 시뮬레이터</span>
+        <h2>인증이나 연락처 입력 없이 우리 기관 조건을 눌러보세요<span class="accent-dot">.</span></h2>
+        <p class="hero-sub-concise" style="margin-bottom:0;">
+          홈택스 인증서 연동 없이 세 가지 조건만 선택하시면 중점 점검 구간과 예상 세후 격차를 바로 확인하실 수 있습니다.
+        </p>
+
+        <div class="sim-shell reveal">
+          <div class="sim-mode-tabs" role="tablist" aria-label="시뮬레이터 종류 선택">
+            <button type="button" class="sim-mode-btn active" data-sim-mode="prop">
+              01 · 보유세 및 2027 부속토지 5% 진단기
+              <span>병원 · 공장 · 사옥 · 대학·재단의 환급 여력과 추징 주의도</span>
+            </button>
+            <button type="button" class="sim-mode-btn" data-sim-mode="exit">
+              02 · 창업주 승계 · 배당 · 지분매각 세후 현금 비교기
+              <span>기업가치 50억~500억 구간별 세후 실제 남는 현금 시뮬레이션</span>
+            </button>
+          </div>
+
+          <!-- 시뮬레이터 1: 보유세 -->
+          <div id="propSimPanel" class="sim-panel active" data-sim-panel="prop">
+            <div>
+              <div class="sim-control-group">
+                <span class="sim-control-label">1. 보유 부동산 유형</span>
+                <div class="sim-pills">
+                  <button type="button" class="sim-pill active" data-prop-group="asset" data-prop-val="hosp">병원 · 의료재단</button>
+                  <button type="button" class="sim-pill" data-prop-group="asset" data-prop-val="factory">공장 · 산업단지</button>
+                  <button type="button" class="sim-pill" data-prop-group="asset" data-prop-val="hq">본사 사옥 · 복합시설</button>
+                  <button type="button" class="sim-pill" data-prop-group="asset" data-prop-val="nonprofit">대학 · 종교 · 공익재단</button>
+                </div>
+              </div>
+              <div class="sim-control-group">
+                <span class="sim-control-label">2. 연간 재산세 · 종부세 합산 납부 규모</span>
+                <div class="sim-pills">
+                  <button type="button" class="sim-pill" data-prop-group="tax" data-prop-val="low">연 3천만~1억 원</button>
+                  <button type="button" class="sim-pill active" data-prop-group="tax" data-prop-val="mid">연 1억~5억 원</button>
+                  <button type="button" class="sim-pill" data-prop-group="tax" data-prop-val="high">연 5억 원 이상</button>
+                </div>
+              </div>
+              <div class="sim-control-group">
+                <span class="sim-control-label">3. 현재 가장 가까운 상황</span>
+                <div class="sim-pills">
+                  <button type="button" class="sim-pill active" data-prop-group="issue" data-prop-val="split">7월 건물 감면 · 9월 토지 과세</button>
+                  <button type="button" class="sim-pill" data-prop-group="issue" data-prop-val="mixed">임대 · 가설물 일부 혼재</button>
+                  <button type="button" class="sim-pill" data-prop-group="issue" data-prop-val="newbuild">최근 5년 신·증축 / 넓은 토지</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-output-box" aria-live="polite">
+              <div class="sim-output-head">
+                <strong style="font-size:0.94rem;">조건별 사전 진단 도표</strong>
+                <span id="simPropBadge" class="sim-output-badge">병원·의료재단 · 연 1억~5억 원</span>
+              </div>
+              <div class="case-mini-bars" style="background:#FFFFFF;">
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">환급 여력</span>
+                  <div class="mini-bar-track"><div id="simPropBarRefund" class="mini-bar-fill accent" style="width:86%;"></div><span id="simPropTxtRefund" class="mini-bar-txt light">5년 환급·감액 여력 (수억~십수억 원대 구간 점검)</span></div>
+                </div>
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">추징 주의도</span>
+                  <div class="mini-bar-track"><div id="simPropBarRisk" class="mini-bar-fill muted" style="width:60%;"></div><span id="simPropTxtRisk" class="mini-bar-txt">보통 · 공부·현황 대조 후 안전 청구</span></div>
+                </div>
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">2027 영향</span>
+                  <div class="mini-bar-track"><div id="simPropBarY27" class="mini-bar-fill ink" style="width:86%;"></div><span id="simPropTxtY27" class="mini-bar-txt light">2027.06 부속토지 5% 상향 선제 점검 권고</span></div>
+                </div>
+              </div>
+              <div id="simPropNote" class="sim-result-note"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
+                <span class="small-note">필요 서류: <strong>최근 과세내역서 1부</strong></span>
+                <a id="simPropCta" href="diagnose.html" class="btn btn-primary" style="padding:10px 18px; font-size:0.84rem;">이 조건으로 3영업일 검토 신청 →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 시뮬레이터 2: 승계·배당·매각 세후 순현금 비교 -->
+          <div id="exitSimPanel" class="sim-panel" data-sim-panel="exit">
+            <div>
+              <div class="sim-control-group">
+                <span class="sim-control-label">1. 예상 기업가치 (지분 100% 기준)</span>
+                <div class="sim-pills">
+                  <button type="button" class="sim-pill" data-ev-val="50">50억 원</button>
+                  <button type="button" class="sim-pill active" data-ev-val="100">100억 원</button>
+                  <button type="button" class="sim-pill" data-ev-val="200">200억 원</button>
+                  <button type="button" class="sim-pill" data-ev-val="300">300억 원</button>
+                  <button type="button" class="sim-pill" data-ev-val="500">500억 원</button>
+                </div>
+              </div>
+              <div class="sim-control-group">
+                <span class="sim-control-label">2. 창업주 및 특수관계인 합산 지분율</span>
+                <div class="sim-pills">
+                  <button type="button" class="sim-pill" data-share-val="0.6">60%</button>
+                  <button type="button" class="sim-pill" data-share-val="0.8">80%</button>
+                  <button type="button" class="sim-pill active" data-share-val="1.0">100%</button>
+                </div>
+              </div>
+              <p class="small-note" style="margin:14px 0 0;">
+                * 본 도표는 법정 최고세율 구간(일반 상속 50%, 종합 배당 49.5%, 중소·중견 주식 양도세·지방소득세 22~27.5%)을 기준으로 한 단순 비교이며, 취득가액과 가업상속공제 적격 여부는 재무제표 확인 시 정밀 반영합니다.
+              </p>
+            </div>
+
+            <div class="sim-output-box" aria-live="polite">
+              <div class="sim-output-head">
+                <strong style="font-size:0.94rem;">경로별 세후 보유 현금 시뮬레이션</strong>
+                <span id="simExitBadge" class="sim-output-badge">지분가치 100억 원 기준</span>
+              </div>
+              <div class="case-mini-bars" style="background:#FFFFFF;">
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">일반 상속</span>
+                  <div class="mini-bar-track"><div id="simExitBarInh" class="mini-bar-fill muted" style="width:50%;"></div><span id="simExitTxtInh" class="mini-bar-txt">세후 약 50억 원 (일반 상속 최고 50% 가정)</span></div>
+                </div>
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">배당 인출</span>
+                  <div class="mini-bar-track"><div id="simExitBarDiv" class="mini-bar-fill muted" style="width:51%;"></div><span id="simExitTxtDiv" class="mini-bar-txt">세후 약 50.5억 원 (배당 종합과세 최고 49.5%)</span></div>
+                </div>
+                <div class="mini-bar-row">
+                  <span class="mini-bar-lbl">지분 매각</span>
+                  <div class="mini-bar-track"><div id="simExitBarSale" class="mini-bar-fill accent" style="width:74%;"></div><span id="simExitTxtSale" class="mini-bar-txt light">세후 약 72.7억 원 (양도세·지방세 22~27.5%)</span></div>
+                </div>
+              </div>
+              <div id="simExitNote" class="sim-result-note"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
+                <span class="small-note">필요 서류: <strong>최근 재무제표 1부</strong></span>
+                <a id="simExitCta" href="diagnose.html" class="btn btn-primary" style="padding:10px 18px; font-size:0.84rem;">우리 법인 1장 비교표 요청 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 자동 환급 플랫폼·일반 경정 조직과의 차이 + 법적 안전·사후소명 보장 (제언 3) -->
     <section class="section section-alt">
       <div class="container">
-        <span class="eyebrow">기존 자문과의 구조적 차이</span>
-        <h2>재무팀이 검토를 미루던 네 가지 부담을 덜어냈습니다<span class="accent-dot">.</span></h2>
+        <span class="eyebrow">자동 조회 플랫폼 · 일반 경정과의 차이</span>
+        <h2>예상 환급액 과장이나 알림톡 유도 없이,<br>안전이 검증된 구간만 청구부터 사후소명까지 책임집니다<span class="accent-dot">.</span></h2>
 
         <div class="vs-matrix-grid reveal">
           <article class="vs-card">
@@ -453,13 +610,13 @@
             </div>
             <div class="vs-flow">
               <div class="vs-box old">
-                <span class="vs-box-tag">일반 경정 제안</span>
-                환급액만 키워 일괄 청구 → 가설물·임대 노출 시 추징 위험
+                <span class="vs-box-tag">자동 플랫폼 · 일반 제안</span>
+                홈택스 숫자만 읽어 예상액 과장 → 가설물·시제품 추징 노출
               </div>
               <div class="vs-arrow">→</div>
               <div class="vs-box new">
                 <span class="vs-box-tag">투렌즈 대조 검토</span>
-                위험 필지·시제품 구간 사전 제외 → 다툼 없는 안전 구간만 청구
+                위험 필지·양산 시제품 사전 제외 → 다툼 없는 안전 구간만 청구
               </div>
             </div>
           </article>
@@ -467,18 +624,18 @@
           <article class="vs-card">
             <div class="vs-card-head">
               <span class="vs-num">02</span>
-              <h3 class="vs-title">실무팀 서류 준비 부담</h3>
-              <span class="vs-badge">15종 → 1부</span>
+              <h3 class="vs-title">인증 보안 및 실무팀 서류 부담</h3>
+              <span class="vs-badge">인증서 불필요 · 1부</span>
             </div>
             <div class="vs-flow">
               <div class="vs-box old">
-                <span class="vs-box-tag">일반 경정 제안</span>
-                착수 전 대장·도면·원장 12~15종 발급 요청 (2~4주 소요)
+                <span class="vs-box-tag">자동 플랫폼 · 일반 제안</span>
+                법인 인증서 스크래핑 요구 또는 공적 서류 15종 발급 요청
               </div>
               <div class="vs-arrow">→</div>
               <div class="vs-box new">
                 <span class="vs-box-tag">투렌즈 대조 검토</span>
-                공적 대장·조례 선행 조회 → 보유 서류 1부로 3영업일 판별
+                인증서 연동 없이 공적 대장 선행 조회 → 보유 서류 1부로 판별
               </div>
             </div>
           </article>
@@ -491,8 +648,8 @@
             </div>
             <div class="vs-flow">
               <div class="vs-box old">
-                <span class="vs-box-tag">일반 단편 자문</span>
-                회계장부, 부동산 과세대장, 전산 보안 집계를 각 부서가 따로 관리
+                <span class="vs-box-tag">단편 세무·보안 자문</span>
+                회계장부, 부동산 과세대장, KISA 보안 집계를 따로 관리
               </div>
               <div class="vs-arrow">→</div>
               <div class="vs-box new">
@@ -505,26 +662,44 @@
           <article class="vs-card">
             <div class="vs-card-head">
               <span class="vs-num">04</span>
-              <h3 class="vs-title">수행 인력과 책임 구조</h3>
-              <span class="vs-badge">파트너 2인 직접</span>
+              <h3 class="vs-title">수행 인력과 사후소명 책임</h3>
+              <span class="vs-badge">파트너 2인 끝까지 전담</span>
             </div>
             <div class="vs-flow">
               <div class="vs-box old">
                 <span class="vs-box-tag">영업 분리형 조직</span>
-                계약 시에만 임원 참석 → 실제 검토는 경험 적은 담당자에게 이관
+                계약 후 담당자 이관 · 사후관리 기한 도래 시 대응 공백
               </div>
               <div class="vs-arrow">→</div>
               <div class="vs-box new">
                 <span class="vs-box-tag">투렌즈 대조 검토</span>
-                첫 서류 검토부터 관청 소명까지 허세환·이다니엘 회계사 직접 수행
+                관청 조사관 소명 직접 수행 + 사후관리 기한 일정표 제공
               </div>
             </div>
           </article>
         </div>
+
+        <div class="safety-law-grid reveal">
+          <div class="safety-law-card">
+            <span class="safety-law-tag">법적 근거 · 국세기본법 제81조의6</span>
+            <h3 style="font-size:0.98rem; margin-bottom:6px;">경정청구는 세무조사 선정 사유가 아닙니다</h3>
+            <p class="small-note" style="margin:0;">적법한 과오납 정정 청구는 법령상 세무조사 선정 사유에 포함되지 않으며, 다툼 소지가 있는 항목은 청구 전 미리 덜어냅니다.</p>
+          </div>
+          <div class="safety-law-card">
+            <span class="safety-law-tag">관청 대응 · 조사관 소명 직접 전담</span>
+            <h3 style="font-size:0.98rem; margin-bottom:6px;">세무서·구청 소명을 회계사가 직접 맡습니다</h3>
+            <p class="small-note" style="margin:0;">청구서만 넣고 끝내지 않습니다. 담당 조사관의 법리·원장 확인 요청을 수행 파트너가 직접 응대해 실무팀 부담을 줄입니다.</p>
+          </div>
+          <div class="safety-law-card">
+            <span class="safety-law-tag">사후 관리 · 유예기한 일정표 제공</span>
+            <h3 style="font-size:0.98rem; margin-bottom:6px;">고용유지·직접사용 사후관리까지 챙깁니다</h3>
+            <p class="small-note" style="margin:0;">환급 이후 인원 유지나 부동산 직접사용 유예기한 위반으로 추징되지 않도록 연도별 사후관리 점검표를 함께 전달합니다.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. 다크 에디토리얼 대비 섹션: 4단계 비용 0원 진행 절차 -->
+    <!-- 5. 다크 에디토리얼 대비 섹션: 4단계 비용 0원 진행 절차 -->
     <section class="section section-dark">
       <div class="container">
         <span class="eyebrow">투명한 4단계 진행 절차</span>
@@ -555,7 +730,7 @@
       </div>
     </section>
 
-    <!-- 5. 주요 업무 분야 4대 영역 -->
+    <!-- 6. 주요 업무 분야 4대 영역 -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">주요 업무 분야</span>
@@ -589,7 +764,7 @@
               <h3>IT전산감사, 2027 정보보호공시, ISMS-P</h3>
               <div class="service-doc-pill"><strong>사전검토 1부:</strong> 정보보호 투자 집계표 또는 감사 지적 메모</div>
               <ul>
-                <li>내부회계관리제도 ITGC·ITAC 및 퇴사자 계정·변경 통제 로그 점검</li>
+                <li>금감원 감리 IT 지적(35%) 대응 ITGC·ITAC 및 퇴사자 계정·로그 점검</li>
                 <li>상장사, 상급병원 KISA 사후검증 23개 항목 회계원장 1:1 대조</li>
               </ul>
             </div>
@@ -608,7 +783,7 @@
               <h3>K-IFRS 18, XBRL, 제조 원가 및 공공기관 결산</h3>
               <div class="service-doc-pill"><strong>사전검토 1부:</strong> 결산 손익계산서(계정과목표) 1부</div>
               <ul>
-                <li>2027년 영업·투자·재무 3범주 ERP 계정 매핑 및 16개사 XBRL 실무</li>
+                <li>2027년 영업·투자·재무 3범주 4대 ERP 계정 매핑 및 16개사 XBRL 실무</li>
                 <li>제조 원가수불 검증 및 해외 공장 이전 총비용(TCO) 비교</li>
               </ul>
             </div>
@@ -638,15 +813,40 @@
           </article>
         </div>
 
-        <div class="card-subtle reveal" style="margin-top:24px; background:var(--surface);">
-          <div class="card-meta"><span>병·의원 및 성장기업 전담 자문</span></div>
-          <h3 style="margin-bottom:6px;">개원의 법인전환 현금흐름 설계 · 스타트업 RCPS·R&amp;D·투자실사(FDD)</h3>
-          <a href="diagnose.html?type=growth" class="card-link">병·의원 및 성장기업 자문 신청 →</a>
+        <!-- 파트너 2인 흑백 실사 프로필 + 임원 보고용 요약서 브리프 (제언 1 & 제언 4) -->
+        <div class="partner-strip-band reveal">
+          <div>
+            <span class="impact-tag">전담 파트너 직접 수행 · 내부 품의 지원</span>
+            <h3 style="margin:0 0 8px;">처음 서류 검토부터 관청 소명까지 두 회계사가 직접 맡습니다</h3>
+            <p class="small-note" style="margin:0 0 16px;">
+              상담 신청 전 CFO·경영진에게 먼저 공유하실 수 있도록 4대 영역 정량 지표와 진행 절차를 A4 2쪽 요약서로 정리해 두었습니다.
+            </p>
+            <div class="btn-row" style="margin-top:0;">
+              <a href="executive-brief.html" class="btn btn-primary" style="padding:11px 20px; font-size:0.86rem;">임원 보고용 2쪽 요약서 (PDF 인쇄·저장) →</a>
+              <a href="partners.html" class="btn btn-outline" style="padding:11px 18px; font-size:0.86rem;">파트너 상세 약력 보기</a>
+            </div>
+          </div>
+          <div class="partner-duo-row">
+            <div class="partner-mini-card">
+              <img src="assets/img/partner_heo_bw.jpg" alt="허세환 공인회계사·세무사" class="partner-photo" width="84" height="105" loading="lazy">
+              <div>
+                <strong>허세환 회계사·세무사</strong>
+                <span>전 삼정KPMG 부장 · 법인 대표강사<br>75개+ 기관 세무·IT감사 총괄</span>
+              </div>
+            </div>
+            <div class="partner-mini-card">
+              <img src="assets/img/partner_lee_bw.jpg" alt="이다니엘 공인회계사" class="partner-photo" width="84" height="105" loading="lazy">
+              <div>
+                <strong>이다니엘 회계사</strong>
+                <span>전 삼정KPMG 이사 · XBRL 전담 대표<br>대기업 감사 11년 · 2차 검증 총괄</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. 최신 실무 칼럼 (네이버 블로그 양방향 연동) -->
+    <!-- 7. 최신 실무 칼럼 (네이버 블로그 양방향 연동) -->
     <section class="section section-alt">
       <div class="container">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px;">
@@ -701,7 +901,7 @@
       </div>
     </section>
 
-    <!-- 7. 주요 법정 일정 표 + 자주 묻는 질문 + 하단 상담 배너 -->
+    <!-- 8. 주요 법정 일정 표 + 자주 묻는 질문 + 하단 상담 배너 -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">주요 법정 기한</span>
@@ -768,7 +968,7 @@
             </button>
             <div class="accordion-panel">
               <p class="small-note" style="margin:14px 0 0; font-size:0.92rem; color:var(--ink);">
-                임대나 미신고 가설물이 섞인 필지, 양산용 시제품처럼 다툼 소지가 있는 항목은 청구 전에 먼저 제외합니다. 공부와 판례 근거가 명확한 안전 구간만 선별해 진행합니다.
+                국세기본법 제81조의6에 따라 적법한 경정청구 자체는 세무조사 선정 사유에 해당하지 않습니다. 또한 임대나 미신고 가설물이 섞인 필지, 양산용 시제품처럼 다툼 소지가 있는 항목은 청구 전에 먼저 제외하고 안전 구간만 선별합니다.
               </p>
             </div>
           </div>
@@ -803,7 +1003,10 @@
             <h3>과세내역서 1부나 메모 한 줄이면 충분합니다</h3>
             <p>접수 후 3영업일 안에 허세환, 이다니엘 회계사가 직접 검토해 비공개로 회신드립니다.</p>
           </div>
-          <a href="diagnose.html" class="btn btn-white">무료 사전검토 신청 →</a>
+          <div class="btn-row" style="margin-top:0;">
+            <a href="diagnose.html" class="btn btn-white">무료 사전검토 신청 →</a>
+            <a href="executive-brief.html" class="btn btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.4);">임원 보고용 요약서 (PDF)</a>
+          </div>
         </div>
       </div>
     </section>
@@ -829,8 +1032,9 @@
           </ul>
         </div>
         <div>
-          <div class="footer-heading">콘텐츠 및 문의</div>
+          <div class="footer-heading">브리프 및 콘텐츠</div>
           <ul class="footer-links">
+            <li><a href="executive-brief.html">임원 보고용 2쪽 요약 브리프 (PDF)</a></li>
             <li><a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">투렌즈 네이버 블로그 ↗</a></li>
             <li><a href="insights.html">실무 칼럼 및 판례 해설</a></li>
             <li><a href="#" data-open-newsletter>격주 화요일 투렌즈 레터 구독</a></li>
@@ -838,7 +1042,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>TwoLens CPA | 허세환 회계사·세무사 · 이다니엘 회계사(감사전문가)</span>
+        <span>TwoLens CPA | 담당 회계사 허세환 · 이다니엘</span>
         <span>모든 사례는 비밀유지 원칙에 따라 익명으로 소개합니다.</span>
       </div>
     </div>
@@ -846,6 +1050,7 @@
 
   <div id="floatingBar" class="floating-bar" aria-label="빠른 실행 메뉴">
     <a href="diagnose.html" class="float-btn-primary">무료 사전검토 신청 →</a>
+    <a href="executive-brief.html" class="float-btn-ghost">요약서 PDF</a>
     <a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener" class="float-btn-ghost">블로그 ↗</a>
     <button type="button" class="float-btn-ghost" data-open-newsletter>레터</button>
     <button type="button" id="scrollTopBtn" class="float-btn-ghost" aria-label="맨 위로 이동">↑</button>
@@ -879,6 +1084,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

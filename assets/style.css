@@ -5,19 +5,19 @@
 
 :root {
   --bg: #FFFFFF;
-  --surface: #F7F7F4;
-  --surface-tint: #F1F5F8;
-  --ink: #11151A;
-  --deep-ink: #071726;
-  --deep-ink-card: #0C2135;
-  --muted: #58606B;
-  --subtle: #868E98;
-  --line: #E8ECEF;
-  --line-strong: #D2D8DF;
-  --accent: #0F4C75;
-  --accent-hover: #093553;
-  --accent-soft: #EBF3F8;
-  --dark-card: #0B1928;
+  --surface: #F5F6F8;
+  --surface-tint: #EEF2F6;
+  --ink: #0D1B2A;
+  --deep-ink: #0D1B2A;
+  --deep-ink-card: #132538;
+  --muted: #55606E;
+  --subtle: #848E9B;
+  --line: #E5E9EE;
+  --line-strong: #CFD5DC;
+  --accent: #0D1B2A;
+  --accent-hover: #182E45;
+  --accent-soft: #EDF1F5;
+  --dark-card: #0D1B2A;
   --max-w: 1160px;
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -92,13 +92,13 @@ img { max-width: 100%; height: auto; display: block; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   line-height: 1.05;
 }
 
 .brand-mark {
-  width: 42px;
-  height: 28px;
+  width: 50px;
+  height: 34px;
   flex-shrink: 0;
   display: block;
 }
@@ -109,8 +109,8 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .brand-title {
-  font-size: 1.24rem;
-  font-weight: 800;
+  font-size: 1.08rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink);
 }
@@ -120,12 +120,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .brand-sub {
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--subtle);
+  letter-spacing: 0.16em;
+  color: var(--muted);
   text-transform: uppercase;
-  margin-top: 3px;
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid var(--line-strong);
 }
 
 .main-nav {
@@ -1355,9 +1357,10 @@ table.mck-table tr:last-child td { border-bottom: none; }
 
 .hero-ledger-banner {
   position: relative;
-  height: 186px;
+  height: auto;
+  aspect-ratio: 960 / 430;
   overflow: hidden;
-  background: #EAE5DC;
+  background: #F5F6F8;
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -1690,7 +1693,7 @@ table.mck-table tr:last-child td { border-bottom: none; }
 .hero-v7 {
   padding: 56px 0 64px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, #FAF9F5 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #F5F6F8 0%, #FFFFFF 100%);
 }
 
 .hero-sub-concise {

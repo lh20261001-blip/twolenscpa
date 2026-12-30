@@ -1,4 +1,4 @@
-/* TwoLens CPA v5: 인터랙션 및 블로그 연동 스크립트 */
+/* TwoLens CPA v6: 인터랙션, 서류 1부 미리보기, 스크롤 모션 및 무마찰 상담 전환 스크립트 */
 (function () {
   document.documentElement.classList.add('js-ready');
   const CONTACT_EMAIL = 'lh20261001@gmail.com';
@@ -13,7 +13,30 @@
     });
   }
 
-  // 2. 스크롤 리빌
+  // 2. 상단 읽기 진행 바 + 플로팅 바
+  const progressBar = document.getElementById('scrollProgress');
+  const floatBar = document.getElementById('floatingBar');
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+  function onScrollUpdate() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (floatBar) {
+      floatBar.classList.toggle('visible', scrollTop > 340);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  onScrollUpdate();
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  // 3. 스크롤 리빌 + 도표 비례 막대 애니메이션
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
@@ -35,19 +58,81 @@
     reveals.forEach(function (el) { el.classList.add('in-view'); });
   }
 
-  // 3. 플로팅 바
-  const floatBar = document.getElementById('floatingBar');
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-  if (floatBar) {
-    window.addEventListener('scroll', function () {
-      floatBar.classList.toggle('visible', window.scrollY > 340);
-    }, { passive: true });
-  }
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const barContainers = document.querySelectorAll('.impact-card, .compare-strip-card');
+  if (barContainers.length && 'IntersectionObserver' in window) {
+    const barIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('bars-animated');
+          barIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    barContainers.forEach(function (card) {
+      if (card.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        card.classList.add('bars-animated');
+      } else {
+        barIo.observe(card);
+      }
+    });
+  } else {
+    barContainers.forEach(function (card) { card.classList.add('bars-animated'); });
   }
 
-  // 4. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
+  // 4. 첫 화면 "분야별 필요한 서류 1부 미리보기" 인터랙티브 스위처
+  const heroDocPresets = {
+    property: {
+      doc: '최근 1개년 재산세·종부세 과세내역서 1부',
+      precheck: '건축물·토지대장, 도시계획 고시문, 전국 246개 지자체 감면조례 선행 확인',
+      result: '5개년 안전 환급액 · 제외할 추징 위험 필지 · 2027년 정기 고지 감소액',
+      href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비')
+    },
+    corp: {
+      doc: '최근 사업연도 법인세 세무조정계산서 핵심 서식 1부',
+      precheck: '감사보고서, 고용·투자·R&D 공제 요건, 농특세·최저한세 연동 구조 점검',
+      result: '실수령 기준 추가 환급 가능액 · 시제품·임원 인건비 등 추징 경계선',
+      href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('법인세 세액공제 및 특수 쟁점 5개년 점검')
+    },
+    it: {
+      doc: '전년도 정보보호 투자·인력 집계표 또는 IT감사 지적 메모 1부',
+      precheck: 'KISA 정보보호공시 23개 기준 및 결산 계정과목 매핑 기준 대조',
+      result: '수정공시·과태료 위험 항목 · 회계원장과 전산 집계 일치 보완안',
+      href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('IT전산감사 및 2027 정보보호공시(KISA) 대응')
+    },
+    deal: {
+      doc: '최근 결산 재무제표(또는 주주 구성 요약 메모) 1부',
+      precheck: '감사보고서 기준 정규화 영업현금흐름, 순차입금, 세율 구간 계산',
+      result: '상속 · 배당 · 제3자 지분매각 3안의 세후 순현금 비교표',
+      href: 'diagnose.html?type=enterprise&area=' + encodeURIComponent('M&A, 가업승계, 기업구조개편 자문')
+    }
+  };
+
+  const docSwitchBtns = document.querySelectorAll('[data-doc-switch]');
+  const docValInput = document.getElementById('heroDocInput');
+  const docValPre = document.getElementById('heroDocPrecheck');
+  const docValOut = document.getElementById('heroDocOutput');
+  const docCtaLink = document.getElementById('heroDocCta');
+
+  if (docSwitchBtns.length && docValInput && docValPre && docValOut) {
+    docSwitchBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-doc-switch');
+        const cfg = heroDocPresets[key];
+        if (!cfg) return;
+        docSwitchBtns.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        docValInput.textContent = cfg.doc;
+        docValPre.textContent = cfg.precheck;
+        docValOut.textContent = cfg.result;
+        if (docCtaLink) docCtaLink.setAttribute('href', cfg.href);
+      });
+    });
+  }
+
+  // 5. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
@@ -75,7 +160,7 @@
       .catch(function () {});
   }
 
-  // 5. 대표 사례 캐러셀 (/track-record)
+  // 6. 대표 사례 캐러셀 (/track-record)
   const slides = document.querySelectorAll('[data-carousel-slide]');
   const prevBtn = document.getElementById('carouselPrev');
   const nextBtn = document.getElementById('carouselNext');
@@ -91,7 +176,7 @@
   if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(slideIdx - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(slideIdx + 1); });
 
-  // 6. 수행 사례 업종 필터 + 상세 모달
+  // 7. 수행 사례 업종 필터 + 상세 모달
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
   const caseCards = document.querySelectorAll('[data-case-cat]');
   const countLabel = document.getElementById('caseCountLabel');
@@ -133,7 +218,7 @@
     caseModal.addEventListener('click', function (e) { if (e.target === caseModal) caseModal.classList.remove('open'); });
   }
 
-  // 7. 칼럼 검색 · 필터 · 아코디언 (/insights)
+  // 8. 칼럼 검색 · 필터 · 아코디언 (/insights 및 메인 FAQ)
   const insightTabs = document.querySelectorAll('[data-insight-tab]');
   const insightSearch = document.getElementById('insightSearch');
   const insightCards = document.querySelectorAll('[data-insight-cat]');
@@ -175,7 +260,7 @@
     });
   });
 
-  // 8. 상담 문의 유형 전환 및 자가 점검 (/diagnose)
+  // 9. 상담 문의 유형 전환 및 무마찰 발송 (/diagnose)
   const groupData = {
     enterprise: {
       title: '기업, 병원, 대학, 재단 자문',
@@ -248,15 +333,15 @@
       diagScoreTitle.textContent = '해당하는 항목을 체크하시면 필요한 참고 서류와 검토 방향을 안내해 드립니다.';
       diagScoreBody.textContent = '서류를 미리 다 모으실 필요는 없습니다. 아래 신청서에 간단한 현안만 남겨주셔도 3영업일 안에 담당 회계사가 직접 답변드립니다.';
     } else if (checked === 1) {
-      diagScoreTitle.textContent = checked + '개 항목 해당 · 1차 서면 검토를 권해 드립니다.';
+      diagScoreTitle.textContent = checked + '개 항목 해당 · 핵심 서류 1부 사전검토를 권해 드립니다.';
       diagScoreBody.textContent = '관련 서류 1부나 간단한 현안 메모만 보내주시면 실제 절세 실익과 주의해야 할 추징 위험부터 정리해 회신드립니다.';
     } else {
-      diagScoreTitle.textContent = checked + '개 항목 해당 · 담당 회계사 2인의 종합 사전 검토가 유리합니다.';
+      diagScoreTitle.textContent = checked + '개 항목 해당 · 담당 회계사 2인의 종합 사전검토가 유리합니다.';
       diagScoreBody.textContent = '세목과 전산 원장이 서로 맞물려 있어 재산세와 종부세 연동, 농특세와 최저한세 영향까지 함께 확인하는 편이 안전합니다.';
     }
   }
 
-  function renderGroup(key) {
+  function renderGroup(key, presetArea) {
     currentGroup = key;
     const cfg = groupData[key];
     if (!cfg || !checkContainer) return;
@@ -284,6 +369,7 @@
         const opt = document.createElement('option');
         opt.value = a;
         opt.textContent = a;
+        if (presetArea && a === presetArea) opt.selected = true;
         areaSelect.appendChild(opt);
       });
     }
@@ -294,8 +380,10 @@
     trackTabs.forEach(function (tab) {
       tab.addEventListener('click', function () { renderGroup(tab.getAttribute('data-track-tab')); });
     });
-    const preset = new URLSearchParams(window.location.search).get('type') || new URLSearchParams(window.location.search).get('track');
-    renderGroup(groupData[preset] ? preset : 'enterprise');
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get('type') || params.get('track');
+    const presetArea = params.get('area') || '';
+    renderGroup(groupData[preset] ? preset : 'enterprise', presetArea);
   }
 
   const memoField = document.getElementById('inquiryMemo');
@@ -308,7 +396,9 @@
   const feedbackBox = document.getElementById('submitFeedback');
   const feedbackText = document.getElementById('submitFeedbackText');
   const mailtoBtn = document.getElementById('mailtoFallbackBtn');
+  const gmailWebBtn = document.getElementById('gmailWebBtn');
   const copySummaryBtn = document.getElementById('copySummaryBtn');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
   let latestSummaryText = '';
 
   if (diagForm && feedbackBox && feedbackText) {
@@ -339,11 +429,11 @@
       }
 
       const lines = [
-        '[투렌즈 사전검토 상담 신청]',
+        '[투렌즈 무료 사전검토 신청]',
         '문의 유형: ' + payload.group,
         '성함 및 직책: ' + payload.name_title,
         '소속 기관명: ' + payload.org_name,
-        '이메일: ' + payload.email,
+        '회신 이메일: ' + payload.email,
         '연락처: ' + payload.phone,
         '상담 분야: ' + payload.area,
         '알게 된 경로: ' + payload.source,
@@ -356,10 +446,22 @@
       ];
       latestSummaryText = lines.join('\n');
 
-      const subject = encodeURIComponent('[투렌즈 상담 신청] ' + payload.org_name + ' / ' + payload.area);
-      if (mailtoBtn) mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + encodeURIComponent(latestSummaryText));
+      const subjectRaw = '[투렌즈 사전검토] ' + payload.org_name + ' / ' + payload.area;
+      const subject = encodeURIComponent(subjectRaw);
+      const bodyEnc = encodeURIComponent(latestSummaryText);
 
-      feedbackText.textContent = payload.org_name + ' (' + payload.name_title + ') 상담 내용이 정리되었습니다. 아래 버튼으로 메일을 보내주시거나 내용을 복사해 전달해 주시면, 3영업일 안에 담당 회계사가 직접 회신드립니다.';
+      if (mailtoBtn) {
+        mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + bodyEnc);
+      }
+      if (gmailWebBtn) {
+        gmailWebBtn.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL) + '&su=' + subject + '&body=' + bodyEnc);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestSummaryText).catch(function () {});
+      }
+
+      feedbackText.textContent = payload.org_name + ' (' + payload.name_title + ') 상담 신청 내용이 클립보드에도 자동 복사되었습니다. 편하신 메일 방식(기본 메일 앱, Gmail 웹, 또는 사내 웹메일 붙여넣기)으로 보내주시면 3영업일 안에 담당 회계사가 직접 회신드립니다.';
       feedbackBox.classList.add('visible');
       feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -370,12 +472,22 @@
       if (!latestSummaryText || !navigator.clipboard) return;
       navigator.clipboard.writeText(latestSummaryText).then(function () {
         copySummaryBtn.textContent = '상담 내용 복사 완료';
-        setTimeout(function () { copySummaryBtn.textContent = '상담 내용 텍스트 복사'; }, 2400);
+        setTimeout(function () { copySummaryBtn.textContent = '상담 내용 복사 (사내 웹메일용)'; }, 2400);
       });
     });
   }
 
-  // 9. 모달
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(function () {
+        copyEmailBtn.textContent = '이메일 주소 복사 완료';
+        setTimeout(function () { copyEmailBtn.textContent = '수신 주소 복사 (lh20261001@gmail.com)'; }, 2400);
+      });
+    });
+  }
+
+  // 10. 뉴스레터 및 개인정보 모달
   function bindModal(openSelector, modalId, closeId) {
     const modal = document.getElementById(modalId);
     const closeBtn = document.getElementById(closeId);

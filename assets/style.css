@@ -1,31 +1,34 @@
-/* TwoLens CPA v3 — 하이엔드 미니멀 에디토리얼 디자인 시스템
-   공기감 있는 순백(#FFFFFF) + 웜스톤(#F8F8F6) + 차콜(#14171A) + 아키텍처럴 스틸블루(#0F4C75) 포인트
-   무거운 직각 박스·어두운 네이비 벽 배제, 마일스톤(mstacc.com)급 여백·필 버튼·라운드 에디토리얼 완성도 */
+/* TwoLens CPA v6: 에디토리얼 타이포그래피 + 다크 대비 섹션 + 전환 중심 디자인 시스템 */
 
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+KR:wght@500;700&display=swap");
 
 :root {
   --bg: #FFFFFF;
-  --surface: #F8F8F6;
-  --surface-tint: #F2F6F9;
-  --ink: #14171A;
-  --muted: #5F6670;
-  --subtle: #8B929C;
-  --line: #ECEEF0;
-  --line-strong: #D7DCE1;
+  --surface: #F7F7F4;
+  --surface-tint: #F1F5F8;
+  --ink: #11151A;
+  --deep-ink: #071726;
+  --deep-ink-card: #0C2135;
+  --muted: #58606B;
+  --subtle: #868E98;
+  --line: #E8ECEF;
+  --line-strong: #D2D8DF;
   --accent: #0F4C75;
-  --accent-hover: #0A3756;
+  --accent-hover: #093553;
   --accent-soft: #EBF3F8;
-  --dark-card: #161B22;
+  --dark-card: #0B1928;
   --max-w: 1160px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-pill: 999px;
   --font-sans: "Pretendard Variable", "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  --shadow-soft: 0 12px 36px rgba(15, 23, 42, 0.06);
-  --shadow-hover: 0 18px 44px rgba(15, 76, 117, 0.10);
-  --shadow-float: 0 14px 36px rgba(15, 23, 42, 0.14);
+  --font-serif: "Noto Serif KR", Georgia, serif;
+  --font-num: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+  --shadow-soft: 0 14px 38px rgba(7, 23, 38, 0.06);
+  --shadow-hover: 0 20px 48px rgba(15, 76, 117, 0.11);
+  --shadow-float: 0 16px 40px rgba(7, 23, 38, 0.16);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -62,9 +65,20 @@ img { max-width: 100%; height: auto; display: block; }
   position: sticky;
   top: 0;
   z-index: 120;
-  background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.08s linear;
+  z-index: 125;
 }
 
 .header-inner {
@@ -334,11 +348,12 @@ h3 {
 .kpi-cell { padding-right: 12px; }
 
 .kpi-num {
-  font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.03em;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .kpi-num .plus { color: var(--accent); }
@@ -871,12 +886,14 @@ table.mck-table tr:last-child td { border-bottom: none; }
 .impact-card {
   background: #FFFFFF;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-top: 3px solid var(--deep-ink);
+  border-radius: 4px 4px var(--radius-lg) var(--radius-lg);
   padding: 36px 34px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  font-variant-numeric: tabular-nums;
 }
 
 .impact-head {
@@ -1281,4 +1298,379 @@ table.mck-table tr:last-child td { border-bottom: none; }
   .main-nav.open { display: flex; }
   .search-input { width: 100%; }
   .floating-bar { width: calc(100% - 28px); justify-content: space-between; }
+}
+
+/* ==========================================================================
+   v6 Awwwards Editorial + Marketer Conversion Components
+   ========================================================================== */
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-promise-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.promise-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.promise-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Hero Interactive 1-Document Preview Ledger */
+.hero-ledger {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--deep-ink);
+  border-radius: 6px 6px var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(7, 23, 38, 0.09);
+  overflow: hidden;
+}
+
+.hero-ledger-banner {
+  position: relative;
+  height: 156px;
+  overflow: hidden;
+  background: var(--deep-ink);
+}
+
+.hero-ledger-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+}
+
+.hero-ledger-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  background: rgba(7, 23, 38, 0.82);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero-ledger-body {
+  padding: 22px 24px 24px;
+}
+
+.hero-ledger-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.doc-switch-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.doc-switch-btn {
+  padding: 8px 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+}
+
+.doc-switch-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.doc-switch-btn.active {
+  background: var(--deep-ink);
+  border-color: var(--deep-ink);
+  color: #FFFFFF;
+}
+
+.doc-preview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.doc-preview-row {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-left: 3px solid var(--line-strong);
+}
+
+.doc-preview-row.highlight {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+.doc-preview-label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.doc-preview-row.highlight .doc-preview-label {
+  color: var(--accent);
+}
+
+.doc-preview-val {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.doc-preview-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+}
+
+/* Asymmetric Customer Empathy Section ("어, 이거 우리 얘기네") */
+.empathy-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.empathy-sticky {
+  position: sticky;
+  top: 108px;
+}
+
+.empathy-list {
+  border-top: 2px solid var(--deep-ink);
+}
+
+.empathy-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.empathy-num {
+  font-family: var(--font-num);
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.empathy-q {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.48;
+}
+
+.empathy-a {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.empathy-a strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Animated Impact Bars when revealed */
+.js-ready .impact-card:not(.bars-animated) .bar-fill,
+.js-ready .compare-strip-card:not(.bars-animated) .bar-fill {
+  width: 0% !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .impact-card:not(.bars-animated) .bar-fill,
+  .js-ready .compare-strip-card:not(.bars-animated) .bar-fill {
+    width: var(--target-w, 50%) !important;
+  }
+}
+
+/* Deep Ink Editorial Contrast Section (딩마녀 AI Step 3 Awwwards 배경 전환 리듬) */
+.section-dark {
+  background: var(--deep-ink);
+  color: #FFFFFF;
+  border-bottom: none;
+  position: relative;
+}
+
+.section-dark .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.section-dark .eyebrow::before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.section-dark .accent-dot {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.section-dark h2,
+.section-dark h3 {
+  color: #FFFFFF;
+}
+
+.section-dark .lead {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.dark-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 36px;
+}
+
+.dark-principle-cell {
+  padding: 32px 26px 32px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark-principle-cell:not(:first-child) {
+  padding-left: 26px;
+}
+
+.dark-principle-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.dark-num {
+  font-family: var(--font-num);
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 12px;
+}
+
+.dark-principle-cell h3 {
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+}
+
+.dark-principle-cell p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.72;
+}
+
+.dark-workflow-strip {
+  margin-top: 36px;
+  padding: 26px 30px;
+  background: var(--deep-ink-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dark-step-tag {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.dark-workflow-strip strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.dark-workflow-strip span {
+  display: block;
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.70);
+  line-height: 1.55;
+}
+
+/* Service Card Needed-Doc Pill */
+.service-doc-pill {
+  display: inline-block;
+  margin-top: 4px;
+  margin-bottom: 14px;
+  padding: 5px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.service-doc-pill strong {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .empathy-split { grid-template-columns: 1fr; gap: 28px; }
+  .empathy-sticky { position: static; }
+  .doc-switch-tabs { grid-template-columns: repeat(2, 1fr); }
+  .dark-principles-grid { grid-template-columns: 1fr; }
+  .dark-principle-cell,
+  .dark-principle-cell:not(:first-child) {
+    padding: 22px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .dark-principle-cell:last-child { border-bottom: none; }
+  .dark-workflow-strip { grid-template-columns: 1fr; padding: 22px 20px; }
 }

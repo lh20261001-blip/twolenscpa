@@ -2686,6 +2686,125 @@ table.mck-table tr:last-child td { border-bottom: none; }
   .hero-lens-caption { flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 14px; }
 }
 
+/* 8. High-Visibility Hero Point Stack & Naver Blog V7 Category Bar */
+.hero-top-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-kicker-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  background: var(--deep-ink);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.hero-kicker-txt {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.hero-point-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.hero-point-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--deep-ink);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.hero-point-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--deep-ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.blog-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  margin-bottom: 22px;
+}
+
+.blog-cat-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--deep-ink);
+  margin-right: 4px;
+}
+
+.blog-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.blog-cat-chip:hover {
+  background: var(--deep-ink);
+  border-color: var(--deep-ink);
+  color: #FFFFFF;
+}
+
+.statutory-note {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: var(--subtle);
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  .hero-point-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 10px 12px;
+  }
+  .hero-point-tag {
+    justify-self: start;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 11mm 12mm; }
   body { background: #FFFFFF !important; font-size: 10pt; line-height: 1.48; }

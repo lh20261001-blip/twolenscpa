@@ -1,4 +1,4 @@
-/* TwoLens CPA v3 — 인터랙션 & 블로그 양방향 연동 스크립트 */
+/* TwoLens CPA v5: 인터랙션 및 블로그 연동 스크립트 */
 (function () {
   document.documentElement.classList.add('js-ready');
   const CONTACT_EMAIL = 'lh20261001@gmail.com';
@@ -13,7 +13,7 @@
     });
   }
 
-  // 2. 절제된 스크롤 리빌
+  // 2. 스크롤 리빌
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
@@ -47,7 +47,7 @@
     scrollTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 
-  // 4. 홈페이지 ↔ 네이버 블로그 최신글 동적 피드 (assets/blog_posts.json 연동)
+  // 4. 네이버 블로그 최신 글 연동 (assets/blog_posts.json)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
@@ -65,7 +65,7 @@
                 '<p>' + p.summary + '</p>' +
               '</div>' +
               '<div class="card-actions">' +
-                '<a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">네이버 블로그 원문 →</a>' +
+                '<a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">원문 읽기 →</a>' +
                 '<span class="small-note">' + p.author + '</span>' +
               '</div>' +
             '</article>'
@@ -75,7 +75,7 @@
       .catch(function () {});
   }
 
-  // 5. 대표 익명 랜드마크 캐러셀 (/track-record)
+  // 5. 대표 사례 캐러셀 (/track-record)
   const slides = document.querySelectorAll('[data-carousel-slide]');
   const prevBtn = document.getElementById('carouselPrev');
   const nextBtn = document.getElementById('carouselNext');
@@ -91,7 +91,7 @@
   if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(slideIdx - 1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(slideIdx + 1); });
 
-  // 6. 익명 실적 원장 필터 + 4단 상세 모달
+  // 6. 수행 사례 업종 필터 + 상세 모달
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
   const caseCards = document.querySelectorAll('[data-case-cat]');
   const countLabel = document.getElementById('caseCountLabel');
@@ -109,7 +109,7 @@
           card.style.display = show ? '' : 'none';
           if (show) visible += 1;
         });
-        if (countLabel) countLabel.textContent = '표시 중인 익명 수행 사례: ' + visible + '건';
+        if (countLabel) countLabel.textContent = '조회된 수행 사례: ' + visible + '건';
       });
     });
   }
@@ -133,7 +133,7 @@
     caseModal.addEventListener('click', function (e) { if (e.target === caseModal) caseModal.classList.remove('open'); });
   }
 
-  // 7. 실무 가이드 검색 · 필터 · 아코디언 (/insights)
+  // 7. 칼럼 검색 · 필터 · 아코디언 (/insights)
   const insightTabs = document.querySelectorAll('[data-insight-tab]');
   const insightSearch = document.getElementById('insightSearch');
   const insightCards = document.querySelectorAll('[data-insight-cat]');
@@ -175,60 +175,59 @@
     });
   });
 
-  // 8. 30초 자가진단 & 비동기 접수 (/diagnose)
-  const trackData = {
+  // 8. 상담 문의 유형 전환 및 자가 점검 (/diagnose)
+  const groupData = {
     enterprise: {
-      title: '트랙 A · 법인 · 병원 · 대학 · 교구 · M&A 사전진단',
-      docHint: '준비 서류(선택 1부): 최근 1개년 재산세·종부세 과세내역서 1부, 법인세 세무조정계산서(별지 제3·4·8호), 또는 현안 메모',
+      title: '기업, 병원, 대학, 재단 자문',
+      docHint: '참고 서류(선택 1부): 최근 1개년 재산세·종부세 과세내역서 1부, 법인세 세무조정계산서 핵심 서식, 또는 간단한 현안 메모',
       checks: [
-        '공장·병원·학교·사옥·골프장 등 자가 부동산의 연 보유세가 3,000만 원 이상이거나 최근 5년 내 신·증축 이력이 있다.',
-        '7월 건물분 재산세는 감면받는데 9월 토지분은 일반과세로 나오거나, 2027년 6월 법인 부속토지 5% 상향 영향 여부를 점검한 적이 없다.',
-        '2027년 정보보호공시 의무화 대상(상장사·상급병원 등)이거나 기말감사에서 IT일반통제(ITGC) 보완을 요구받은 적이 있다.',
-        '2027년 K-IFRS 18 영업손익 개편 ERP 매핑, XBRL 주석, 또는 플랫폼·유통 할인·쿠폰 부가세 시효(2027.01.25) 점검이 필요하다.',
-        '법인세 고용·투자·R&D 외에 합병·분할·가업승계·지분매각(M&A)의 세후 순현금을 비교하거나 비영리 2027 상시관제 자문이 필요하다.'
+        '공장, 병원, 학교, 사옥 등 보유 부동산의 연간 재산세와 종부세가 3,000만 원 이상이거나 최근 5년 내 신축·증축 이력이 있다.',
+        '7월 건물분 재산세는 감면받는데 9월 토지분은 일반과세로 나오거나, 2027년 6월 법인 부속토지 5% 기준 상향 영향을 확인한 적이 없다.',
+        '2027년 정보보호공시 의무 대상에 해당하거나, 기말 외부감사에서 전산 일반통제(ITGC) 보완을 안내받은 적이 있다.',
+        '2027년 K-IFRS 18 영업손익 개편에 따른 ERP 계정 정비나, 플랫폼·유통 할인 거래 부가세 시효(2027년 1월 25일)를 점검해야 한다.',
+        '고용·투자·R&D 세액공제 외에 합병, 분할, 가업승계, 지분매각의 세후 현금을 비교해 보고 싶다.'
       ],
       areas: [
-        '보유세·취득세 5개년 진단 및 2027 5% 대비',
-        '법인세 세액공제·특수쟁점 5개년 진단',
-        '부가세(할인·쿠폰 시효)·관세(FTA 1년) 진단',
-        'IT전산감사·2027 정보보호공시(KISA)',
-        'K-IFRS 18·XBRL·원가 개선',
-        'M&A·가업승계·PEF 포트폴리오 일괄 진단',
-        '비영리 2027 상시관제 구독자문 · 실무 특강'
+        '보유세·취득세 5개년 점검 및 2027년 개편 대비',
+        '법인세 세액공제 및 특수 쟁점 5개년 점검',
+        '부가세(할인·쿠폰 시효) 및 관세 사후적용 검토',
+        'IT전산감사 및 2027 정보보호공시(KISA) 대응',
+        'K-IFRS 18, XBRL, 원가 개선 자문',
+        'M&A, 가업승계, 기업구조개편 자문',
+        '연간 보유세 상시 관리 및 기업 실무 특강'
       ]
     },
     growth: {
-      title: '트랙 B · 연매출 5~50억 개원의 · 시리즈A~프리IPO 스타트업',
-      docHint: '준비 서류(선택 1부): 최근 1개년 종합소득세/법인세 신고서 또는 투자계약·스톡옵션 부여 현황 요약',
+      title: '개원의 및 성장기업 전담 자문',
+      docHint: '참고 서류(선택 1부): 최근 1개년 종합소득세 또는 법인세 신고서, 투자계약·스톡옵션 현황 요약',
       checks: [
-        '연매출 5억~50억 원 구간 개인사업자·개원의로 성실신고 부담과 법인전환(영업권 현금 역설·이월과세·취득세) 유불리를 비교하고 싶다.',
-        '고용증대·사회보험료·연구인력개발비(R&D) 등 지난 5개년 세액공제 누락과 시제품 추징 경계선을 확인한 적이 없다.',
-        '시리즈A 이상 투자 유치 과정에서 RCPS·SAFE 부채 분류, 자본잠식, 스톡옵션 행사 세무 이슈가 생겼다.',
-        'TIPS·국고보조금 구분 기장, 임의감사, K-IFRS 전환(PA) 또는 투자자 재무실사(FDD)를 앞두고 있다.',
-        '단순 월 기장이 아니라 의사결정과 추징 리스크 분리에 초점을 둔 파트너급 점검이 필요하다.'
+        '연매출 5억~50억 원 구간 개인사업자나 개원의로서 성실신고 부담과 법인전환(영업권, 이월과세, 취득세)의 실익을 비교하고 싶다.',
+        '고용증대, 사회보험료, 연구인력개발비(R&D) 등 지난 5년간 놓친 세액공제와 추징 경계선을 확인한 적이 없다.',
+        '투자 유치 과정에서 RCPS·SAFE 부채 분류에 따른 자본잠식이나 스톡옵션 행사 세무 이슈가 생겼다.',
+        'TIPS·국고보조금 정산, 임의감사, K-IFRS 전환(PA) 또는 투자자 재무실사(FDD)를 앞두고 있다.'
       ],
       areas: [
         '개원의·개인사업자 법인전환 및 5개년 경정',
-        '스타트업 스톡옵션·RCPS·자본잠식',
-        '스타트업 임의감사·K-IFRS 전환(PA)·FDD',
+        '스타트업 스톡옵션, RCPS, 자본잠식 해소',
+        '임의감사, K-IFRS 전환(PA), 투자 재무실사(FDD)',
         'R&D·고용 5개년 세액공제 및 추징 경계 점검',
-        '스타트업 2027 정보보호공시·ITGC'
+        '성장기업 정보보호공시 및 전산통제(ITGC)'
       ]
     },
     partner: {
-      title: '트랙 C · 중소 세무사 · 법인영업 GA · 은행 RM 협업 파트너',
-      docHint: '전달 자료: 1차 무료 선별 희망 고객사 법인명 목록(또는 고객 동의 고지서 1부). 기장·본업 비침범은 약정서로 보장합니다.',
+      title: '세무사 및 금융기관 협업 문의',
+      docHint: '안내: 검토를 원하시는 고객사 법인명 목록(또는 고객 동의 과세내역서 1부)만 전달해 주시면 기존 기장과 본업 영역을 침범하지 않고 1차 검토를 도와드립니다.',
       checks: [
-        '관리 중인 고객사 가운데 공장·병원·사옥 보유 법인(연 보유세 3,000만 원 이상)이나 최근 5년 내 부동산 신·증축 법인이 있다.',
-        '고용·R&D 경정을 이미 끝낸 매출 200억 원 이상 외감법인 고객에게 추가 점검 가치를 제안하고 싶다.',
-        '영업이익 10억 원 이상 법인의 60~70대 오너가 상속세 부담이나 매각·승계 방향을 고민 중이다.',
-        '기존 기장·정기조정·보험·여신 본업을 침범하지 않는 회계법인 백오피스 협업 창구를 찾고 있다.'
+        '관리 중인 고객사 가운데 공장, 병원, 사옥을 보유한 법인(연 보유세 3,000만 원 이상)이나 최근 5년 내 신축·증축 법인이 있다.',
+        '고용·R&D 경정을 이미 마친 외감법인 고객에게 보유세나 특수 법인세 점검을 추가로 안내하고 싶다.',
+        '영업이익 10억 원 이상 법인의 60~70대 대표님이 상속세 부담이나 매각·승계 방향을 고민 중이다.',
+        '기존 기장, 정기 세무조정, 금융·보험 업무를 지키면서 함께 일할 회계·세무 협업 창구를 찾고 있다.'
       ],
       areas: [
-        '세무법인·개인 세무사 협업 제휴 (기장 비침범)',
-        '법인영업 GA 협업 제휴',
-        '은행 RM·증권사 PB 협업 제휴',
-        '파일럿 5~10개사 무료 1차 선별 요청'
+        '세무법인·개인 세무사 공동 수행 협업',
+        '법인영업 GA 협업 문의',
+        '은행 RM·증권사 PB 협업 문의',
+        '고객사 5~10곳 무료 1차 선별 검토 요청'
       ]
     }
   };
@@ -240,26 +239,26 @@
   const docHintEl = document.getElementById('docHintText');
   const areaSelect = document.getElementById('inquiryArea');
   const trackInput = document.getElementById('selectedTrack');
-  let currentTrack = 'enterprise';
+  let currentGroup = 'enterprise';
 
   function updateScore() {
     if (!checkContainer || !diagScoreTitle || !diagScoreBody) return;
     const checked = checkContainer.querySelectorAll('input[type="checkbox"]:checked').length;
     if (checked === 0) {
-      diagScoreTitle.textContent = '해당 항목을 선택하시면 권장 점검 방식과 필요 서류 1부를 안내합니다.';
-      diagScoreBody.textContent = '모든 서류를 미리 모으실 필요는 없습니다. 체크 결과에 맞춰 최소 자료 1부로 3영업일 안에 검토 방향을 정리해 드립니다.';
+      diagScoreTitle.textContent = '해당하는 항목을 체크하시면 필요한 참고 서류와 검토 방향을 안내해 드립니다.';
+      diagScoreBody.textContent = '서류를 미리 다 모으실 필요는 없습니다. 아래 신청서에 간단한 현안만 남겨주셔도 3영업일 안에 담당 회계사가 직접 답변드립니다.';
     } else if (checked === 1) {
-      diagScoreTitle.textContent = '선택 ' + checked + '개 · 1차 서면 확인 권장 단계';
-      diagScoreBody.textContent = '핵심 서류 1부 또는 현안 메모만 전달해 주시면 실제 실익과 추징 위험 구간을 먼저 가려 3영업일 안에 회신드립니다.';
+      diagScoreTitle.textContent = checked + '개 항목 해당 · 1차 서면 검토를 권해 드립니다.';
+      diagScoreBody.textContent = '관련 서류 1부나 간단한 현안 메모만 보내주시면 실제 절세 실익과 주의해야 할 추징 위험부터 정리해 회신드립니다.';
     } else {
-      diagScoreTitle.textContent = '선택 ' + checked + '개 · 파트너 2인 3영업일 사전진단 우선 대상';
-      diagScoreBody.textContent = '복수 영역이 맞물려 있어 세목 간 연쇄 영향(재산세-종부세 3개월, 법인세-농특세, 원장-공시)을 함께 점검해야 안전합니다.';
+      diagScoreTitle.textContent = checked + '개 항목 해당 · 담당 회계사 2인의 종합 사전 검토가 유리합니다.';
+      diagScoreBody.textContent = '세목과 전산 원장이 서로 맞물려 있어 재산세와 종부세 연동, 농특세와 최저한세 영향까지 함께 확인하는 편이 안전합니다.';
     }
   }
 
-  function renderTrack(key) {
-    currentTrack = key;
-    const cfg = trackData[key];
+  function renderGroup(key) {
+    currentGroup = key;
+    const cfg = groupData[key];
     if (!cfg || !checkContainer) return;
     trackTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-track-tab') === key); });
     if (trackInput) trackInput.value = cfg.title;
@@ -293,10 +292,10 @@
 
   if (trackTabs.length) {
     trackTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { renderTrack(tab.getAttribute('data-track-tab')); });
+      tab.addEventListener('click', function () { renderGroup(tab.getAttribute('data-track-tab')); });
     });
-    const preset = new URLSearchParams(window.location.search).get('track');
-    renderTrack(trackData[preset] ? preset : 'enterprise');
+    const preset = new URLSearchParams(window.location.search).get('type') || new URLSearchParams(window.location.search).get('track');
+    renderGroup(groupData[preset] ? preset : 'enterprise');
   }
 
   const memoField = document.getElementById('inquiryMemo');
@@ -321,7 +320,7 @@
       const checkedTexts = Array.from(document.querySelectorAll('#diagCheckContainer input:checked')).map(function (c) { return '- ' + c.value; });
       const payload = {
         submitted_at: new Date().toISOString(),
-        track: (trackInput ? trackInput.value : currentTrack),
+        group: (trackInput ? trackInput.value : currentGroup),
         name_title: (document.getElementById('contactName') || {}).value || '',
         org_name: (document.getElementById('orgName') || {}).value || '',
         email: (document.getElementById('contactEmail') || {}).value || '',
@@ -340,27 +339,27 @@
       }
 
       const lines = [
-        '[TwoLens 3영업일 사전진단 접수]',
-        '트랙: ' + payload.track,
+        '[투렌즈 사전검토 상담 신청]',
+        '문의 유형: ' + payload.group,
         '성함 및 직책: ' + payload.name_title,
         '소속 기관명: ' + payload.org_name,
         '이메일: ' + payload.email,
         '연락처: ' + payload.phone,
-        '문의 영역: ' + payload.area,
-        '유입 경로: ' + payload.source,
+        '상담 분야: ' + payload.area,
+        '알게 된 경로: ' + payload.source,
         '서류 전달 방식: ' + payload.doc_ready,
-        '자가진단 선택(' + payload.checked_count + '건):',
+        '체크 항목(' + payload.checked_count + '건):',
         checkedTexts.join('\n') || '- 미선택',
         '',
-        '현안 메모:',
+        '문의 내용:',
         payload.memo || '(없음)'
       ];
       latestSummaryText = lines.join('\n');
 
-      const subject = encodeURIComponent('[TwoLens 사전진단 접수] ' + payload.org_name + ' / ' + payload.area);
+      const subject = encodeURIComponent('[투렌즈 상담 신청] ' + payload.org_name + ' / ' + payload.area);
       if (mailtoBtn) mailtoBtn.setAttribute('href', 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + encodeURIComponent(latestSummaryText));
 
-      feedbackText.textContent = payload.org_name + ' (' + payload.name_title + ') 접수 요약이 정리되었습니다. 메일로 바로 발송하거나 요약을 복사해 전달해 주시면 3영업일 안에 직접 회신드립니다.';
+      feedbackText.textContent = payload.org_name + ' (' + payload.name_title + ') 상담 내용이 정리되었습니다. 아래 버튼으로 메일을 보내주시거나 내용을 복사해 전달해 주시면, 3영업일 안에 담당 회계사가 직접 회신드립니다.';
       feedbackBox.classList.add('visible');
       feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -370,8 +369,8 @@
     copySummaryBtn.addEventListener('click', function () {
       if (!latestSummaryText || !navigator.clipboard) return;
       navigator.clipboard.writeText(latestSummaryText).then(function () {
-        copySummaryBtn.textContent = '접수 요약 복사 완료';
-        setTimeout(function () { copySummaryBtn.textContent = '접수 요약 텍스트 복사'; }, 2400);
+        copySummaryBtn.textContent = '상담 내용 복사 완료';
+        setTimeout(function () { copySummaryBtn.textContent = '상담 내용 텍스트 복사'; }, 2400);
       });
     });
   }
@@ -395,7 +394,7 @@
   if (newsForm && newsMsg) {
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      newsMsg.textContent = '구독 신청이 접수되었습니다. 격주 화요일 오전에 핵심 실무 요약과 2027 제도 개편 브리프를 보내드립니다.';
+      newsMsg.textContent = '구독 신청이 완료되었습니다. 격주 화요일 오전에 핵심 실무 해설과 주요 세법 일정을 보내드립니다.';
       newsMsg.style.display = 'block';
     });
   }

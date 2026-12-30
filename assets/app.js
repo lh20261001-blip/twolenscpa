@@ -21,6 +21,10 @@
 
   function onScrollUpdate() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const siteHeader = document.querySelector('.site-header.ms-overlay');
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', scrollTop > 36);
+    }
     if (floatBar) {
       floatBar.classList.toggle('visible', scrollTop > 340);
     }
@@ -271,33 +275,164 @@
     renderExitSim();
   }
 
-  // 6. 네이버 블로그 최신 글 연동 (assets/blog_posts.json · 가로 슬라이드 트랙 12편 연동)
+  // 6. 네이버 블로그 최신 3편 홈 연동 (마일스톤 Home 6번 섹션 1x3 구조)
   const homeFeed = document.getElementById('homeBlogFeed');
   if (homeFeed) {
     fetch('assets/blog_posts.json')
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        const latest = (data.posts || []).slice(0, 12);
+        const latest = (data.posts || []).slice(0, 3);
         if (!latest.length) return;
         homeFeed.innerHTML = latest.map(function (p) {
           return (
-            '<article class="card">' +
-              '<div>' +
-                '<div class="card-media"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="900" height="600"></div>' +
-                '<div class="card-meta"><span>' + p.badge + '</span><span class="update-tag">' + p.updated + '</span></div>' +
-                '<h3>' + p.title + '</h3>' +
-                '<p>' + p.summary + '</p>' +
-              '</div>' +
-              '<div class="card-actions">' +
-                '<a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">원문 읽기 ↗</a>' +
-                '<span class="small-note">' + p.author + '</span>' +
-              '</div>' +
-            '</article>'
+            '<a class="ms-blog-card" href="' + p.url + '" target="_blank" rel="noopener">' +
+              '<div class="ms-blog-thumb"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="900" height="600"></div>' +
+              '<span class="ms-blog-cat">' + p.badge + ' · ' + p.updated + '</span>' +
+              '<h3>' + p.title + '</h3>' +
+            '</a>'
           );
         }).join('');
       })
       .catch(function () {});
   }
+
+  // 6-A. 서브페이지 추천 슬라이더 ([data-feat-slider])
+  document.querySelectorAll('[data-feat-slider]').forEach(function (slider) {
+    const slides = Array.from(slider.querySelectorAll('.ms-feat-slide'));
+    if (!slides.length) return;
+    let idx = 0;
+    function showSlide(nextIdx) {
+      idx = (nextIdx + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === idx);
+        if (i === idx) {
+          s.querySelectorAll('.impact-card').forEach(function (c) { c.classList.add('bars-animated'); });
+        }
+      });
+      slider.querySelectorAll('[data-feat-count]').forEach(function (c) {
+        c.textContent = (idx + 1) + ' / ' + slides.length;
+      });
+    }
+    slider.addEventListener('click', function (e) {
+      if (e.target.closest('[data-feat-prev]')) showSlide(idx - 1);
+      if (e.target.closest('[data-feat-next]')) showSlide(idx + 1);
+    });
+    showSlide(0);
+  });
+
+  // 6-B. 해시 연동 인플레이스 페이지 뷰 탭 ([data-view-root], 세로 스크롤 벽 제거)
+  document.querySelectorAll('[data-view-root]').forEach(function (root) {
+    const tabs = Array.from(root.querySelectorAll('[data-view-tab]'));
+    const panes = Array.from(root.querySelectorAll('[data-view-pane]'));
+    if (!tabs.length || !panes.length) return;
+
+    function activateView(key, scrollIntoViewFlag) {
+      const valid = panes.some(function (p) { return p.getAttribute('data-view-pane') === key; });
+      const targetKey = valid ? key : tabs[0].getAttribute('data-view-tab');
+      tabs.forEach(function (t) {
+        const on = t.getAttribute('data-view-tab') === targetKey;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panes.forEach(function (p) {
+        const on = p.getAttribute('data-view-pane') === targetKey;
+        p.classList.toggle('active', on);
+        if (on) {
+          p.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in-view'); });
+          p.querySelectorAll('.impact-card, .compare-strip-card').forEach(function (c) { c.classList.add('bars-animated'); });
+        }
+      });
+      if (scrollIntoViewFlag) {
+        const navBar = root.querySelector('.ms-view-nav') || root;
+        const y = navBar.getBoundingClientRect().top + (window.scrollY || 0) - 82;
+        if ((window.scrollY || 0) > y + 40) {
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        const key = t.getAttribute('data-view-tab');
+        if (history.replaceState) history.replaceState(null, '', '#' + key);
+        activateView(key, true);
+      });
+    });
+
+    root.querySelectorAll('[data-jump-view]').forEach(function (jmp) {
+      jmp.addEventListener('click', function (e) {
+        e.preventDefault();
+        const key = jmp.getAttribute('data-jump-view');
+        if (history.replaceState) history.replaceState(null, '', '#' + key);
+        activateView(key, true);
+      });
+    });
+
+    function syncFromHash() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (h) activateView(h, false);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  });
+
+  // 6-C. 마일스톤 스타일 카드 페이지네이션 ([data-paginated-grid], 한 화면 6개 제한)
+  function setupPagination(gridId, pagerId, perPage) {
+    const grid = document.getElementById(gridId);
+    const pager = document.getElementById(pagerId);
+    if (!grid || !pager) return null;
+    let currentPage = 1;
+
+    function renderPage(page) {
+      const allCards = Array.from(grid.children);
+      const matched = allCards.filter(function (c) { return c.getAttribute('data-filtered-out') !== '1'; });
+      const totalPages = Math.max(1, Math.ceil(matched.length / perPage));
+      currentPage = Math.min(totalPages, Math.max(1, page || 1));
+      const start = (currentPage - 1) * perPage;
+      const end = start + perPage;
+
+      allCards.forEach(function (c) { c.style.display = 'none'; });
+      matched.slice(start, end).forEach(function (c) { c.style.display = ''; });
+
+      if (totalPages <= 1) {
+        pager.innerHTML = '';
+        return;
+      }
+      let html = '';
+      for (let i = 1; i <= totalPages; i += 1) {
+        html += '<button type="button" class="ms-page-btn' + (i === currentPage ? ' active' : '') + '" data-pg="' + i + '">' + i + '</button>';
+      }
+      pager.innerHTML = html;
+    }
+
+    pager.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-pg]');
+      if (!btn) return;
+      renderPage(parseInt(btn.getAttribute('data-pg'), 10) || 1);
+      const y = grid.getBoundingClientRect().top + (window.scrollY || 0) - 140;
+      if ((window.scrollY || 0) > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+
+    renderPage(1);
+    return { renderPage: renderPage };
+  }
+
+  const casePager = setupPagination('trIndustryTrack', 'trPagination', 6);
+  const insightPager = setupPagination('insightsCardTrack', 'insightsPagination', 6);
+
+  // 6-D. 상담신청 페이지 가로 칩 선택기 ([data-contact-chip])
+  document.querySelectorAll('[data-contact-chip]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      const grp = chip.getAttribute('data-chip-group') || 'enterprise';
+      const area = chip.getAttribute('data-contact-chip') || '';
+      document.querySelectorAll('[data-contact-chip]').forEach(function (c) {
+        c.classList.toggle('active', c === chip);
+      });
+      if (typeof renderGroup === 'function') {
+        renderGroup(grp, area);
+      }
+    });
+  });
 
   // 6-B. 가로 탭 데크 (.ms-tab-btn), 가로 스냅 캐러셀 (‹ › 및 전체 보기 토글), 스티키 섹션 스크롤스파이
   document.querySelectorAll('[data-ms-tabs]').forEach(function (deck) {
@@ -369,7 +504,7 @@
     syncSubnav();
   }
 
-  // 7. 수행 사례 업종 필터 + 상세 모달
+  // 7. 수행 사례 업종 필터 + 페이지네이션 + 상세 모달
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
   const caseCards = document.querySelectorAll('[data-case-cat]');
   const countLabel = document.getElementById('caseCountLabel');
@@ -384,10 +519,17 @@
         caseCards.forEach(function (card) {
           const cats = (card.getAttribute('data-case-cat') || '').split(',');
           const show = target === 'all' || cats.indexOf(target) !== -1;
-          card.style.display = show ? '' : 'none';
+          card.setAttribute('data-filtered-out', show ? '0' : '1');
           if (show) visible += 1;
         });
         if (countLabel) countLabel.textContent = '조회된 수행 사례: ' + visible + '건';
+        if (casePager) {
+          casePager.renderPage(1);
+        } else {
+          caseCards.forEach(function (card) {
+            card.style.display = card.getAttribute('data-filtered-out') === '1' ? 'none' : '';
+          });
+        }
       });
     });
   }
@@ -426,10 +568,17 @@
       const cat = card.getAttribute('data-insight-cat') || '';
       const text = (card.textContent || '').toLowerCase();
       const show = (activeInsightCat === 'all' || cat.indexOf(activeInsightCat) !== -1) && (!q || text.indexOf(q) !== -1);
-      card.style.display = show ? '' : 'none';
+      card.setAttribute('data-filtered-out', show ? '0' : '1');
       if (show) visible += 1;
     });
     if (insightCount) insightCount.textContent = '검색 결과: ' + visible + '편';
+    if (insightPager) {
+      insightPager.renderPage(1);
+    } else {
+      insightCards.forEach(function (card) {
+        card.style.display = card.getAttribute('data-filtered-out') === '1' ? 'none' : '';
+      });
+    }
   }
   if (insightTabs.length) {
     insightTabs.forEach(function (tab) {

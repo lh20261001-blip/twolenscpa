@@ -66,7 +66,7 @@
         <h2 style="font-size:1.22rem;">1. 어떤 분야를 문의하시나요?</h2>
         <div class="track-tabs" role="tablist" aria-label="문의 유형 선택">
           <button type="button" class="track-tab active" data-track-tab="enterprise">
-            <strong>기업, 병원, 대학, 재단</strong>
+            <strong>기업, 병원·의료재단, 대학, 교구·재단</strong>
             <span>보유세, 법인세, 부가세, IT감사, 정보보호공시, K-IFRS 18, M&amp;A</span>
           </button>
           <button type="button" class="track-tab" data-track-tab="growth">
@@ -127,14 +127,20 @@
               <label for="leadSource">알게 된 경로 *</label>
               <select id="leadSource" required>
                 <option value="">선택해 주세요</option>
-                <option value="안내 이메일">안내 이메일</option>
+                <option value="안내 이메일">안내 이메일 (사전진단 안내)</option>
                 <option value="네이버 블로그">네이버 블로그 (twolenscpa)</option>
-                <option value="구글·AI 검색">구글 또는 AI 검색 (ChatGPT 등)</option>
-                <option value="특강·세미나">특강 및 세미나</option>
+                <option value="유튜브 팟캐스트·쇼츠">유튜브 (실무 팟캐스트 · 쇼츠)</option>
+                <option value="링크드인·스레드">링크드인 · 스레드</option>
+                <option value="구글·AI 검색">구글 또는 AI 검색 (ChatGPT·퍼플렉시티 등)</option>
+                <option value="특강·세미나·뉴스레터">특강 · 세미나 · TWOLENS 레터</option>
                 <option value="지인·협업 파트너 추천">지인 또는 세무사·금융기관 추천</option>
               </select>
             </div>
-            <div class="form-group full">
+            <div class="form-group">
+              <label for="leadSourceDetail">참고한 글·영상 또는 추천인 (선택)</label>
+              <input id="leadSourceDetail" type="text" placeholder="예: 병원 9월 토지분 칼럼, 유튜브 1화, OO세무사 소개">
+            </div>
+            <div class="form-group">
               <label for="docReady">참고 서류 1부 전달 방식</label>
               <select id="docReady">
                 <option value="회신 메일에 답장으로 1부 전달 예정">회신 메일에 답장으로 1부 전달 예정</option>
@@ -161,6 +167,9 @@
             <button id="diagSubmitBtn" type="submit" class="btn btn-primary">1클릭 상담 신청하기 →</button>
             <a href="executive-brief.html" class="btn btn-outline">임원 보고용 요약서 (PDF 인쇄·저장)</a>
           </div>
+          <p class="small-note" style="margin-top:12px;">
+            비밀유지 준수 (담당 회계사 2인 외 비공개) · 3영업일 이내 담당자 직접 회신 · 1차 사전검토 후 미진행 시 비용 0원
+          </p>
         </form>
 
         <div id="submitFeedback" class="submit-feedback" role="status">
@@ -225,6 +234,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=17"></script>
+  <script src="assets/app.js?v=18"></script>
 </body>
 </html>

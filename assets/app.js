@@ -386,10 +386,10 @@
   // 9. 상담 문의 유형 전환 및 1클릭 자동 서버 접수 (AJAX + 웹메일 백업)
   const groupData = {
     enterprise: {
-      title: '기업, 병원, 대학, 재단 자문',
+      title: '기업, 병원·의료재단, 대학, 교구·재단 자문',
       docHint: '참고 서류(선택 1부): 최근 1개년 재산세·종부세 과세내역서 1부, 법인세 세무조정계산서 핵심 서식, 또는 간단한 현안 메모',
       checks: [
-        '공장, 병원, 학교, 사옥 등 보유 부동산의 연간 재산세와 종부세가 3,000만 원 이상이거나 최근 5년 내 신축·증축 이력이 있다.',
+        '공장, 병원·의료재단, 학교, 교구·사옥 등 보유 부동산의 연간 재산세와 종부세가 3,000만 원 이상이거나 최근 5년 내 신축·증축 이력이 있다.',
         '7월 건물분 재산세는 감면받는데 9월 토지분은 일반과세로 나오거나, 2027년 6월 법인 부속토지 5% 기준 상향 영향을 확인한 적이 없다.',
         '2027년 정보보호공시 의무 대상에 해당하거나, 기말 외부감사에서 전산 일반통제(ITGC) 보완을 안내받은 적이 있다.',
         '2027년 K-IFRS 18 영업손익 개편에 따른 ERP 계정 정비나, 플랫폼·유통 할인 거래 부가세 시효(2027년 1월 25일)를 점검해야 한다.',
@@ -501,6 +501,7 @@
     updateScore();
   }
 
+  let detectedUtmTrace = '';
   if (trackTabs.length) {
     trackTabs.forEach(function (tab) {
       tab.addEventListener('click', function () { renderGroup(tab.getAttribute('data-track-tab')); });
@@ -509,10 +510,46 @@
     const preset = params.get('type') || params.get('track');
     const presetArea = params.get('area') || '';
     const presetMemo = params.get('memo') || '';
+    const rawSrc = (params.get('utm_source') || params.get('src') || '').toLowerCase();
+    const rawCamp = params.get('utm_campaign') || params.get('ep') || params.get('topic') || '';
     renderGroup(groupData[preset] ? preset : 'enterprise', presetArea);
     if (presetMemo && memoField) {
       memoField.value = presetMemo;
       if (memoCounter) memoCounter.textContent = memoField.value.length + ' / 500';
+    }
+
+    const leadSourceEl = document.getElementById('leadSource');
+    const leadDetailEl = document.getElementById('leadSourceDetail');
+    const srcMap = {
+      youtube: '유튜브 팟캐스트·쇼츠',
+      shorts: '유튜브 팟캐스트·쇼츠',
+      podcast: '유튜브 팟캐스트·쇼츠',
+      blog: '네이버 블로그',
+      naver: '네이버 블로그',
+      linkedin: '링크드인·스레드',
+      threads: '링크드인·스레드',
+      email: '안내 이메일',
+      mail: '안내 이메일',
+      press: '특강·세미나·뉴스레터',
+      newsletter: '특강·세미나·뉴스레터',
+      seminar: '특강·세미나·뉴스레터',
+      partner: '지인·협업 파트너 추천',
+      google: '구글·AI 검색'
+    };
+    if (leadSourceEl && rawSrc) {
+      Object.keys(srcMap).some(function (k) {
+        if (rawSrc.indexOf(k) !== -1) {
+          leadSourceEl.value = srcMap[k];
+          return true;
+        }
+        return false;
+      });
+    }
+    if (rawSrc || rawCamp) {
+      detectedUtmTrace = [rawSrc, rawCamp].filter(Boolean).join(' / ');
+      if (leadDetailEl && rawCamp && !leadDetailEl.value) {
+        leadDetailEl.value = rawCamp;
+      }
     }
   }
 
@@ -548,6 +585,7 @@
         연락처: (document.getElementById('contactPhone') || {}).value || '',
         상담분야: (areaSelect || {}).value || '',
         알게된경로: (document.getElementById('leadSource') || {}).value || '',
+        유입상세: ((document.getElementById('leadSourceDetail') || {}).value || '') || detectedUtmTrace || '(미입력)',
         서류전달: (document.getElementById('docReady') || {}).value || '',
         체크항목: checkedTexts.join(' | ') || '미선택',
         문의내용: (memoField || {}).value || '(없음)'
@@ -562,6 +600,7 @@
         '연락처: ' + payload.연락처,
         '상담 분야: ' + payload.상담분야,
         '알게 된 경로: ' + payload.알게된경로,
+        '유입 상세(글·영상·UTM): ' + payload.유입상세,
         '서류 전달 방식: ' + payload.서류전달,
         '체크 항목(' + checkedTexts.length + '건):',
         checkedTexts.join('\n') || '- 미선택',

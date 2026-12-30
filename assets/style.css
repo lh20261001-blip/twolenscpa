@@ -2032,8 +2032,10 @@ table.mck-table tr:last-child td { border-bottom: none; }
   border-radius: 4px;
 }
 
-.mini-bar-fill.muted { background: #C5CDD5; }
+.mini-bar-fill.muted { background: #CFD6DD; }
 .mini-bar-fill.accent { background: var(--accent); }
+.mini-bar-track:not(:has(.light)) .mini-bar-fill.accent { background: #B8D5E9; }
+.mini-bar-track:not(:has(.light)) .mini-bar-fill.ink { background: #C5D1DC; }
 .mini-bar-fill.ink { background: var(--deep-ink); }
 
 .mini-bar-txt {
@@ -2092,7 +2094,8 @@ table.mck-table tr:last-child td { border-bottom: none; }
 }
 
 @media (max-width: 960px) {
-  .hero-v7 { padding: 34px 0 44px; }
+  .hero-v7 { padding: 28px 0 40px; }
+  .hero-v7 h1 { font-size: 1.84rem; line-height: 1.26; }
   .hero-stat-trio { grid-template-columns: repeat(3, 1fr); gap: 7px; }
   .hero-stat-box { padding: 10px 9px; }
   .hero-stat-box strong { font-size: 1.02rem; }

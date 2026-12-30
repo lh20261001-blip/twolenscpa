@@ -1305,9 +1305,15 @@ table.mck-table tr:last-child td { border-bottom: none; }
    ========================================================================== */
 
 .serif-accent {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: inherit;
+  font-weight: inherit;
+  color: var(--accent);
+  box-shadow: inset 0 -0.22em 0 rgba(15, 76, 117, 0.13);
+}
+
+.section-dark .serif-accent {
+  color: #FFFFFF;
+  box-shadow: inset 0 -0.22em 0 rgba(255, 255, 255, 0.22);
 }
 
 .hero-promise-pills {

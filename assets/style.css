@@ -2120,15 +2120,20 @@ table.mck-table tr:last-child td { border-bottom: none; }
 
 /* 1. Partner Monochrome Editorial Portraits */
 .partner-photo {
-  width: 84px;
-  height: 105px;
+  width: 96px;
+  height: 120px;
   border-radius: 10px;
   object-fit: cover;
   object-position: center top;
   flex-shrink: 0;
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  filter: grayscale(100%) contrast(1.04);
+  filter: grayscale(100%) contrast(1.03);
+}
+
+.partner-photo.lg {
+  width: 112px;
+  height: 140px;
 }
 
 .partner-photo-sm {

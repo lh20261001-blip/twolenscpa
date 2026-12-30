@@ -2556,6 +2556,136 @@ table.mck-table tr:last-child td { border-bottom: none; }
   margin-bottom: 5px;
 }
 
+/* 7. WHY TWOLENS Dual-Perspective Brand Philosophy */
+.hero-lens-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.79rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.hero-lens-tag {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  background: var(--deep-ink);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.lens-philosophy-section {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line);
+  padding: 52px 0 54px;
+}
+
+.lens-intro-split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.lens-intro-prose {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.74;
+}
+
+.lens-venn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.lens-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lens-card.center-overlap {
+  background: var(--deep-ink);
+  border-color: var(--deep-ink);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-soft);
+}
+
+.lens-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.lens-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.lens-card.center-overlap .lens-kicker {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.lens-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.lens-card.center-overlap h3 {
+  color: #FFFFFF;
+}
+
+.lens-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.lens-card.center-overlap p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.lens-mini-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lens-card.center-overlap .lens-mini-foot {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+  .lens-intro-split, .lens-venn-grid { grid-template-columns: 1fr; gap: 14px; }
+  .lens-philosophy-section { padding: 36px 0 38px; }
+  .hero-lens-caption { flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 14px; }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 11mm 12mm; }
   body { background: #FFFFFF !important; font-size: 10pt; line-height: 1.48; }

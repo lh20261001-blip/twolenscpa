@@ -1,9 +1,20 @@
 {
-  "updated_at": "2027-01-01 00:57",
+  "updated_at": "2027-01-01 01:36",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
+    {
+      "log_no": "224538820779",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "지형도면이 고시된 토지의 도시지역분 비과세와 재산세 경감 토지 종부세 제외, 2026년 대법원·심판원 6건이 그은 경계선은?",
+      "summary": "지자체 재산세 고지서와 국세청 종합부동산세 과세물건명세서를 함께 검토할 때 자주 확인되는 오류가 있습니다. 도시계획시설이나 공공시설용지로 묶여 있는 토지에 재산세 도시지역분(0.14%)이...",
+      "url": "https://blog.naver.com/twolenscpa/224538820779",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224538802495",
       "cat": "property",
@@ -255,17 +266,6 @@
       "summary": "같은 학교법인이 소유한 땅인데, 어떤 필지는 재산세 면제와 종합부동산세 분리가 인정되는 반면 인접한 녹지나 유휴지는 종합합산 종부세 불복에서 기각되는 사례가 반복됩니다. 지방세특례제한법...",
       "url": "https://blog.naver.com/twolenscpa/224535339561",
       "image": "assets/img/v8/v8_08_law_art41.png",
-      "author": "허세환 · 이다니엘"
-    },
-    {
-      "log_no": "224535333724",
-      "cat": "growth",
-      "badge": "법인전환 · 창업감면",
-      "updated": "2026.12.29",
-      "title": "개인사업자 법인전환, 세 가지 방식 중 무엇을 고르느냐에 따라 대표 손에 남는 현금이 달라집니다",
-      "summary": "연매출이 수십억 원대로 올라온 개인사업자 대표님들과 법인전환을 검토할 때 가장 자주 부딪히는 지점이 영업권 평가와 세감면 포괄양수도의 동시 적용 여부입니다. 전환 방식 세 가지에 따라...",
-      "url": "https://blog.naver.com/twolenscpa/224535333724",
-      "image": "assets/img/v8/v8_10_conv_excel.png",
       "author": "허세환 · 이다니엘"
     }
   ]

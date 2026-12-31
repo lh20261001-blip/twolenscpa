@@ -8027,3 +8027,16 @@ body.ms24 .ms24-hero p.ms31-hero-cred {
   color: #111111;
   background: #FFFFFF;
 }
+
+/* 9. v32 QA Final Fixes: Zero Mobile Horizontal Overflow + Diagnose Subtitle Contrast */
+html,
+body.ms24,
+main,
+.ms24-sec-gray,
+.ms24-sec-white {
+  overflow-x: clip !important;
+}
+
+.ms24-contact-sub {
+  color: #374151 !important;
+}

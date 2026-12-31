@@ -537,12 +537,13 @@
         if (insightsFeatSlider && posts.length >= 4) {
           const top4 = posts.slice(0, 4);
           insightsFeatSlider.innerHTML = top4.map(function (p, i) {
+            const hTag = i === 0 ? 'h1' : 'h2';
             return (
               '<div class="ms-feat-slide' + (i === 0 ? ' active' : '') + '">' +
                 '<div class="ms-feat-left">' +
                   '<div>' +
                     '<span class="ms-en-label">' + p.badge + ' · ' + p.updated + '</span>' +
-                    '<h2 style="font-size:1.48rem; margin:0 0 12px; line-height:1.36;">' + p.title + '</h2>' +
+                    '<' + hTag + ' style="font-size:1.48rem; margin:0 0 12px; line-height:1.36;">' + p.title + '</' + hTag + '>' +
                     '<p style="font-size:0.93rem; color:#363F4A; margin:0; line-height:1.72;">' + (p.summary || '') + '</p>' +
                     '<div style="margin-top:16px;"><a href="' + p.url + '" target="_blank" rel="noopener" class="card-link">네이버 블로그 원문 읽기 ↗</a></div>' +
                   '</div>' +

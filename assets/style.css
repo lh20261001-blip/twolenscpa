@@ -7797,3 +7797,233 @@ body.ms24 .ms-sim-note-dark strong {
     grid-column: 1 / -1;
   }
 }
+
+/* ==========================================================================
+   v32 Adversarial Readability · Clean Double-Ring Mark · High-Contrast Polish
+   ========================================================================== */
+
+/* 1. Global Body Contrast & Korean Typography Readability (WCAG AA+ >= 7:1, Dark Sections Protected) */
+body.ms24 {
+  color: #1A202C;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms24-diff-card p,
+.ms24-svc-card p,
+.ms24-review-body p,
+.ms25-strength-col p,
+.ms25-task-card p,
+.ms25-faq-ans,
+.ms25-flat-detail p,
+.ms25-bcard-desc,
+.partner-clean-list li {
+  color: #2D3748 !important;
+  font-size: 0.94rem;
+  line-height: 1.78 !important;
+  letter-spacing: -0.015em;
+}
+
+.ms24-sec-desc:not(.light),
+.ms24-sub-hero p,
+.ms25-svc-hero p,
+.ms25-svc-tasks-lead {
+  color: #374151 !important;
+  line-height: 1.76 !important;
+}
+
+.ms24-sec-desc.light,
+.ms24-client-sec p,
+.ms30-dark-nl p,
+.ms-dark-footer p {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.ms24-stat-lbl,
+.ms24-review-doc,
+.ms25-bcard-meta,
+.ms25-flat-date {
+  color: #4A5568 !important;
+}
+
+/* 3. Hero Credential Line + Crisp Mobile Line-Break */
+body.ms24 .ms24-hero p.ms31-hero-cred {
+  margin: 22px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94) !important;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.48);
+}
+
+.ms31-nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .ms24-hero h1 {
+    font-size: clamp(1.75rem, 6.4vw, 2.2rem) !important;
+    line-height: 1.38 !important;
+  }
+  .ms24-stats h2 {
+    font-size: clamp(1.38rem, 5.2vw, 1.75rem) !important;
+    line-height: 1.44 !important;
+  }
+  .ms31-hero-cred {
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+}
+
+/* 4. Fix Center Floating Dock Overlap -> Move to Clean Bottom-Right Dock */
+.floating-bar.ms-dock {
+  left: auto !important;
+  right: 78px !important;
+  bottom: 24px !important;
+  transform: none !important;
+  box-shadow: 0 8px 26px rgba(5, 28, 44, 0.16) !important;
+}
+
+.ms-top-fab {
+  right: 24px !important;
+  bottom: 24px !important;
+}
+
+@media (max-width: 640px) {
+  .floating-bar.ms-dock {
+    right: 68px !important;
+    bottom: 16px !important;
+  }
+  .ms-top-fab {
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+}
+
+/* 5. Fix 15-Second Simulator Bar Readability (Separate Text Above Clean 8px Bar) */
+.ms-sim-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px !important;
+  margin: 18px 0 !important;
+}
+
+.ms-sim-bar-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 5px !important;
+}
+
+.ms-sim-bar-lbl {
+  width: auto !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #051C2C !important;
+}
+
+.ms-sim-bar-rail {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  width: 100% !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  gap: 6px;
+}
+
+.site-footer.ms-dark-footer {
+  padding-bottom: 92px !important;
+}
+
+.ms-sim-bar-txt {
+  position: static !important;
+  transform: none !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  color: #1A202C !important;
+  line-height: 1.45 !important;
+  padding: 0 !important;
+}
+
+.ms-sim-bar-fill {
+  position: static !important;
+  height: 8px !important;
+  border-radius: 2px !important;
+  background: #64748B !important;
+  min-width: 18%;
+}
+
+.ms-sim-bar-fill.hi {
+  background: #051C2C !important;
+}
+
+.ms-sim-note-dark {
+  background: #F4F7FA !important;
+  border-left: 3px solid #051C2C !important;
+  padding: 14px 16px !important;
+  color: #1F2937 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.7 !important;
+}
+
+/* 6. Blog & Insights Thumbnails: Crisp Uncropped Frame for Excel & Law Captures */
+.ms25-bcard-thumb {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  padding: 8px !important;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ms25-bcard-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: #FFFFFF;
+}
+
+/* 7. Member Partner Cards High-Contrast Blue Role Pill */
+.ms31-role-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #EDF3F9;
+  border: 1px solid #C2D4E6;
+  color: #051C2C;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.ms31-partner-sub {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* 8. High-Contrast Focus & Link Legibility on Dark Newsletter Band */
+.ms30-dark-nl input::placeholder {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.ms30-dark-nl input,
+.ms30-dark-nl select {
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #FFFFFF !important;
+}
+
+.ms30-dark-nl select option {
+  color: #111111;
+  background: #FFFFFF;
+}

@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사 IFRS 전환 · K-IFRS 18 서비스. IPO 대비 K-IFRS 전환(PA)과 2027년 K-IFRS 18 손익계산서 3범주 개편 ERP 매핑을 설계합니다.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/services/ifrs-conversion.html">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="../assets/style.css?v=29">
+  <link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -137,12 +137,19 @@
       </div>
     </section>
 
-    <!-- Section 3: FAQ. (Milestone 1:1 단일 컬럼 아코디언) -->
-    <section class="ms25-svc-faq">
+    <!-- Section 3: FAQ. (Milestone 1:1 이해관계자 가로 탭 + 단일 컬럼 아코디언) -->
+    <section class="ms25-svc-faq" data-faq-role-root>
       <div class="ms25-narrow">
-        <h2>FAQ<span class="ms24-dot">.</span></h2>
+        <div class="ms30-faq-head">
+          <h2>FAQ<span class="ms24-dot">.</span></h2>
+          <div class="ms30-faq-tabs" role="tablist" aria-label="이해관계자별 질문 선택">
+            <button type="button" class="ms30-faq-tab active" data-faq-role="all">전체</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="prac">결산 · 공시팀 실무</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="exec">경영진 · IR</button>
+          </div>
+        </div>
         <div class="ms25-faq-list">
-          <div class="ms25-faq-item open">
+          <div class="ms25-faq-item open" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="true">
               <span class="ms25-faq-qno">Q1.</span>
               <span class="ms25-faq-qtxt">일반기업회계기준에서 K-IFRS 전환은 언제 시작해야 하나요?</span>
@@ -150,7 +157,7 @@
             </button>
             <div class="ms25-faq-ans">지정감사 신청 사업연도의 직전 연도 재무제표부터 K-IFRS 비교표시가 필요합니다. 지정감사 착수 최소 6개월 전에 전환 진단을 시작해야 RCPS 조건 정리와 주석 체계를 무리 없이 마칠 수 있습니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q2.</span>
               <span class="ms25-faq-qtxt">2027년 K-IFRS 18 시행으로 영업이익 숫자가 달라지면 차입약정에 영향이 없나요?</span>
@@ -158,7 +165,7 @@
             </button>
             <div class="ms25-faq-ans">기존 영업외손익(유형자산처분손익·외환손익 등)이 영업손익이나 투자손익으로 재분류되면서 영업이익과 이자보상배율이 크게 변동할 수 있습니다. 은행 재무비율 약정과 경영진 성과측정치(MPM) 주석을 2026년 비교표시 단계에서 사전 점검해야 합니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q3.</span>
               <span class="ms25-faq-qtxt">외환차손익이나 파생상품평가손익도 영업손익으로 바뀌나요?</span>
@@ -166,7 +173,7 @@
             </button>
             <div class="ms25-faq-ans">K-IFRS 18에서는 원인 거래와 같은 범주로 분류합니다. 매출채권·매입채무 외환손익은 영업 범주, 차입금 외환손익은 재무 범주로 나뉘므로 ERP 전표 단계의 계정 분리가 필수입니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q4.</span>
               <span class="ms25-faq-qtxt">전환 이후 회사 재무팀이 자체 결산을 이어갈 수 있게 지원해 주나요?</span>
@@ -216,6 +223,32 @@
 </svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Milestone 미니멀 단일 컬럼 인라인 상담 (#consultation) -->
+    <section id="consultation" class="ms30-flat-consult" aria-label="IFRS 전환 사전검토 신청">
+      <div class="ms30-flat-consult-inner">
+        <h2>결산 계정과목표 1부로 2027 손익 변동 영향을 먼저 점검해 드립니다<span class="ms24-dot">.</span></h2>
+        <p>상장사 80+사 감사 및 XBRL 16개사 구축 경험을 보유한 전담 회계사가 직접 답변드립니다.</p>
+        <form data-inline-consult-form data-default-area="IFRS 전환 · K-IFRS 18">
+          <div class="ms26-inline-grid">
+            <input type="text" name="name" required placeholder="이름 · 직책 *">
+            <input type="text" name="org" required placeholder="법인명 *">
+          </div>
+          <div class="ms26-inline-grid">
+            <input type="email" name="email" required placeholder="이메일 *">
+            <input type="tel" name="phone" required placeholder="연락처 *">
+          </div>
+          <input type="hidden" name="area" value="IFRS 전환 · K-IFRS 18">
+          <input type="hidden" name="source" value="서비스 상세(IFRS전환·K-IFRS18)">
+          <textarea name="memo" rows="3" maxlength="500" required placeholder="예) 코스닥 상장 준비(K-IFRS 전환 PA) 또는 2027 K-IFRS 18 손익 3범주 ERP 매핑 문의"></textarea>
+          <div class="ms30-flat-consult-foot">
+            <label><input type="checkbox" required> 연락처 수집 및 비밀유지에 동의합니다.</label>
+            <button type="submit" class="btn btn-primary" style="padding:11px 24px; font-size:0.88rem; border-radius:0;">사전검토 신청하기 →</button>
+          </div>
+          <div class="ms26-nl-msg" data-inline-msg></div>
+        </form>
       </div>
     </section>
 
@@ -269,6 +302,6 @@
   </div>
   <button type="button" id="scrollTopBtn" class="ms-top-fab" aria-label="맨 위로 이동">↑</button>
 
-  <script src="../assets/app.js?v=29"></script>
+  <script src="../assets/app.js?v=30"></script>
 </body>
 </html>

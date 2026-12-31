@@ -928,13 +928,35 @@
     });
   });
 
-  // v25: Milestone Service Detail FAQ (.ms25-faq-btn) & Blog Flat List Expand (.ms25-flat-btn) & Sub-filters
+  // v25/v30: Milestone Service Detail FAQ (.ms25-faq-btn) & Stakeholder Role Filter ([data-faq-role-root])
   document.querySelectorAll('.ms25-faq-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const item = btn.closest('.ms25-faq-item');
       if (!item) return;
       const open = item.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('[data-faq-role-root]').forEach(function (sec) {
+    const roleBtns = sec.querySelectorAll('[data-faq-role]');
+    const faqItems = sec.querySelectorAll('[data-faq-target]');
+    roleBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const role = btn.getAttribute('data-faq-role');
+        roleBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        let firstOpened = false;
+        faqItems.forEach(function (item) {
+          const match = role === 'all' || item.getAttribute('data-faq-target') === role;
+          item.style.display = match ? '' : 'none';
+          if (match && !firstOpened) {
+            item.classList.add('open');
+            const fb = item.querySelector('.ms25-faq-btn');
+            if (fb) fb.setAttribute('aria-expanded', 'true');
+            firstOpened = true;
+          }
+        });
+      });
     });
   });
 

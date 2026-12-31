@@ -7534,3 +7534,266 @@ body.ms24 .ms-sim-note-dark strong {
   background: #FFFFFF !important;
   border: 1px solid #EFEFEF !important;
 }
+
+
+/* ==========================================================================
+   v30 Milestone Minimal Visual Integration for All v26 Conversion Features
+   - Home 1-row #262626 dark newsletter + 2027 1p lead-magnet bar
+   - Service detail horizontal stakeholder FAQ tabs (투자사 vs 피투자사 방식)
+   - Borderless 672px single-column inline #consultation strip
+   - Member card clean solid-line authored blog columns
+   ========================================================================== */
+
+.ms30-dark-nl {
+  background: #262626;
+  color: #FFFFFF;
+  padding: 56px 0;
+}
+
+.ms30-dark-nl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ms30-dark-nl-head h2 {
+  color: #FFFFFF;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.ms30-dark-nl-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ms30-dark-nl-archive {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.ms30-dark-nl-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.35fr auto;
+  gap: 8px;
+}
+
+.ms30-dark-nl-row input,
+.ms30-dark-nl-row select {
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border-radius: 0;
+  outline: none;
+}
+
+.ms30-dark-nl-row select option {
+  color: #191919;
+  background: #FFFFFF;
+}
+
+.ms30-dark-nl-row input::placeholder {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ms30-dark-nl-row button {
+  height: 44px;
+  padding: 0 22px;
+  background: #FFFFFF;
+  color: #191919;
+  border: none;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ms30-dark-nl-row button:hover {
+  background: #EAEAEA;
+}
+
+.ms30-dark-nl .ms26-nl-msg {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* Milestone /services/investment-dd Horizontal Stakeholder FAQ Tabs */
+.ms30-faq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.ms30-faq-head h2 {
+  margin: 0 !important;
+}
+
+.ms30-faq-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ms30-faq-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 2px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #777777;
+  cursor: pointer;
+}
+
+.ms30-faq-tab.active {
+  color: #111111;
+  font-weight: 700;
+  border-bottom-color: #111111;
+}
+
+/* Milestone Borderless 672px Inline Consultation Strip (#consultation) */
+.ms30-flat-consult {
+  background: #FAFAFA;
+  border-top: 1px solid #EAEAEA;
+  padding: 72px 20px;
+}
+
+.ms30-flat-consult-inner {
+  max-width: 672px;
+  margin: 0 auto;
+}
+
+.ms30-flat-consult-inner h2 {
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  font-weight: 700;
+  color: #191919;
+  margin: 0 0 8px;
+  line-height: 1.38;
+}
+
+.ms30-flat-consult-inner p {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  color: #636363;
+}
+
+.ms30-flat-consult-inner input[type="text"],
+.ms30-flat-consult-inner input[type="email"],
+.ms30-flat-consult-inner input[type="tel"],
+.ms30-flat-consult-inner select,
+.ms30-flat-consult-inner textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #DEDEDE;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #191919;
+  border-radius: 0;
+}
+
+.ms30-flat-consult-foot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ms30-flat-consult-foot label {
+  font-size: 0.82rem;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Member Card Clean Authored Columns */
+.ms30-partner-cols {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #EAEAEA;
+}
+
+.ms30-partner-cols-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ms30-partner-cols-head strong {
+  font-size: 0.85rem;
+  color: #191919;
+}
+
+.ms30-partner-cols-head a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #555555;
+  text-decoration: underline;
+}
+
+.ms30-partner-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ms30-partner-post-list li {
+  border-bottom: 1px solid #F2F2F2;
+}
+
+.ms30-partner-post-list li:last-child {
+  border-bottom: none;
+}
+
+.ms30-partner-post-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 0.84rem;
+  color: #333333;
+  text-decoration: none;
+}
+
+.ms30-partner-post-list a:hover {
+  color: #051C2C;
+  text-decoration: underline;
+}
+
+.ms30-pref-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #212121;
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .ms30-dark-nl-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ms30-dark-nl-row button {
+    grid-column: 1 / -1;
+  }
+}

@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사 M&A · 가업승계 자문 서비스. 창업주 일반 상속(50%)·배당(49.5%) 대 가업승계·제3자 지분매각(22~27.5%)의 세후 현금을 설계합니다.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/services/ma-succession.html">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="../assets/style.css?v=29">
+  <link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -137,12 +137,19 @@
       </div>
     </section>
 
-    <!-- Section 3: FAQ. (Milestone 1:1 단일 컬럼 아코디언) -->
-    <section class="ms25-svc-faq">
+    <!-- Section 3: FAQ. (Milestone 1:1 이해관계자 가로 탭 + 단일 컬럼 아코디언) -->
+    <section class="ms25-svc-faq" data-faq-role-root>
       <div class="ms25-narrow">
-        <h2>FAQ<span class="ms24-dot">.</span></h2>
+        <div class="ms30-faq-head">
+          <h2>FAQ<span class="ms24-dot">.</span></h2>
+          <div class="ms30-faq-tabs" role="tablist" aria-label="이해관계자별 질문 선택">
+            <button type="button" class="ms30-faq-tab active" data-faq-role="all">전체</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="prac">창업주 · 오너</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="exec">기장 세무사 · PB 협업</button>
+          </div>
+        </div>
         <div class="ms25-faq-list">
-          <div class="ms25-faq-item open">
+          <div class="ms25-faq-item open" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="true">
               <span class="ms25-faq-qno">Q1.</span>
               <span class="ms25-faq-qtxt">가업상속공제 한도가 크다는데 모든 기업이 세금 없이 물려줄 수 있나요?</span>
@@ -150,7 +157,7 @@
             </button>
             <div class="ms25-faq-ans">임대 부동산, 영업 무관 과다 현금·예금, 특수관계자 대여금은 '사업무관자산'으로 분류되어 그 비율만큼 공제에서 제외되고 최고 50% 상속세가 과세됩니다. 2027년 7월 개편에 맞춰 몇 년 전부터 재무구조를 정비해야 합니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q2.</span>
               <span class="ms25-faq-qtxt">제3자 매각(M&amp;A)과 상속·배당은 세후 손에 남는 현금이 얼마나 차이 나나요?</span>
@@ -158,7 +165,7 @@
             </button>
             <div class="ms25-faq-ans">중소·중견 대주주 주식 양도세(22~27.5%)는 배당 종합과세(최고 49.5%)나 일반 상속(최고 50%)보다 낮아 지분가치 100억 원 기준 20억 원 이상 세후 현금 차이가 발생할 수 있습니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q3.</span>
               <span class="ms25-faq-qtxt">매각 가능성만 조용히 타진하고 싶은데 회사 내부에 알려지지 않나요?</span>
@@ -166,7 +173,7 @@
             </button>
             <div class="ms25-faq-ans">초기 검토는 대표님 직통 창구로만 비공개 진행되며, 최근 결산 재무제표 1부만으로 기업가치 구간과 세후 현금 시뮬레이션 보고서를 먼저 확인하신 뒤 결정하실 수 있습니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q4.</span>
               <span class="ms25-faq-qtxt">기장 세무사나 PB가 고객사를 연결할 때 기존 기장·금융 거래가 침범되지 않나요?</span>
@@ -174,7 +181,7 @@
             </button>
             <div class="ms25-faq-ans">TWOLENS는 일반 세무기장 영업을 하지 않습니다. 기존 세무사님의 기장·정기조정과 금융기관 PB님의 자산관리 영역을 철저히 존중하며 특수 딜·재무실사·경정 영역만 공동 수행합니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q5.</span>
               <span class="ms25-faq-qtxt">2027년 자기주식 의제배당 전환 고객사도 함께 검토할 수 있나요?</span>
@@ -224,6 +231,32 @@
 </svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Milestone 미니멀 단일 컬럼 인라인 상담 (#consultation) -->
+    <section id="consultation" class="ms30-flat-consult" aria-label="M&A·가업승계 비공개 상담 신청">
+      <div class="ms30-flat-consult-inner">
+        <h2>최근 결산 재무제표 1부로 상속·배당·매각 세후 현금을 비교해 드립니다<span class="ms24-dot">.</span></h2>
+        <p>대표님 직통 비공개 검토 또는 기장 세무사·PB 공동 수행 모두 가능합니다.</p>
+        <form data-inline-consult-form data-default-area="M&amp;A · 가업승계 자문">
+          <div class="ms26-inline-grid">
+            <input type="text" name="name" required placeholder="이름 · 직책 *">
+            <input type="text" name="org" required placeholder="법인명 (익명 가능) *">
+          </div>
+          <div class="ms26-inline-grid">
+            <input type="email" name="email" required placeholder="이메일 *">
+            <input type="tel" name="phone" required placeholder="연락처 *">
+          </div>
+          <input type="hidden" name="area" value="M&amp;A · 가업승계 자문">
+          <input type="hidden" name="source" value="서비스 상세(M&A·가업승계)">
+          <textarea name="memo" rows="3" maxlength="500" required placeholder="예) 외감 제조법인, 가업승계 공제 적격 여부 및 제3자 매각 세후 비교 요청"></textarea>
+          <div class="ms30-flat-consult-foot">
+            <label><input type="checkbox" required> 연락처 수집 및 비밀유지에 동의합니다.</label>
+            <button type="submit" class="btn btn-primary" style="padding:11px 24px; font-size:0.88rem; border-radius:0;">비공개 상담 신청하기 →</button>
+          </div>
+          <div class="ms26-nl-msg" data-inline-msg></div>
+        </form>
       </div>
     </section>
 
@@ -277,6 +310,6 @@
   </div>
   <button type="button" id="scrollTopBtn" class="ms-top-fab" aria-label="맨 위로 이동">↑</button>
 
-  <script src="../assets/app.js?v=29"></script>
+  <script src="../assets/app.js?v=30"></script>
 </body>
 </html>

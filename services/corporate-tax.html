@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사 법인세·세액공제 서비스. 농특세(20%) 과세 공제와 비과세 R&D의 5개년 적용 순서를 재설계해 통장 실수령액을 높입니다.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/services/corporate-tax.html">
   <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="../assets/style.css?v=29">
+  <link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -137,12 +137,19 @@
       </div>
     </section>
 
-    <!-- Section 3: FAQ. (Milestone 1:1 단일 컬럼 아코디언) -->
-    <section class="ms25-svc-faq">
+    <!-- Section 3: FAQ. (Milestone 1:1 이해관계자 가로 탭 + 단일 컬럼 아코디언) -->
+    <section class="ms25-svc-faq" data-faq-role-root>
       <div class="ms25-narrow">
-        <h2>FAQ<span class="ms24-dot">.</span></h2>
+        <div class="ms30-faq-head">
+          <h2>FAQ<span class="ms24-dot">.</span></h2>
+          <div class="ms30-faq-tabs" role="tablist" aria-label="이해관계자별 질문 선택">
+            <button type="button" class="ms30-faq-tab active" data-faq-role="all">전체</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="prac">세무 · 재무팀 실무</button>
+            <button type="button" class="ms30-faq-tab" data-faq-role="exec">경영진 · 외부감사</button>
+          </div>
+        </div>
         <div class="ms25-faq-list">
-          <div class="ms25-faq-item open">
+          <div class="ms25-faq-item open" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="true">
               <span class="ms25-faq-qno">Q1.</span>
               <span class="ms25-faq-qtxt">다른 곳에서 이미 고용증대 경정청구를 받았는데 추가 실익이 있나요?</span>
@@ -150,7 +157,7 @@
             </button>
             <div class="ms25-faq-ans">기존 청구가 고용·투자공제(농특세 20% 과세)로 최저한세 한도를 먼저 채웠다면, 농특세 비과세인 연구인력개발비 세액공제(조특법 제10조)를 우선 충당하고 과세 공제를 이월하는 순서 재설계만으로 실수령액이 크게 늘어납니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="prac">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q2.</span>
               <span class="ms25-faq-qtxt">초기 확인에 필요한 서류는 무엇인가요?</span>
@@ -158,7 +165,7 @@
             </button>
             <div class="ms25-faq-ans">최근 사업연도 법인세 세무조정계산서 중 핵심 서식 3종(별지 제3호 과세표준 및 세액조정계산서, 별지 제4호 최저한세조정계산서, 별지 제8호 세액공제조정명세서) 1부만 전달해 주시면 3영업일 내 실익 구간을 안내해 드립니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q3.</span>
               <span class="ms25-faq-qtxt">R&amp;D 세액공제 청구 시 세무서 사후검증이 까다롭지 않나요?</span>
@@ -166,7 +173,7 @@
             </button>
             <div class="ms25-faq-ans">연구전담부서 독립 공간, 전임 연구원 자격, 타 업무 겸직 여부, 납품용 양산 시제품 원가 여부가 핵심입니다. 다툼 소지가 있는 비용은 청구액에서 먼저 제외하고 명확한 전임 인건비·4대보험 회사부담분만 선별 청구합니다.</div>
           </div>
-          <div class="ms25-faq-item">
+          <div class="ms25-faq-item" data-faq-target="exec">
             <button type="button" class="ms25-faq-btn" aria-expanded="false">
               <span class="ms25-faq-qno">Q4.</span>
               <span class="ms25-faq-qtxt">세액공제로 법인세가 줄면 법인지방소득세(10%)도 함께 환급되나요?</span>
@@ -216,6 +223,32 @@
 </svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Milestone 미니멀 단일 컬럼 인라인 상담 (#consultation) -->
+    <section id="consultation" class="ms30-flat-consult" aria-label="법인세 사전검토 신청">
+      <div class="ms30-flat-consult-inner">
+        <h2>별지 제3·4·8호 1부로 5개년 추가 실수령 구간을 확인해 드립니다<span class="ms24-dot">.</span></h2>
+        <p>기경정 이력이 있는 중견·외감 제조법인도 농특세·최저한세 순서 재설계 점검이 가능합니다.</p>
+        <form data-inline-consult-form data-default-area="법인세·세액공제">
+          <div class="ms26-inline-grid">
+            <input type="text" name="name" required placeholder="이름 · 직책 *">
+            <input type="text" name="org" required placeholder="법인명 *">
+          </div>
+          <div class="ms26-inline-grid">
+            <input type="email" name="email" required placeholder="이메일 *">
+            <input type="tel" name="phone" required placeholder="연락처 *">
+          </div>
+          <input type="hidden" name="area" value="법인세·세액공제">
+          <input type="hidden" name="source" value="서비스 상세(법인세·세액공제)">
+          <textarea name="memo" rows="3" maxlength="500" required placeholder="예) 연 법인세 약 5억 원, 기업부설연구소 보유, 고용·R&D 5개년 순서 재설계 검토 희망"></textarea>
+          <div class="ms30-flat-consult-foot">
+            <label><input type="checkbox" required> 연락처 수집 및 비밀유지에 동의합니다.</label>
+            <button type="submit" class="btn btn-primary" style="padding:11px 24px; font-size:0.88rem; border-radius:0;">사전검토 신청하기 →</button>
+          </div>
+          <div class="ms26-nl-msg" data-inline-msg></div>
+        </form>
       </div>
     </section>
 
@@ -269,6 +302,6 @@
   </div>
   <button type="button" id="scrollTopBtn" class="ms-top-fab" aria-label="맨 위로 이동">↑</button>
 
-  <script src="../assets/app.js?v=29"></script>
+  <script src="../assets/app.js?v=30"></script>
 </body>
 </html>

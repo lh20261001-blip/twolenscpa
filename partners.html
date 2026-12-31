@@ -7,7 +7,7 @@
   <meta name="description" content="회계사와 세무사, 두 개의 시선. 전) 삼정회계법인(KPMG) 10·12년차 파트너의 회사 소개, 일하는 방식, 실무 특강 및 세무사·PB 협업 안내.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/partners.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=30">
+  <link rel="stylesheet" href="assets/style.css?v=32">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -23,7 +23,7 @@
         </svg>
         <span class="brand-text">
           <span class="brand-title">TWOLENS CPA&amp;CTA</span>
-          <span class="brand-sub">ACCOUNTING · TAX · IT AUDIT</span>
+          <span class="brand-sub">ACCOUNTING · TAX · IT</span>
         </span>
       </a>
       <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-label="메뉴 열기">메뉴</button>
@@ -192,6 +192,21 @@
             <p>관할 세무서·구청 담당자 대면 소명을 파트너가 직접 맡습니다. 재산세 환급 직후 종부세 3개월 후발 경정과 고용·직접사용 사후관리 일정표까지 챙깁니다.</p>
           </article>
         </div>
+
+        <!-- 자체 구축 전산시스템 · 노션 2인 교차감리 프로세스 브리핑 (클릭 재생 경량 패널) -->
+        <div id="system-briefing" style="margin-top:36px; border:1px solid #D9D9D9; border-top:3px solid #051C2C; background:#F5F6F7; padding:28px 30px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <span style="display:inline-block; font-size:0.78rem; font-weight:700; color:#051C2C; letter-spacing:0.04em; margin-bottom:6px;">PROCESS BRIEFING · 60초 요약 브리핑</span>
+              <h3 style="font-size:1.24rem; margin:0 0 6px; color:#111111;">왜 착수 전 서류 15종 대신 과세내역서 1부면 충분할까요?</h3>
+              <p style="margin:0; font-size:0.9rem; color:#595959;">공적장부·246개 지자체 조례 선행 대조부터 추징 위험 사전 제외, 노션 2인 교차감리 보드 및 종부세 3개월 연동 관제 흐름을 영상으로 확인하실 수 있습니다.</p>
+            </div>
+            <button type="button" id="btnToggleBriefing" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var btn=document.getElementById('btnToggleBriefing');if(box.style.display==='none'){box.style.display='block';if(!box.dataset.loaded){document.getElementById('briefingIframe').src='assets/system-briefing-player.html';box.dataset.loaded='1';}btn.textContent='프로세스 브리핑 닫기';}else{box.style.display='none';document.getElementById('briefingIframe').src='about:blank';delete box.dataset.loaded;btn.textContent='1분 프로세스 영상 보기';}})()" style="background:#051C2C; color:#FFFFFF; border:none; padding:12px 22px; font-size:0.9rem; font-weight:700; cursor:pointer; white-space:nowrap;">1분 프로세스 영상 보기</button>
+          </div>
+          <div id="briefingFrameWrap" style="display:none; margin-top:22px; background:#FFFFFF; border:1px solid #D9D9D9;">
+            <iframe id="briefingIframe" title="TWOLENS 자체 구축 전산시스템 및 2인 교차감리 프로세스 브리핑" style="width:100%; aspect-ratio:16/9; min-height:360px; border:none; display:block;" loading="lazy"></iframe>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -275,7 +290,7 @@
       <div class="ms-footer-top">
         <div>
           <div class="ms-footer-brand">TWOLENS CPA&amp;CTA</div>
-          <div class="ms-footer-sub">ACCOUNTING · TAX · IT AUDIT</div>
+          <div class="ms-footer-sub">ACCOUNTING · TAX · IT</div>
           <div class="ms-footer-meta">
             <div>TWOLENS CPA&amp;CTA &nbsp;|&nbsp; 회계 · 세무 · 전산감사 &nbsp;|&nbsp; 전담 파트너 : 허세환 회계사·세무사, 이다니엘 회계사</div>
             <div>Email. <a href="mailto:lh20261001@gmail.com">lh20261001@gmail.com</a> &nbsp;|&nbsp; Blog. <a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">blog.naver.com/twolenscpa ↗</a> &nbsp;|&nbsp; <a href="executive-brief.html">임원 보고용 2쪽 요약서(PDF)</a></div>
@@ -303,6 +318,6 @@
   </div>
   <button type="button" id="scrollTopBtn" class="ms-top-fab" aria-label="맨 위로 이동">↑</button>
 
-  <script src="assets/app.js?v=30"></script>
+  <script src="assets/app.js?v=32"></script>
 </body>
 </html>

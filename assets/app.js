@@ -153,38 +153,163 @@
     });
   }
 
-  // 5-A. 보유세 · 2027 부속토지 5% 진단 시뮬레이터 (구체적 금액 구간 실시간 계산)
+  // 5-A. 재산세 · 종부세 분리 진단기 + 건설·시행사 전용 시나리오 (2022~2026년 5개년 · 기공제 재산세 상계 반영)
   const propSimRoot = document.getElementById('propSimPanel');
   if (propSimRoot) {
-    const propState = { asset: 'hosp', tax: 'mid', issue: 'split' };
+    const propState = { asset: 'hosp', propTax: 'p_mid', creTax: 'c_low', issue: 'split' };
     const assetCfg = {
-      hosp: { name: '병원·의료재단', lowM: 1.1, highM: 2.8, riskBase: 68, y27Base: 84, focus: '7월 건물 감면 대 9월 토지 일반과세 단절 복원 및 종부세 3개월 후발 연동' },
-      factory: { name: '공장·산업단지', lowM: 0.9, highM: 2.3, riskBase: 48, y27Base: 80, focus: '공장용지 기준면적 0.2% 분리과세 누락 복원 및 산단 감면조례 대조' },
-      hq: { name: '사옥·복합시설', lowM: 0.7, highM: 1.9, riskBase: 54, y27Base: 90, focus: '공용면적·부설주차장 별도합산 정정 및 2027년 부속토지 5% 상향 대비' },
-      nonprofit: { name: '대학·종교·재단', lowM: 1.2, highM: 3.0, riskBase: 64, y27Base: 86, focus: '고유목적 직접사용 토지 감면 복원 및 관할 구청별 분리 청구' }
+      hosp: {
+        name: '병원·의료재단',
+        propLowM: 0.90, propHighM: 2.05,
+        creLowM: 0.95, creHighM: 2.35,
+        riskBase: 62,
+        focus: '7월 건물 감면과 9월 부속토지 일반과세 단절을 복원하고, 구청 결정일로부터 3개월 내 종부세 후발적 경정(국세기본법 제45조의2 제2항)까지 연결합니다.'
+      },
+      factory: {
+        name: '공장·산업단지',
+        propLowM: 0.80, propHighM: 1.85,
+        creLowM: 1.05, creHighM: 2.50,
+        riskBase: 46,
+        focus: '공장 입지 기준면적 내 0.2% 분리과세 누락과 산단 감면조례를 복원합니다. 분리과세 전환 필지는 종부세 과세대상에서 제외됩니다.'
+      },
+      const: {
+        name: '건설·시행사',
+        propLowM: 0.65, propHighM: 1.60,
+        creLowM: 1.25, creHighM: 2.85,
+        riskBase: 58,
+        focus: '공사대금 대물변제·미분양 주택 종부세 합산배제(시행령 제4조), 착공·철거 부지 별도합산 복원(지방세법 시행령 제103조), 신탁사 명의 대납분 및 PF 간접비 취득세 분리를 점검합니다.'
+      },
+      hq: {
+        name: '사옥·복합시설',
+        propLowM: 0.62, propHighM: 1.52,
+        creLowM: 0.82, creHighM: 1.95,
+        riskBase: 54,
+        focus: '부설주차장·공용면적 안분과 별도합산 기납부 재산세 공제 산식(시행령 제4조의2·제5조의2)을 검산하고 2027년 부속토지 5% 상향 영향을 점검합니다.'
+      },
+      nonprofit: {
+        name: '대학·종교·재단',
+        propLowM: 1.00, propHighM: 2.25,
+        creLowM: 1.05, creHighM: 2.45,
+        riskBase: 60,
+        focus: '고유목적 직접사용 토지 감면과 장기미집행 도시계획시설 감면을 관할 시·군·구 조례별로 분리해 청구합니다.'
+      }
     };
-    const taxScale = {
-      low: { label: '연 5천만~1억 원', annualBase: 0.75 },
-      mid: { label: '연 1억~3억 원', annualBase: 2.0 },
-      high: { label: '연 5억 원 이상', annualBase: 6.0 }
+
+    const propTaxScale = {
+      p_xs: { label: '3천만 미만', annual: 0.20 },
+      p_low: { label: '3천만~1억', annual: 0.65 },
+      p_mid: { label: '1~3억', annual: 1.80 },
+      p_high: { label: '5억 이상', annual: 4.80 }
     };
-    const issueCfg = {
-      split: { label: '7월 감면 · 9월 토지 과세', factor: 1.25, riskAdd: -8, caution: '과세대장 감면 코드 단절 가능성이 높습니다. 안전 필지부터 5개년 환급과 정기분 감액을 추진합니다.' },
-      mixed: { label: '임대 · 가설물 일부 혼재', factor: 0.85, riskAdd: 26, caution: '일괄 청구 시 현장실사 추징 위험이 큽니다. 임대·가설물 필지를 청구 전 먼저 제외하고 안전 필지만 선별합니다.' },
-      newbuild: { label: '최근 5년 신·증축 / 넓은 토지', factor: 1.1, riskAdd: 12, caution: '신·증축 취득세 과표 제외 설비 분리와 2027년 6월 법인 부속토지 5% 기준을 함께 점검해야 합니다.' }
+
+    const creTaxScale = {
+      c_zero: { label: '종부세 0원', annual: 0 },
+      c_low: { label: '3천만~1억', annual: 0.60 },
+      c_mid: { label: '1~3억', annual: 1.80 },
+      c_high: { label: '5억 이상', annual: 4.80 }
     };
+
+    const generalIssueCfg = {
+      split: {
+        btnText: '7월 건물 감면 · 9월 토지 과세',
+        propFactor: 1.18, creFactor: 1.20, pfBonusLow: 0, pfBonusHigh: 0, riskAdd: -4,
+        bar3Text: '안전 필지 우선 청구 및 2027.06 부속토지 5% 대비',
+        caution: '7월 건물분과 9월 토지분의 과세대장 감면 단절 가능성이 높습니다. 안전 필지부터 5개년 재산세 환급과 종부세 후발 경정을 순차 진행합니다.'
+      },
+      mixed: {
+        btnText: '임대 · 가설물 · 기숙사 혼재',
+        propFactor: 0.80, creFactor: 0.90, pfBonusLow: 0, pfBonusHigh: 0, riskAdd: 24,
+        bar3Text: '주의 · 임대·가설물 필지 청구 전 분리 제외 필수',
+        caution: '일괄 청구 시 구청 현장실사 추징 위험이 생깁니다. 외부 임대·가설물 혼재 필지는 청구 대상에서 먼저 빼고 안전 필지와 기숙사 합산배제분만 선별합니다.'
+      },
+      newbuild: {
+        btnText: '최근 5년 신·증축 / 넓은 토지',
+        propFactor: 1.05, creFactor: 1.08, pfBonusLow: 0, pfBonusHigh: 0, riskAdd: 10,
+        bar3Text: '신·증축 설비 과표 점검 및 2027 부속토지 5% 대비',
+        caution: '신·증축 취득세 과표 중 분리 가능 설비와 2027년 6월 법인 부속토지 5%(건축물 시가표준액 미달 시 종합합산 전환) 기준을 함께 점검합니다.'
+      }
+    };
+
+    const constIssueCfg = {
+      split: {
+        btnText: '미분양 · 대물변제 주택 종부세 과세',
+        propFactor: 0.55, creFactor: 1.45, pfBonusLow: 0, pfBonusHigh: 0, riskAdd: -2,
+        bar3Text: '대물변제·미분양 합산배제 요건 및 사후관리 점검',
+        caution: '시공사·하도급사가 공사대금 대물변제로 취득한 주택과 미분양 재고주택의 종부세 합산배제 누락(시행령 제4조 제1항 제5호)을 5개년 경정합니다.'
+      },
+      mixed: {
+        btnText: '착공·철거 부지 / 신탁사 명의 과세',
+        propFactor: 1.28, creFactor: 1.25, pfBonusLow: 0, pfBonusHigh: 0, riskAdd: 12,
+        bar3Text: '착공부지 별도합산·신탁 정산서 및 2027 신축토지 점검',
+        caution: '기존 건물 철거 후 착공 중인 부지의 종합합산 오부과를 별도합산으로 복원하고, 담보·관리신탁 수탁자 명의 대납분과 2027년 주택신축용 토지 합산배제를 함께 검토합니다.'
+      },
+      newbuild: {
+        btnText: '개발·준공 PF 간접비 취득세 혼입',
+        propFactor: 0.92, creFactor: 0.95, pfBonusLow: 0.55, pfBonusHigh: 1.45, riskAdd: 14,
+        bar3Text: 'PF수수료·연체이자 등 비건축 간접비 과표 분리',
+        caution: '준공 취득세 과세표준에 섞인 PF 대출수수료·미분양 금융비용 등 비건축 간접비를 직접공사비 원가원장과 분리해 경정 범위를 산출합니다.'
+      }
+    };
+
+    function fmtEokRange(lowVal, highVal) {
+      if (highVal <= 0.04) return '0원 (해당 없음)';
+      const lo = Math.max(0.1, lowVal);
+      const hi = Math.max(lo + 0.1, highVal);
+      if (hi < 1.0) {
+        const loMan = (Math.round(lo * 100) * 100).toLocaleString('ko-KR');
+        const hiMan = (Math.round(hi * 100) * 100).toLocaleString('ko-KR');
+        return '약 ' + loMan + '만 ~ ' + hiMan + '만 원';
+      }
+      return '약 ' + lo.toFixed(1) + '억 ~ ' + hi.toFixed(1) + '억 원';
+    }
+
+    function syncIssueButtons() {
+      const cfgSet = propState.asset === 'const' ? constIssueCfg : generalIssueCfg;
+      const btnSplit = document.getElementById('simIssueBtnSplit');
+      const btnMixed = document.getElementById('simIssueBtnMixed');
+      const btnNew = document.getElementById('simIssueBtnNew');
+      const grpLbl = document.getElementById('simIssueGroupLabel');
+      if (btnSplit) btnSplit.textContent = cfgSet.split.btnText;
+      if (btnMixed) btnMixed.textContent = cfgSet.mixed.btnText;
+      if (btnNew) btnNew.textContent = cfgSet.newbuild.btnText;
+      if (grpLbl) {
+        grpLbl.textContent = propState.asset === 'const'
+          ? '4. 건설 · 시행사 주요 과세 시나리오'
+          : '4. 현재 과세 현황 · 핵심 시나리오';
+      }
+    }
 
     function renderPropSim() {
+      syncIssueButtons();
+      const isConst = propState.asset === 'const';
       const a = assetCfg[propState.asset];
-      const t = taxScale[propState.tax];
-      const i = issueCfg[propState.issue];
-      const estLow = (t.annualBase * a.lowM * i.factor).toFixed(1);
-      const estHigh = (t.annualBase * a.highM * i.factor).toFixed(1);
-      const wRefund = Math.min(94, Math.max(30, Math.round(58 * i.factor + t.annualBase * 4)));
-      const wRisk = Math.min(96, Math.max(24, Math.round(a.riskBase + i.riskAdd)));
-      const wY27 = a.y27Base;
+      const p = propTaxScale[propState.propTax];
+      const c = creTaxScale[propState.creTax];
+      const iSet = isConst ? constIssueCfg : generalIssueCfg;
+      const i = iSet[propState.issue];
+
+      let propLow = p.annual * a.propLowM * i.propFactor + i.pfBonusLow;
+      let propHigh = p.annual * a.propHighM * i.propFactor + i.pfBonusHigh;
+
+      let creLow = 0;
+      let creHigh = 0;
+      if (c.annual > 0) {
+        // 재산세 감액 시 기공제 재산세액 차감(시행령 제4조의2·제5조의2)을 반영한 순증분 계수(0.84) 적용
+        const netOffset = 0.84;
+        creLow = c.annual * a.creLowM * i.creFactor * netOffset;
+        creHigh = c.annual * a.creHighM * i.creFactor * netOffset;
+      }
+
+      const totLow = propLow + creLow;
+      const totHigh = propHigh + creHigh;
+
+      const wProp = Math.min(94, Math.max(20, Math.round(28 + propHigh * 11)));
+      const wCre = c.annual === 0 ? 12 : Math.min(94, Math.max(24, Math.round(26 + creHigh * 12)));
+      const wRisk = Math.min(92, Math.max(28, Math.round(a.riskBase + i.riskAdd)));
 
       const heroBig = document.getElementById('simPropHeroVal');
+      const lbl1 = document.getElementById('simPropLbl1');
+      const lbl2 = document.getElementById('simPropLbl2');
       const b1 = document.getElementById('simPropBarRefund');
       const b2 = document.getElementById('simPropBarRisk');
       const b3 = document.getElementById('simPropBarY27');
@@ -193,19 +318,58 @@
       const t3 = document.getElementById('simPropTxtY27');
       const badge = document.getElementById('simPropBadge');
       const note = document.getElementById('simPropNote');
+      const docHint = document.getElementById('simPropDocHint');
       const cta = document.getElementById('simPropCta');
 
-      if (heroBig) heroBig.textContent = '약 ' + estLow + '억 ~ ' + estHigh + '억 원';
-      if (b1) b1.style.width = wRefund + '%';
-      if (b2) b2.style.width = wRisk + '%';
-      if (b3) b3.style.width = wY27 + '%';
-      if (t1) t1.textContent = '5개년 환급·정기 감액 점검 구간 (' + estLow + '~' + estHigh + '억 원)';
-      if (t2) t2.textContent = wRisk >= 75 ? '높음 · 임대·가설물 필지 사전 제외 필수' : '보통 · 대장·현황 선행 대조 후 청구';
-      if (t3) t3.textContent = '2027.06 부속토지 5% 상향 영향 점검 필요';
-      if (badge) badge.textContent = a.name + ' · ' + t.label;
-      if (note) note.innerHTML = '<strong>검토 초점:</strong> ' + a.focus + '<br><strong>추징 통제:</strong> ' + i.caution;
+      const isPfCase = isConst && propState.issue === 'newbuild';
+      if (lbl1) lbl1.textContent = isPfCase ? '재산·취득' : '재산세 5년';
+      if (lbl2) lbl2.textContent = '종부세·농특';
+
+      if (heroBig) heroBig.textContent = fmtEokRange(totLow, totHigh);
+      if (b1) b1.style.width = wProp + '%';
+      if (b2) {
+        b2.style.width = wCre + '%';
+        b2.classList.toggle('hi', c.annual > 0);
+      }
+      if (b3) b3.style.width = wRisk + '%';
+
+      if (t1) {
+        t1.textContent = (isPfCase ? '재산세 정정 + PF 간접비 취득세 분리 ' : '재산세·지방교육세·도시지역분 5개년 ') + fmtEokRange(propLow, propHigh);
+      }
+      if (t2) {
+        if (c.annual === 0) {
+          t2.textContent = isConst
+            ? '현재 종부세 0원 · 2027 주택신축용 별도합산 토지 합산배제 점검'
+            : '현재 종부세 0원 · 2027.06 부속토지 5% 상향 시 신규 진입 방어';
+        } else if (isConst && propState.issue === 'split') {
+          t2.textContent = '미분양·대물변제 합산배제 5개년 ' + fmtEokRange(creLow, creHigh) + ' (농특세 20% 포함)';
+        } else {
+          t2.textContent = '종부세·농특세 3개월 후발·합산배제 ' + fmtEokRange(creLow, creHigh) + ' (재산세 공제 상계 후)';
+        }
+      }
+      if (t3) t3.textContent = i.bar3Text;
+      if (badge) badge.textContent = a.name + ' · 재산세 ' + p.label + ' / ' + (c.annual === 0 ? '종부세 0원' : '종부세 ' + c.label);
+
+      let docText = '참고 서류: 최근 1개년 재산세 과세내역서 1부';
+      if (isPfCase) {
+        docText = '참고 서류: 취득세 신고서(원가명세) 및 과세내역서 각 1부';
+      } else if (isConst && propState.issue === 'mixed') {
+        docText = '참고 서류: 토지 과세내역서(또는 신탁사 세금정산서) · 종부세 명세서 1부';
+      } else if (c.annual > 0) {
+        docText = '참고 서류: 재산세 과세내역서 · 종부세 과세물건명세서 각 1부';
+      }
+      if (docHint) docHint.textContent = docText;
+
+      if (note) {
+        const creLine = c.annual === 0
+          ? '종부세 미납부 구간이므로 지방세(재산세·감면조례·분리과세) 환급과 2027년 종합합산 전환 방어에 집중합니다.'
+          : '재산세 감액 시 기공제 재산세액 상계(시행령 제4조의2·제5조의2)를 차감한 순수 추가 종부세·농특세 환급분만 합산했습니다.';
+        note.innerHTML = '<strong>업종 초점:</strong> ' + a.focus + '<br><strong>시나리오 판정:</strong> ' + i.caution + ' ' + creLine;
+      }
+
       if (cta) {
-        const memoPreset = '[사전진단기 계산] ' + a.name + ' / 보유세 ' + t.label + ' / ' + i.label + ' (점검구간 ' + estLow + '~' + estHigh + '억)';
+        const rangeTxt = fmtEokRange(totLow, totHigh);
+        const memoPreset = '[사전진단기 계산] ' + a.name + ' / 재산세 ' + p.label + ' / ' + (c.annual === 0 ? '종부세 0원' : '종부세 ' + c.label) + ' / ' + i.btnText + ' (5개년 합산 ' + rangeTxt + ')';
         cta.setAttribute('href', 'diagnose.html?type=enterprise&area=' + encodeURIComponent('보유세·취득세 5개년 점검 및 2027년 개편 대비') + '&memo=' + encodeURIComponent(memoPreset));
       }
     }
@@ -578,10 +742,54 @@
         }
       }
       const firstCard = Array.from(track.children).find(function (c) { return c.style.display !== 'none'; });
-      const step = firstCard ? firstCard.getBoundingClientRect().width + 22 : Math.round(track.clientWidth * 0.8);
+      const step = firstCard ? (firstCard.getBoundingClientRect().width + 16) * 2 : Math.round(track.clientWidth * 0.78);
       const dir = btn.hasAttribute('data-h-prev') ? -1 : 1;
-      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (dir > 0 && track.scrollLeft >= maxScroll - 12) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (dir < 0 && track.scrollLeft <= 12) {
+        track.scrollTo({ left: Math.max(0, maxScroll), behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: dir * step, behavior: 'smooth' });
+      }
     });
+  });
+
+  // 마일스톤 동일 가로 스냅 트랙 마우스 드래그 슬라이드 지원 (.ms24-client-track, .ms25-rel-track)
+  document.querySelectorAll('.ms24-client-track, .ms25-rel-track').forEach(function (track) {
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let moved = false;
+    track.addEventListener('mousedown', function (e) {
+      isDown = true;
+      moved = false;
+      startX = e.pageX - track.offsetLeft;
+      startScrollLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('mouseup', function () {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+    });
+    track.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.25;
+      if (Math.abs(walk) > 6) moved = true;
+      if (moved) {
+        e.preventDefault();
+        track.scrollLeft = startScrollLeft - walk;
+      }
+    });
+    track.addEventListener('click', function (e) {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
   });
 
   document.querySelectorAll('[data-h-toggle]').forEach(function (btn) {
@@ -1082,24 +1290,238 @@
 
   const newsForm = document.getElementById('newsletterForm');
   const newsMsg = document.getElementById('newsletterMsg');
+  const PUBLIC_CHECKLIST_URL = 'https://www.notion.so/faa027614d0b44a082e1b3020df59153';
+
+  function submitNewsletterPayload(payload, msgEl, webhookUrl, stibeeUrl) {
+    const endpoint = (webhookUrl && (webhookUrl.indexOf('https://') === 0 || webhookUrl.indexOf('/api/') === 0))
+      ? webhookUrl
+      : AJAX_SUBMIT_ENDPOINT;
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+    if (stibeeUrl && stibeeUrl.indexOf('https://') === 0) {
+      window.open(stibeeUrl, '_blank', 'noopener');
+    }
+    if (msgEl) {
+      msgEl.innerHTML = '구독 신청이 접수되었습니다. 격주 화요일 오전에 TWOLENS 레터를 보내드립니다.<br>' +
+        '<a href="' + PUBLIC_CHECKLIST_URL + '" target="_blank" rel="noopener" style="font-weight:700; color:#051C2C; text-decoration:underline;">2027 3대 개편 1페이지 자가진단표 바로 열기 ↗</a>';
+      msgEl.style.display = 'block';
+    }
+  }
+
   if (newsForm && newsMsg) {
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const nlPayload = {
         _subject: '[TWOLENS 레터 구독 신청] ' + ((document.getElementById('nlOrg') || {}).value || ''),
+        lead_kind: '뉴스레터 구독',
         성함직책: (document.getElementById('nlName') || {}).value || '',
         소속기관: (document.getElementById('nlOrg') || {}).value || '',
-        구독이메일: (document.getElementById('nlEmail') || {}).value || ''
+        세그먼트: (document.getElementById('nlSegment') || {}).value || '상장·중견 제조',
+        구독이메일: (document.getElementById('nlEmail') || {}).value || '',
+        알게된경로: '홈페이지 뉴스레터 모달'
       };
-      fetch(AJAX_SUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(nlPayload)
-      }).catch(function () {});
-      newsMsg.textContent = '구독 신청이 접수되었습니다. 격주 화요일 오전에 핵심 실무 해설과 주요 세법 일정을 보내드립니다.';
-      newsMsg.style.display = 'block';
+      submitNewsletterPayload(nlPayload, newsMsg, newsForm.getAttribute('data-newsletter-webhook'), newsForm.getAttribute('data-stibee-url'));
     });
   }
+
+  const homeNewsForm = document.getElementById('homeNewsletterForm');
+  const homeNewsMsg = document.getElementById('homeNewsletterMsg');
+  if (homeNewsForm && homeNewsMsg) {
+    homeNewsForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const hPayload = {
+        _subject: '[TWOLENS 레터 구독 신청(홈)] ' + ((document.getElementById('hnlOrg') || {}).value || ''),
+        lead_kind: '뉴스레터 구독',
+        성함직책: (document.getElementById('hnlName') || {}).value || '',
+        소속기관: (document.getElementById('hnlOrg') || {}).value || '',
+        세그먼트: (document.getElementById('hnlSegment') || {}).value || '상장·중견 제조',
+        구독이메일: (document.getElementById('hnlEmail') || {}).value || '',
+        알게된경로: '홈페이지 메인 레터 밴드'
+      };
+      submitNewsletterPayload(hPayload, homeNewsMsg, homeNewsForm.getAttribute('data-newsletter-webhook'), homeNewsForm.getAttribute('data-stibee-url'));
+    });
+  }
+
+  // 13. v26 diagnose.html 노출형 8종 유입경로 라디오 (AI 추천 포함) 및 UTM 자동 선택
+  const leadRadioGroup = document.getElementById('leadSourceRadioGroup');
+  const leadSourceHidden = document.getElementById('leadSource');
+  if (leadRadioGroup && leadSourceHidden) {
+    const radios = Array.from(leadRadioGroup.querySelectorAll('input[type="radio"]'));
+    function syncLeadRadios(selectedVal) {
+      radios.forEach(function (r) {
+        const pill = r.closest('.ms26-radio-pill');
+        if (selectedVal !== undefined) {
+          r.checked = r.value === selectedVal;
+        }
+        if (pill) pill.classList.toggle('is-checked', r.checked);
+        if (r.checked) leadSourceHidden.value = r.value;
+      });
+    }
+    radios.forEach(function (r) {
+      r.addEventListener('change', function () { syncLeadRadios(); });
+    });
+    const urlP = new URLSearchParams(window.location.search);
+    const srcRaw = (urlP.get('utm_source') || urlP.get('src') || '').toLowerCase();
+    const epRaw = urlP.get('utm_campaign') || urlP.get('ep') || urlP.get('topic') || '';
+    const detailEl = document.getElementById('leadSourceDetail');
+    if (detailEl && epRaw && !detailEl.value) detailEl.value = epRaw;
+    if (srcRaw) {
+      if (srcRaw.indexOf('ai') !== -1 || srcRaw.indexOf('gpt') !== -1 || srcRaw.indexOf('perplexity') !== -1) {
+        syncLeadRadios('AI 추천(ChatGPT·Perplexity)');
+      } else if (srcRaw.indexOf('blog') !== -1 || srcRaw.indexOf('naver') !== -1) {
+        syncLeadRadios('네이버 블로그');
+      } else if (srcRaw.indexOf('newsletter') !== -1 || srcRaw.indexOf('letter') !== -1 || srcRaw.indexOf('seminar') !== -1) {
+        syncLeadRadios('TWOLENS 레터·웨비나');
+      } else if (srcRaw.indexOf('partner') !== -1 || srcRaw.indexOf('ref') !== -1) {
+        syncLeadRadios('지인·세무사/PB 추천');
+      } else if (srcRaw.indexOf('press') !== -1) {
+        syncLeadRadios('전문지 기고·언론');
+      } else if (srcRaw.indexOf('mail') !== -1 || srcRaw.indexOf('email') !== -1) {
+        syncLeadRadios('안내 이메일');
+      } else if (srcRaw.indexOf('google') !== -1 || srcRaw.indexOf('search') !== -1) {
+        syncLeadRadios('구글·네이버 검색');
+      }
+    }
+  }
+
+  // 14. v26 track-record.html #case-01~10 딥링크 자동 페이지네이션 이동 및 하이라이트
+  function highlightDeepLinkedCase() {
+    const h = (window.location.hash || '').replace(/^#/, '');
+    if (!h || h.indexOf('case-') !== 0) return;
+    const targetRow = document.getElementById(h);
+    const track = document.getElementById('trIndustryTrack');
+    if (!targetRow || !track) return;
+    const rows = Array.from(track.children);
+    const idx = rows.indexOf(targetRow);
+    if (idx !== -1 && casePager) {
+      const targetPage = Math.floor(idx / 6) + 1;
+      casePager.renderPage(targetPage);
+    }
+    rows.forEach(function (r) { r.classList.remove('ms26-case-highlight'); });
+    targetRow.classList.add('ms26-case-highlight');
+    setTimeout(function () {
+      targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
+  window.addEventListener('hashchange', highlightDeepLinkedCase);
+  highlightDeepLinkedCase();
+
+  // 15. v26 insights.html 5영역 통합 검색 (칼럼 · 업무사례 · Q&A · 인사이드 · 레터)
+  const unifiedBar = document.getElementById('unifiedSearchBar');
+  const unifiedLabel = document.getElementById('unifiedSearchLabel');
+  if (insightSearch && unifiedBar) {
+    function runUnifiedSearch() {
+      const q = (insightSearch.value || '').trim().toLowerCase();
+      const panes = {
+        columns: document.querySelectorAll('#insightsCardTrack [data-insight-cat]'),
+        cases: document.querySelectorAll('#casesFlatList .ms25-flat-row'),
+        qna: document.querySelectorAll('#qnaFlatList .ms25-flat-row'),
+        inside: document.querySelectorAll('#insideGrid [data-row-cat]'),
+        newsletter: document.querySelectorAll('#newsletterArchiveGrid [data-letter-item]')
+      };
+      const counts = { columns: 0, cases: 0, qna: 0, inside: 0, newsletter: 0 };
+
+      Object.keys(panes).forEach(function (key) {
+        panes[key].forEach(function (el) {
+          const hit = !q || (el.textContent || '').toLowerCase().indexOf(q) !== -1;
+          if (hit) counts[key] += 1;
+          if (key !== 'columns') {
+            el.style.display = hit ? '' : 'none';
+          }
+        });
+      });
+
+      if (!q) {
+        unifiedBar.classList.remove('visible');
+        return;
+      }
+      const totalHits = counts.columns + counts.cases + counts.qna + counts.inside + counts.newsletter;
+      unifiedBar.classList.add('visible');
+      if (unifiedLabel) unifiedLabel.textContent = '"' + insightSearch.value.trim() + '" 통합 검색 결과 총 ' + totalHits + '건';
+      const idMap = { columns: 'usCntColumns', cases: 'usCntCases', qna: 'usCntQna', inside: 'usCntInside', newsletter: 'usCntNewsletter' };
+      Object.keys(idMap).forEach(function (k) {
+        const span = document.getElementById(idMap[k]);
+        if (span) span.textContent = String(counts[k]);
+        const chip = unifiedBar.querySelector('[data-unified-jump="' + k + '"]');
+        if (chip) chip.classList.toggle('has-hit', counts[k] > 0);
+      });
+    }
+
+    insightSearch.addEventListener('input', runUnifiedSearch);
+    unifiedBar.querySelectorAll('[data-unified-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const targetTab = btn.getAttribute('data-unified-jump');
+        const tabBtn = document.querySelector('[data-view-tab="' + targetTab + '"]');
+        if (tabBtn) tabBtn.click();
+        unifiedBar.querySelectorAll('[data-unified-jump]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+  }
+
+  // 16. v26 partners.html 파트너별 작성·교차검증 칼럼 자동 역방향 연동
+  const heoPostsEl = document.getElementById('partnerPostsHeo');
+  const leePostsEl = document.getElementById('partnerPostsLee');
+  if (heoPostsEl || leePostsEl) {
+    fetch(blogJsonUrl)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        const posts = data.posts || [];
+        if (!posts.length) return;
+        function renderMiniList(el, list) {
+          if (!el || !list.length) return;
+          el.innerHTML = list.slice(0, 3).map(function (p) {
+            return '<li><a href="' + p.url + '" target="_blank" rel="noopener"><span>' + p.title + '</span><span style="white-space:nowrap; color:#666666;">' + p.updated + ' ↗</span></a></li>';
+          }).join('');
+        }
+        renderMiniList(heoPostsEl, posts.filter(function (p) { return (p.author || '').indexOf('허세환') !== -1; }));
+        renderMiniList(leePostsEl, posts.filter(function (p) { return (p.author || '').indexOf('이다니엘') !== -1; }));
+      })
+      .catch(function () {});
+  }
+
+  // 17. v26 서비스 상세 및 블로그 하단 인라인 상담 폼 (#consultation) 처리
+  document.querySelectorAll('[data-inline-consult-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const areaVal = fd.get('area') || form.getAttribute('data-default-area') || '1차 사전검토';
+      const orgVal = fd.get('org') || '';
+      const nameVal = fd.get('name') || '';
+      const payload = {
+        _subject: '[TWOLENS 인라인 사전검토] ' + orgVal + ' / ' + areaVal,
+        _template: 'table',
+        lead_kind: '1차 사전검토',
+        성함직책: nameVal,
+        소속기관: orgVal,
+        회신이메일: fd.get('email') || '',
+        연락처: fd.get('phone') || '',
+        상담분야: areaVal,
+        알게된경로: fd.get('source') || '홈페이지 인라인 상담',
+        문의내용: fd.get('memo') || ''
+      };
+      const webhook = form.getAttribute('data-webhook');
+      const endpoint = (webhook && (webhook.indexOf('https://') === 0 || webhook.indexOf('/api/') === 0)) ? webhook : AJAX_SUBMIT_ENDPOINT;
+      const msgEl = form.querySelector('[data-inline-msg]');
+      const submitBtnEl = form.querySelector('button[type="submit"]');
+      if (submitBtnEl) { submitBtnEl.disabled = true; submitBtnEl.textContent = '접수 전송 중...'; }
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .catch(function () {})
+        .finally(function () {
+          if (submitBtnEl) { submitBtnEl.disabled = false; submitBtnEl.textContent = '접수 완료'; }
+          if (msgEl) {
+            msgEl.textContent = orgVal + ' (' + nameVal + ') 사전검토 문의가 담당 회계사 앞으로 접수되었습니다. 3영업일 이내 직접 회신드리겠습니다.';
+            msgEl.style.display = 'block';
+          }
+        });
+    });
+  });
 
   // 12. v22 초경량 마이크로 모션 (KPI 숫자 카운트업 + 1부 진단 흐름도 SVG 트리거)
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사 Blog. 실무 칼럼, 14개 분야 업무사례, Q&A, 인사이드.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/insights.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=25">
+  <link rel="stylesheet" href="assets/style.css?v=27">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -65,6 +65,7 @@
             <a href="insights.html#cases">업무사례</a>
             <a href="insights.html#qna">Q&amp;A</a>
             <a href="insights.html#inside">인사이드</a>
+            <a href="insights.html#newsletter">TWOLENS 레터</a>
           </div>
         </div>
         <a href="diagnose.html" class="nav-cta">상담신청</a>
@@ -107,10 +108,23 @@
               <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="cases">업무사례</button>
               <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="qna">Q&amp;A</button>
               <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="inside">인사이드</button>
+              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="newsletter">레터</button>
             </div>
             <div class="ms-blog-search-box">
-              <input id="insightSearch" type="search" placeholder="검색어를 입력하세요" aria-label="블로그 검색">
+              <input id="insightSearch" type="search" placeholder="검색어 입력 (예: 정보보호, 과세내역서, 승계)" aria-label="블로그 통합 검색">
               <button type="button" aria-label="검색" onclick="document.getElementById('insightSearch').focus()">검색</button>
+            </div>
+          </div>
+
+          <!-- Milestone ?q= 5영역 통합 검색 결과 그룹 카운트 바 -->
+          <div id="unifiedSearchBar" class="ms26-unified-bar" aria-live="polite">
+            <span id="unifiedSearchLabel" style="font-size:0.84rem; font-weight:700; color:#111111;"></span>
+            <div class="ms26-unified-groups">
+              <button type="button" class="ms26-unified-chip" data-unified-jump="columns">칼럼 <strong id="usCntColumns">0</strong></button>
+              <button type="button" class="ms26-unified-chip" data-unified-jump="cases">업무사례 <strong id="usCntCases">0</strong></button>
+              <button type="button" class="ms26-unified-chip" data-unified-jump="qna">Q&amp;A <strong id="usCntQna">0</strong></button>
+              <button type="button" class="ms26-unified-chip" data-unified-jump="inside">인사이드 <strong id="usCntInside">0</strong></button>
+              <button type="button" class="ms26-unified-chip" data-unified-jump="newsletter">레터 <strong id="usCntNewsletter">0</strong></button>
             </div>
           </div>
         </div>
@@ -128,9 +142,12 @@
             <button type="button" class="ms-topic-pipe" data-insight-tab="growth">주식평가 · 법인전환 · 승계</button>
           </div>
 
-          <div style="margin:22px 0 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="margin:22px 0 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <span id="insightCount" style="font-size:0.86rem; font-weight:600; color:#222222;">조회된 실무 칼럼: 16편</span>
-            <span id="blogSyncStamp" style="font-size:0.82rem; color:#666666;">네이버 블로그 최종본 자동 동기화 연동</span>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span id="blogSyncStamp" style="font-size:0.82rem; color:#666666;">네이버 블로그 최종본 자동 동기화 연동</span>
+              <a href="https://www.google.com/preferences/source?q=lh20261001-blip.github.io/twolenscpa" target="_blank" rel="noopener" class="ms26-pref-source" title="구글 검색 선호 출처로 추가">+ 구글 선호 출처로 추가</a>
+            </div>
           </div>
 
           <div id="insightsCardTrack" class="ms24-blog-grid">
@@ -175,6 +192,17 @@
               </button>
               <div class="ms25-flat-detail">
                 <p style="margin:0 0 12px;">7월 건물분만 감면되고 9월 부속토지가 일반과세로 분리된 대장 단절을 과세내역서 1부로 확인했습니다. 5개년 재산세 환급 결정 직후 3개월 내 관할 세무서 종부세 후발 경정까지 완료해 연간 보유세를 약 9억 원에서 2억 원으로 낮췄습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="tax">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">건설·시행사 보유세</span>
+                <h2 class="ms25-flat-title">중견 건설·시행사 공사대금 대물변제·미분양 주택 종부세 합산배제 및 착공 부지 별도합산 복원</h2>
+                <span class="ms25-flat-date">2026.12.26</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">공사대금 대물변제로 수령한 주택과 미분양 재고주택이 일반 법인 주택으로 과세되어 있던 내역을 종부세 과세물건명세서 1부로 확인해 5개년 종부세·농특세를 환급받았습니다. 철거 후 착공 중인 부지의 종합합산 과세분도 별도합산으로 정정했습니다.</p>
                 <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
               </div>
             </li>
@@ -491,7 +519,140 @@
           </div>
         </div>
       </section>
+
+      <!-- Tab 5: TWOLENS 레터 웹 아카이브 (#newsletter · v26 신규) -->
+      <section class="ms-view-pane" data-view-pane="newsletter" style="padding:18px 0 92px;">
+        <div class="ms25-blog-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+            <div>
+              <h2 style="font-size:1.55rem; margin:0 0 8px;">TWOLENS 격주 실무 레터 아카이브<span class="ms24-dot">.</span></h2>
+              <p style="margin:0; font-size:0.92rem; color:#555555;">격주 화요일 오전 8시 30분 발송되는 실무 레터 요약본입니다. 미리 읽어보시고 구독하실 수 있습니다.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://www.notion.so/faa027614d0b44a082e1b3020df59153" target="_blank" rel="noopener" class="btn btn-outline" style="padding:9px 16px; font-size:0.84rem; border-radius:0;">2027 1p 자가진단표(노션) ↗</a>
+              <a href="#" data-open-newsletter class="btn btn-primary" style="padding:9px 18px; font-size:0.84rem; border-radius:0;">무료 구독 신청 →</a>
+            </div>
+          </div>
+
+          <div id="newsletterArchiveGrid" class="ms26-letter-grid">
+            <article class="ms26-letter-card" data-letter-item>
+              <div>
+                <div class="ms26-letter-head"><span>TWOLENS 레터 #01</span><span class="ms26-letter-stat">오늘의 숫자: 1.25 시효 · 5대 지표</span></div>
+                <h3>1월 25일 시효 만료 1건과 2027년 결산 전 원장 대조 4곳</h3>
+                <p>보안·세무·회계를 따로 맡기면 원장이 어긋납니다. 2021년 2기 부가세 할인·쿠폰 제척기간(2027.1.25)과 2027년 3대 개편 핵심 숫자를 정리했습니다.</p>
+                <ul class="ms26-letter-checks">
+                  <li>KISA 사후검증 보완 요구 90% 이상이 회계원장·공수 불일치에서 발생</li>
+                  <li>2027.6.1 법인 부속토지 5% 상향 대비 과세구분 점검</li>
+                  <li>재산세 정정 결정일로부터 3개월 내 종부세 후발 경정 연동</li>
+                </ul>
+              </div>
+              <div class="ms26-letter-foot">
+                <a href="https://blog.naver.com/twolenscpa/224536217384" target="_blank" rel="noopener" style="font-weight:700; color:#051C2C; text-decoration:underline;">연계 칼럼 보기 ↗</a>
+                <a href="diagnose.html?src=newsletter&amp;ep=letter01" style="color:#555555; text-decoration:underline;">이 주제로 1차 검토 신청</a>
+              </div>
+            </article>
+
+            <article class="ms26-letter-card" data-letter-item>
+              <div>
+                <div class="ms26-letter-head"><span>TWOLENS 레터 #02</span><span class="ms26-letter-stat">오늘의 숫자: KISA 8대 오분류</span></div>
+                <h3>방범 CCTV 넣었다가 수정공시? 2027 정보보호공시 8대 오분류와 2026 원장 마감</h3>
+                <p>2027년 상장법인·상급종합병원·사립대학 공시 의무 확대에 대비해, 보안팀 현금주의 집계와 재무팀 시산표(발생주의)가 어긋나는 8가지 항목을 대조했습니다.</p>
+                <ul class="ms26-letter-checks">
+                  <li>방범 CCTV·소화설비 물리보안 혼입 및 다년 선급비용 전액 반영 차단</li>
+                  <li>겸직 인력 월할 계산 및 비상주 외주 월 160시간 투입 확인서 기준</li>
+                  <li>상장사 보안 투자 비중 9.5% 공시 착시 해석</li>
+                </ul>
+              </div>
+              <div class="ms26-letter-foot">
+                <a href="services/infosec-disclosure.html" style="font-weight:700; color:#051C2C; text-decoration:underline;">2027 정보보호공시 서비스 →</a>
+                <a href="diagnose.html?src=newsletter&amp;ep=letter02" style="color:#555555; text-decoration:underline;">시산표 매핑 사전검토</a>
+              </div>
+            </article>
+
+            <article class="ms26-letter-card" data-letter-item>
+              <div>
+                <div class="ms26-letter-head"><span>TWOLENS 레터 #03</span><span class="ms26-letter-stat">오늘의 숫자: 일 최대 300만 원</span></div>
+                <h3>환급보다 추징 방어가 먼저입니다: 과세내역서 5칸 점검과 지방세 이행강제금</h3>
+                <p>7월 건물분 감면과 9월 토지분 일반과세 단절 복원 절차, 2027년 지방세 세무조사 이행강제금 신설(일 최대 300만 원), 복합단지 위험 필지 사전 분리 원칙을 담았습니다.</p>
+                <ul class="ms26-letter-checks">
+                  <li>위탁매점·임대·가설물 혼재 필지 현장실사 손익비 선계산</li>
+                  <li>고유목적 직접사용 인정 사례와 미사용 녹지 기각 결정례의 구분 기준</li>
+                  <li>과세내역서 1부에서 먼저 읽는 5개 핵심 칸</li>
+                </ul>
+              </div>
+              <div class="ms26-letter-foot">
+                <a href="https://www.notion.so/7fbfb2ae895449bea391240ec60c86de" target="_blank" rel="noopener" style="font-weight:700; color:#051C2C; text-decoration:underline;">인용 vs 기각 기준표(노션) ↗</a>
+                <a href="diagnose.html?src=newsletter&amp;ep=letter03" style="color:#555555; text-decoration:underline;">과세내역서 1부 점검</a>
+              </div>
+            </article>
+
+            <article class="ms26-letter-card" data-letter-item>
+              <div>
+                <div class="ms26-letter-head"><span>TWOLENS 레터 #04</span><span class="ms26-letter-stat">오늘의 숫자: 세후 50% vs 72.7%</span></div>
+                <h3>2027년 자기주식 의제배당과 가업상속 개편, 창업주 자금 회수 계산표</h3>
+                <p>2027년부터 목적을 불문하고 의제배당 과세되는 자기주식 취득과 7월 가업상속공제 전면 재설계를 반영해, 일반 상속·배당 대비 제3자 지분매각 세후 순현금을 비교했습니다.</p>
+                <ul class="ms26-letter-checks">
+                  <li>사업무관자산(임대부동산·과다현금) 비율별 가업상속공제 배제 폭</li>
+                  <li>비상장 대주주 주식 양도세(22~27.5%) vs 상속(50%)·배당(49.5%)</li>
+                  <li>2028년 비사업용 토지 법인 추가과세 2배 인상 사전 의사결정</li>
+                </ul>
+              </div>
+              <div class="ms26-letter-foot">
+                <a href="index.html#simulator" style="font-weight:700; color:#051C2C; text-decoration:underline;">15초 승계·매각 계산기 →</a>
+                <a href="diagnose.html?src=newsletter&amp;ep=letter04" style="color:#555555; text-decoration:underline;">비공개 승계·매각 상담</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
+
+    <!-- Milestone 칼럼 하단 인라인 상담 폼 (#consultation · 페이지 이동 없는 즉시 접수) -->
+    <section id="consultation" class="ms26-inline-consult" aria-label="빠른 1차 사전검토 신청">
+      <div class="container">
+        <div class="ms26-inline-box">
+          <div style="margin-bottom:20px;">
+            <span class="ms26-nl-kicker">INLINE CONSULTATION · 3영업일 파트너 직접 회신</span>
+            <h2 style="font-size:1.45rem; margin:4px 0 8px;">읽으신 주제가 우리 기관에 해당되는지 바로 확인해 보십시오<span class="ms24-dot">.</span></h2>
+            <p style="margin:0; font-size:0.88rem; color:#555555;">서류를 전부 모으실 필요는 없습니다. 간단한 현안만 남겨주시면 허세환 회계사·세무사 또는 이다니엘 회계사가 직접 회신드립니다.</p>
+          </div>
+          <form class="ms26-inline-form" data-inline-consult-form data-default-area="블로그·레터 열람 후 1차 사전검토 문의">
+            <div class="ms26-inline-grid">
+              <input type="text" name="name" required placeholder="성함 · 직책 *">
+              <input type="text" name="org" required placeholder="업체 / 기관명 *">
+            </div>
+            <div class="ms26-inline-grid">
+              <input type="email" name="email" required placeholder="이메일 주소 *">
+              <input type="tel" name="phone" required placeholder="연락처 (010-0000-0000) *">
+            </div>
+            <div class="ms26-inline-grid">
+              <select name="area" aria-label="상담 분야 선택">
+                <option value="보유세·취득세 5개년 점검 및 2027년 개편 대비">보유세 · 취득세 경정 및 2027 5% 대비</option>
+                <option value="법인세 세액공제 및 특수 쟁점 5개년 점검">법인세 R&amp;D · 고용 · 투자공제 재설계</option>
+                <option value="IT전산감사 및 2027 정보보호공시(KISA) 대응">IT전산감사 · 2027 정보보호공시(KISA)</option>
+                <option value="K-IFRS 18, XBRL, 회계감사(PA)">K-IFRS 18 · XBRL · 회계감사</option>
+                <option value="M&amp;A, 가업승계, 주식평가, 법인전환">M&amp;A 실사 · 가업승계 · 주식평가 · 법인전환</option>
+              </select>
+              <select name="source" aria-label="알게 된 경로">
+                <option value="네이버 블로그">유입경로: 네이버 블로그 · 홈페이지 칼럼</option>
+                <option value="AI 추천(ChatGPT·Perplexity)">유입경로: AI 추천 (ChatGPT · Perplexity)</option>
+                <option value="구글·네이버 검색">유입경로: 구글 · 네이버 검색</option>
+                <option value="TWOLENS 레터·웨비나">유입경로: TWOLENS 레터 · 세미나</option>
+                <option value="지인·세무사/PB 추천">유입경로: 지인 · 세무사 · PB 추천</option>
+              </select>
+            </div>
+            <textarea name="memo" rows="3" maxlength="500" required placeholder="검토가 필요한 세목, 보유 부동산 유형, 또는 결산·공시 현안을 간단히 적어 주십시오."></textarea>
+            <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <label style="font-size:0.8rem; color:#555555; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" required> 비밀유지 및 회신용 연락처 수집에 동의합니다.
+              </label>
+              <button type="submit" class="btn btn-primary" style="padding:11px 24px; font-size:0.9rem; border-radius:0;">1차 사전검토 신청하기 →</button>
+            </div>
+            <div class="ms26-nl-msg" data-inline-msg></div>
+          </form>
+        </div>
+      </div>
+    </section>
 
     <!-- Milestone /blog 동일 다크 뉴스레터 구독 배너 -->
     <section style="background:#262626; color:#FFFFFF; padding:68px 0; text-align:center;">
@@ -559,6 +720,16 @@
           <label for="nlOrg">소속 기관 또는 업종</label>
           <input id="nlOrg" type="text" required placeholder="예: 중견 제조법인 / 의료재단">
         </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="nlSegment">관심 업종 · 세그먼트</label>
+          <select id="nlSegment" required>
+            <option value="상장·중견 제조">상장 · 중견 제조법인</option>
+            <option value="병원·의료재단">병원 · 의료재단</option>
+            <option value="사립대학·종교법인">사립대학 · 학교 · 종교법인</option>
+            <option value="창업주·가업승계">창업주 · 가업승계 · M&amp;A</option>
+            <option value="세무사·PB 협업">세무사 · PB · 금융기관 협업</option>
+          </select>
+        </div>
         <div class="form-group" style="margin-bottom:16px;">
           <label for="nlEmail">이메일 주소</label>
           <input id="nlEmail" type="email" required placeholder="name@company.co.kr">
@@ -569,6 +740,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=25"></script>
+  <script src="assets/app.js?v=27"></script>
 </body>
 </html>

@@ -6853,3 +6853,641 @@ body.ms24 .nav-dropdown a:hover {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   v26 Milestone Deep-Dive Parity + TWOLENS GEO · Newsletter · Dual-FAQ
+   ========================================================================== */
+
+/* 1. Diagnose Visible Attribution Radio Grid (AI 추천 포함 8종) */
+.ms26-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ms26-radio-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #DCDCDC;
+  background: #FFFFFF;
+  font-size: 0.85rem;
+  color: #2B2B2B;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.ms26-radio-pill:hover {
+  border-color: #051C2C;
+}
+
+.ms26-radio-pill input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #051C2C;
+  flex-shrink: 0;
+}
+
+.ms26-radio-pill.is-checked {
+  border-color: #051C2C;
+  background: #F4F6F9;
+  font-weight: 700;
+  color: #051C2C;
+}
+
+/* 2. Home Dedicated Newsletter + 1p Lead-Magnet Band */
+.ms26-nl-band {
+  background: #F7F8FA;
+  border-top: 1px solid #EAEAEA;
+  border-bottom: 1px solid #EAEAEA;
+  padding: 72px 0;
+}
+
+.ms26-nl-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.ms26-nl-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #051C2C;
+  margin-bottom: 10px;
+}
+
+.ms26-nl-inner h2 {
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  margin: 0 0 12px;
+  line-height: 1.34;
+  letter-spacing: -0.025em;
+}
+
+.ms26-nl-inner p {
+  margin: 0 0 16px;
+  font-size: 0.93rem;
+  color: #555555;
+  line-height: 1.7;
+}
+
+.ms26-nl-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: #2B2B2B;
+}
+
+.ms26-nl-perks li::before {
+  content: "· ";
+  font-weight: 800;
+  color: #051C2C;
+}
+
+.ms26-nl-form {
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  padding: 28px 26px;
+}
+
+.ms26-nl-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ms26-nl-form input,
+.ms26-nl-form select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #D6DAE0;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: #191919;
+  border-radius: 0;
+}
+
+.ms26-nl-form-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ms26-nl-form-row input {
+  flex: 1;
+}
+
+.ms26-nl-form-row button {
+  padding: 0 22px;
+  height: 42px;
+  background: #051C2C;
+  color: #FFFFFF;
+  border: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ms26-nl-form-row button:hover {
+  background: #10324B;
+}
+
+.ms26-nl-msg {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #F4F7FA;
+  border-left: 3px solid #051C2C;
+  font-size: 0.84rem;
+  color: #191919;
+  line-height: 1.6;
+}
+
+/* 3. Insights Unified Multi-Group Search Bar + Google Preferred Source */
+.ms26-unified-bar {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #F5F6F8;
+  border: 1px solid #E2E5EA;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ms26-unified-bar.visible {
+  display: flex;
+}
+
+.ms26-unified-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ms26-unified-chip {
+  border: 1px solid #D2D6DC;
+  background: #FFFFFF;
+  color: #222222;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms26-unified-chip.has-hit {
+  border-color: #051C2C;
+  color: #051C2C;
+}
+
+.ms26-unified-chip.active {
+  background: #051C2C;
+  color: #FFFFFF;
+  border-color: #051C2C;
+}
+
+.ms26-pref-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid #D6DAE0;
+  background: #FFFFFF;
+  color: #333333;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ms26-pref-source:hover {
+  border-color: #051C2C;
+  color: #051C2C;
+}
+
+/* 4. TWOLENS Letter Web Archive Grid (insights.html#newsletter) */
+.ms26-letter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.ms26-letter-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  border-top: 2px solid #051C2C;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ms26-letter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #595959;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ms26-letter-stat {
+  display: inline-block;
+  padding: 3px 9px;
+  background: #F4F6F9;
+  color: #051C2C;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ms26-letter-card h3 {
+  font-size: 1.08rem;
+  margin: 0 0 10px;
+  line-height: 1.42;
+  color: #111111;
+}
+
+.ms26-letter-card p {
+  font-size: 0.87rem;
+  color: #555555;
+  margin: 0 0 10px;
+  line-height: 1.66;
+}
+
+.ms26-letter-checks {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.83rem;
+  color: #333333;
+  line-height: 1.62;
+}
+
+.ms26-letter-foot {
+  padding-top: 12px;
+  border-top: 1px solid #EFEFEF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+/* 5. Stakeholder Dual-Column FAQ (services/*.html) */
+.ms26-dual-faq {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 14px;
+}
+
+.ms26-dual-faq-col h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #051C2C;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #051C2C;
+}
+
+/* 6. Inline Consultation Form (#consultation on services & insights) */
+.ms26-inline-consult {
+  background: #FAFAFA;
+  border-top: 1px solid #EAEAEA;
+  padding: 68px 0;
+}
+
+.ms26-inline-box {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  padding: 36px 34px;
+}
+
+.ms26-inline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ms26-inline-box input,
+.ms26-inline-box select,
+.ms26-inline-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #D6DAE0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #191919;
+  border-radius: 0;
+}
+
+/* 7. Partner Authored Posts Dynamic List (partners.html) */
+.ms26-partner-posts {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #EAEAEA;
+}
+
+.ms26-partner-posts-title {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #051C2C;
+  margin-bottom: 8px;
+}
+
+.ms26-partner-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms26-partner-post-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.83rem;
+  color: #333333;
+  text-decoration: none;
+  padding: 5px 0;
+  border-bottom: 1px dashed #ECECEC;
+}
+
+.ms26-partner-post-list a:hover {
+  color: #051C2C;
+  text-decoration: underline;
+}
+
+/* 8. Track-Record Deep Link Case Highlight */
+.ms24-review-row.ms26-case-highlight {
+  background: #F4F7FA;
+  box-shadow: inset 3px 0 0 #051C2C;
+  padding-left: 16px;
+  transition: background 0.3s ease;
+}
+
+@media (max-width: 860px) {
+  .ms26-nl-inner,
+  .ms26-dual-faq,
+  .ms26-letter-grid,
+  .ms26-radio-grid,
+  .ms26-nl-form-grid,
+  .ms26-inline-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms26-nl-form-row {
+    flex-direction: column;
+  }
+  .ms26-inline-box {
+    padding: 26px 20px;
+  }
+}
+
+
+/* ==========================================================================
+   v27 Milestone (mstacc.com) 1:1 Horizontal Layout Parity ("옆으로 쫙" 구조)
+   - Keep horizontal GNB, 4-col Services, 3-col Blog, 2-col Simulator/Diff/Split
+     from 740px+ (including side browser panes & tablets, matching Tailwind md:)
+   - Below 740px: horizontal snap/swipe tracks (3-row Services swipe, horizontal
+     Difference & Home Blog tracks) instead of endless vertical 1-col stacking
+   - Edge-to-edge full-bleed drag-scrollable Client & Related-Cases tracks
+   ========================================================================== */
+
+body.ms24 .ms24-client-track,
+body.ms24 .ms25-rel-track {
+  cursor: grab;
+  user-select: none;
+}
+
+body.ms24 .ms24-client-track.is-dragging,
+body.ms24 .ms25-rel-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+body.ms24 .ms24-client-track {
+  padding-left: max(24px, calc((100vw - 1216px) / 2));
+  padding-right: max(24px, calc((100vw - 1216px) / 2));
+}
+
+body.ms24 .ms24-carousel-arrow.prev {
+  left: clamp(14px, 4vw, 64px);
+}
+
+body.ms24 .ms24-carousel-arrow.next {
+  right: clamp(14px, 4vw, 64px);
+}
+
+/* Simulator split bar label alignment for 재산세 5년 / 종부세·농특 / 추징·2027 */
+body.ms24 .ms-sim-bar-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+body.ms24 .ms-sim-bar-lbl {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.ms24 .sim-control-group {
+  margin-bottom: 16px;
+}
+
+body.ms24 .ms24-svc-grid {
+  grid-auto-rows: minmax(228px, 1fr);
+}
+
+body.ms24 .ms24-svc-card {
+  padding: 28px 24px 22px;
+}
+
+/* 740px+ (Tailwind md: parity): Maintain full horizontal structure */
+@media (min-width: 740px) {
+  body.ms24 .mobile-menu-btn {
+    display: none !important;
+  }
+
+  body.ms24 .main-nav {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  body.ms24 .ms24-stats-row {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  body.ms24 .ms24-diff-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  body.ms24 .ms24-svc-grid:not(.cols-3) {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  body.ms24 .ms24-svc-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  body.ms24 .ms24-blog-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  body.ms24 .ms-sim-top-tabs {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  body.ms24 .ms-sim-top-tab {
+    border-right: 1px solid var(--ms24-line) !important;
+  }
+
+  body.ms24 .ms-sim-top-tab:last-child {
+    border-right: none !important;
+  }
+
+  body.ms24 .ms-sim-body.sim-panel.active {
+    grid-template-columns: 1.05fr 1fr !important;
+    padding: 26px 24px !important;
+    gap: 24px !important;
+  }
+
+  body.ms24 .ms-feat-slide.active {
+    grid-template-columns: 1fr 1.12fr !important;
+  }
+
+  body.ms24 .ms25-strength-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  body.ms24 .ms25-strength-col {
+    border-right: 1px solid #D0D0D0 !important;
+    border-bottom: none !important;
+    padding: 4px 20px !important;
+  }
+
+  body.ms24 .ms25-strength-col:last-child {
+    border-right: none !important;
+  }
+
+  body.ms24 .ms25-task-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  body.ms24 .ms26-dual-faq,
+  body.ms24 .ms25-inside-grid,
+  body.ms24 .ms26-letter-grid,
+  body.ms24 .ms26-nl-inner {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 860px) {
+  body.ms24 .ms24-svc-grid:not(.cols-3) {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* Compact horizontal GNB spacing on 740px ~ 1080px viewports so 6 links never wrap */
+@media (min-width: 740px) and (max-width: 1080px) {
+  body.ms24 .main-nav {
+    gap: 14px !important;
+  }
+  body.ms24 .main-nav > a:not(.nav-cta),
+  body.ms24 .main-nav > .nav-item > a {
+    font-size: 0.84rem !important;
+    white-space: nowrap;
+  }
+  body.ms24 .main-nav .nav-cta {
+    padding: 8px 15px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+  }
+  body.ms24 .brand-title {
+    font-size: 0.96rem !important;
+  }
+}
+
+/* Below 740px: Milestone exact horizontal swipe tracks instead of tall vertical stacks */
+@media (max-width: 739px) {
+  body.ms24 .ms24-svc-grid {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(3, minmax(204px, 1fr)) !important;
+    grid-auto-columns: minmax(256px, 76vw) !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  body.ms24 .ms24-svc-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.ms24 .ms24-svc-card {
+    scroll-snap-align: start;
+  }
+
+  body.ms24 .ms24-diff-grid,
+  body.ms24 #homeBlogFeed.ms24-blog-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 14px !important;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  body.ms24 .ms24-diff-grid::-webkit-scrollbar,
+  body.ms24 #homeBlogFeed.ms24-blog-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.ms24 .ms24-diff-grid > *,
+  body.ms24 #homeBlogFeed.ms24-blog-grid > * {
+    flex: 0 0 82vw;
+    scroll-snap-align: start;
+  }
+}
+
+body.ms24 .ms-sim-note-dark strong {
+  color: #051C2C !important;
+  font-weight: 700;
+}

@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사와 상담하기. 보유세·취득세·법인세 1차 사전검토, IT전산감사·정보보호공시, K-IFRS 18, M&A·가업승계 문의.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/diagnose.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=25">
+  <link rel="stylesheet" href="assets/style.css?v=27">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -65,6 +65,7 @@
             <a href="insights.html#cases">업무사례</a>
             <a href="insights.html#qna">Q&amp;A</a>
             <a href="insights.html#inside">인사이드</a>
+            <a href="insights.html#newsletter">TWOLENS 레터</a>
           </div>
         </div>
         <a href="diagnose.html" class="nav-cta">상담신청</a>
@@ -85,7 +86,7 @@
         보유 중인 과세내역서나 신고서 1부가 없어도 간단한 현안 메모만으로 신청하실 수 있습니다.
       </p>
 
-      <form id="diagnoseForm">
+      <form id="diagnoseForm" data-webhook="">
         <input type="text" name="company_website" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0; height:0; width:0;" aria-hidden="true">
         <input type="hidden" id="selectedTrack" value="기업, 병원·의료재단, 대학, 교구·재단 자문">
 
@@ -129,8 +130,23 @@
 
         <!-- 선택형 자가 체크리스트 (접힘 없이 간결하게 연동) -->
         <div id="diagCheckContainer" style="display:none;"></div>
-        <input type="hidden" id="leadSource" value="홈페이지 직접 방문">
-        <input type="hidden" id="leadSourceDetail" value="">
+
+        <!-- Milestone /contact 1:1 유입경로 라디오 (AI 추천 포함 8종 택1) -->
+        <div class="form-group" style="margin-bottom:22px;">
+          <label style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:4px;">알게 된 경로 <span style="color:#051C2C;">*</span></label>
+          <input type="hidden" id="leadSource" value="홈페이지 직접 방문">
+          <div class="ms26-radio-grid" id="leadSourceRadioGroup" role="radiogroup" aria-label="알게 된 경로 선택">
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="AI 추천(ChatGPT·Perplexity)"><span>AI 추천 (ChatGPT·Perplexity 등)</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="지인·세무사/PB 추천"><span>지인 · 세무사 · 금융기관 추천</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="네이버 블로그"><span>네이버 블로그 (twolenscpa)</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="구글·네이버 검색"><span>구글 · 네이버 검색</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="TWOLENS 레터·웨비나"><span>TWOLENS 레터 · 세미나 · 특강</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="전문지 기고·언론"><span>전문지 기고 · 언론 보도</span></label>
+            <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="안내 이메일"><span>안내 이메일 · 제안서</span></label>
+            <label class="ms26-radio-pill is-checked"><input type="radio" name="lead_source_radio" value="홈페이지 직접 방문" checked><span>홈페이지 직접 방문 · 기타</span></label>
+          </div>
+          <input id="leadSourceDetail" type="text" style="margin-top:8px;" placeholder="선택 입력: 참고하신 칼럼 제목, 영상, 또는 추천인 성함">
+        </div>
 
         <div class="form-group" style="margin-bottom:20px;">
           <label for="docReady" style="font-weight:700; font-size:0.9rem;">참고 서류 1부 보유 여부</label>
@@ -203,6 +219,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=25"></script>
+  <script src="assets/app.js?v=27"></script>
 </body>
 </html>

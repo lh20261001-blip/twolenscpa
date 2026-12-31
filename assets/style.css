@@ -8606,12 +8606,12 @@ body.ms24 h3 {
   line-height: 1;
 }
 
-.site-header.ms-overlay:not(.scrolled) .brand-wordmark,
+.site-header.ms-overlay:not(.is-scrolled) .brand-wordmark,
 .ms-dark-footer .brand-wordmark {
   color: #FFFFFF;
 }
 
-.site-header.ms-overlay:not(.scrolled) .brand-suffix,
+.site-header.ms-overlay:not(.is-scrolled) .brand-suffix,
 .ms-dark-footer .brand-suffix {
   color: #B8C7D9;
 }

@@ -8770,3 +8770,199 @@ body.ms24 h3 {
     gap: 10px;
   }
 }
+
+/* ==========================================================================
+   v37 Front-and-Center Executive Hero + Live Automated Engine Console
+   ========================================================================== */
+.ms24-hero.ms37-hero {
+  background-color: #07111C !important;
+  background-image:
+    radial-gradient(ellipse 68% 62% at 78% 24%, rgba(56, 128, 204, 0.20) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 52% at 14% 86%, rgba(30, 75, 122, 0.18) 0%, transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(145deg, #0B1726 0%, #07111C 58%, #050C14 100%) !important;
+  background-size: auto, auto, 56px 56px, 56px 56px, auto !important;
+  min-height: 100vh;
+  height: auto !important;
+  padding: 128px 0 88px !important;
+  display: flex !important;
+  align-items: center !important;
+  text-align: left !important;
+}
+
+.ms24-hero.ms37-hero::before,
+.ms24-hero.ms37-hero::after {
+  display: none !important;
+}
+
+.ms37-hero-grid {
+  max-width: 1280px !important;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 44px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.ms37-hero-kicker {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #93C5FD;
+  letter-spacing: 0.02em;
+  padding: 6px 13px;
+  background: rgba(147, 197, 253, 0.1);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  margin-bottom: 22px;
+}
+
+.ms37-hero-copy h1 {
+  font-size: clamp(2.05rem, 2.75vw, 2.72rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  color: #FFFFFF !important;
+  margin: 0 0 20px !important;
+  text-align: left !important;
+}
+
+.ms37-hero-lead {
+  font-size: 1.04rem !important;
+  line-height: 1.75 !important;
+  color: rgba(226, 232, 240, 0.88) !important;
+  margin: 0 0 28px !important;
+  max-width: 480px;
+}
+
+.ms37-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ms37-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 26px;
+  background: #FFFFFF;
+  color: #07111C !important;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: 1px solid #FFFFFF;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.ms37-btn-primary:hover {
+  background: #E2E8F0;
+  transform: translateY(-1px);
+}
+
+.ms37-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 22px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF !important;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.ms37-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.ms37-hero-partners {
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  font-weight: 500;
+  color: rgba(203, 213, 225, 0.78) !important;
+}
+
+.ms37-console-frame {
+  background: #07111C;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(147, 197, 253, 0.1);
+  overflow: hidden;
+}
+
+.ms37-console-frame video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #07111C;
+}
+
+.ms37-console-caption {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ms37-console-caption span {
+  font-size: 0.82rem;
+  color: rgba(226, 232, 240, 0.86);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 9px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ms37-console-caption strong {
+  color: #93C5FD;
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+@media (max-width: 1080px) {
+  .ms37-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ms24-hero.ms37-hero {
+    min-height: auto;
+    padding: 112px 0 72px !important;
+  }
+  .ms37-hero-lead {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ms24-hero.ms37-hero {
+    padding: 98px 0 58px !important;
+  }
+  .ms37-hero-kicker {
+    font-size: 0.76rem;
+    padding: 5px 10px;
+    margin-bottom: 16px;
+  }
+  .ms37-hero-copy h1 {
+    font-size: clamp(1.68rem, 6.2vw, 2.1rem) !important;
+    line-height: 1.34 !important;
+  }
+  .ms37-hero-lead {
+    font-size: 0.94rem !important;
+    margin-bottom: 22px !important;
+  }
+  .ms37-btn-primary,
+  .ms37-btn-ghost {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+  }
+  .ms37-console-caption {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ms37-console-caption span {
+    font-size: 0.78rem;
+    padding: 8px 6px;
+  }
+}

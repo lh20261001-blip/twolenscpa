@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사와 상담하기. 보유세·취득세·법인세 1차 사전검토, IT전산감사·정보보호공시, K-IFRS 18, M&A·가업승계 문의.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/diagnose.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=28">
+  <link rel="stylesheet" href="assets/style.css?v=29">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -56,7 +56,7 @@
             <a href="services/ma-succession.html">M&A · 가업승계 자문</a>
           </div>
         </div>
-        <a href="partners.html#member">회계사·세무사 소개</a>
+        <a href="member.html">회계사·세무사 소개</a>
         <a href="track-record.html">수행 사례</a>
         <div class="nav-item">
           <a href="insights.html">Blog</a>
@@ -110,26 +110,31 @@
           <input id="orgName" type="text" required placeholder="법인명, 의료재단·대학명, 또는 세무·금융 파트너 소속">
         </div>
 
-        <!-- Milestone /contact 동일 가로 토픽 선택 그리드 -->
+        <!-- Milestone /contact 동일 5열 가로 14개 서비스 선택 그리드 (중복 select 드롭다운 제거) -->
         <div class="form-group" style="margin-bottom:22px;">
           <label style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:6px;">상담 희망 분야 <span style="color:#051C2C;">*</span></label>
-          <div class="ms24-topic-grid" role="group" aria-label="상담 희망 분야 빠른 선택">
-            <button type="button" class="ms24-topic-chip active" data-contact-chip="보유세·취득세 5개년 점검 및 2027년 개편 대비" data-chip-group="enterprise">보유세·취득세</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="법인세 세액공제 및 특수 쟁점 5개년 점검" data-chip-group="enterprise">법인세·세액공제</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="부가세(할인·쿠폰 시효) 및 관세 사후적용 검토" data-chip-group="enterprise">부가세·관세</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="IT전산감사 및 2027 정보보호공시(KISA) 대응" data-chip-group="enterprise">IT감사·정보보호</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="K-IFRS 18, XBRL, 원가 개선 자문" data-chip-group="enterprise">K-IFRS 18·XBRL</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="M&amp;A, 가업승계, 기업구조개편 자문" data-chip-group="enterprise">M&amp;A·가업승계</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="일반 개인사업자 법인전환(3방식 현금비교) 및 5개년 경정" data-chip-group="growth">법인전환·병의원</button>
-            <button type="button" class="ms24-topic-chip" data-contact-chip="세무법인·개인 세무사 공동 수행 협업" data-chip-group="partner">세무사·PB 협업</button>
+          <input type="hidden" id="inquiryArea" value="재산세·종부세 경정">
+          <div class="ms24-topic-grid cols-5" role="group" aria-label="상담 희망 분야 선택">
+            <button type="button" class="ms24-topic-chip active" data-contact-chip="재산세·종부세 경정" data-chip-group="enterprise">재산세·종부세</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="취득세·지방세 경정" data-chip-group="enterprise">취득세·지방세</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="법인세·세액공제" data-chip-group="enterprise">법인세·세액공제</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="회계감사" data-chip-group="enterprise">회계감사</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="임의감사" data-chip-group="enterprise">임의감사</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="IT전산감사" data-chip-group="enterprise">IT전산감사</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="2027 정보보호공시" data-chip-group="enterprise">정보보호공시</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="IFRS 전환 · K-IFRS 18" data-chip-group="enterprise">IFRS 전환</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="XBRL 전자공시" data-chip-group="enterprise">XBRL 공시</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="세법상 주식평가" data-chip-group="enterprise">세법상주식평가</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="기업가치평가" data-chip-group="enterprise">기업가치평가</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="재무실사 (FDD)" data-chip-group="enterprise">재무실사(FDD)</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="합병·분할 · 법인전환" data-chip-group="growth">합병·법인전환</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="M&amp;A · 가업승계 자문" data-chip-group="enterprise">M&amp;A·가업승계</button>
+            <button type="button" class="ms24-topic-chip" data-contact-chip="세무사·PB 공동 협업" data-chip-group="partner">세무사·PB 협업</button>
           </div>
-          <select id="inquiryArea" style="margin-top:10px; width:100%;">
-            <option value="보유세·취득세 5개년 점검 및 2027년 개편 대비">보유세·취득세 5개년 점검 및 2027년 개편 대비</option>
-          </select>
         </div>
 
-        <!-- 선택형 자가 체크리스트 (접힘 없이 간결하게 연동) -->
         <div id="diagCheckContainer" style="display:none;"></div>
+        <input type="hidden" id="docReady" value="회신 메일 수신 후 서류 1부 전달 예정">
 
         <!-- Milestone /contact 1:1 유입경로 라디오 (AI 추천 포함 8종 택1) -->
         <div class="form-group" style="margin-bottom:22px;">
@@ -145,17 +150,7 @@
             <label class="ms26-radio-pill"><input type="radio" name="lead_source_radio" value="안내 이메일"><span>안내 이메일 · 제안서</span></label>
             <label class="ms26-radio-pill is-checked"><input type="radio" name="lead_source_radio" value="홈페이지 직접 방문" checked><span>홈페이지 직접 방문 · 기타</span></label>
           </div>
-          <input id="leadSourceDetail" type="text" style="margin-top:8px;" placeholder="선택 입력: 참고하신 칼럼 제목, 영상, 또는 추천인 성함">
-        </div>
-
-        <div class="form-group" style="margin-bottom:20px;">
-          <label for="docReady" style="font-weight:700; font-size:0.9rem;">참고 서류 1부 보유 여부</label>
-          <select id="docReady">
-            <option value="회신 메일 수신 후 서류 1부 전달 예정">회신 메일 수신 후 서류 1부(과세내역서·신고서 등) 전달 예정</option>
-            <option value="서류 없이 공적 대장 기준 1차 확인 먼저 희망">서류 없이 공적 대장 기준 1차 확인 먼저 희망</option>
-            <option value="전담 파트너 유선·이메일 상담 먼저 희망">전담 파트너 유선·이메일 상담 먼저 희망</option>
-          </select>
-          <p id="docHintText" style="margin:6px 0 0; font-size:0.8rem; color:#666666;">참고 서류(선택 1부): 최근 1개년 재산세·종부세 과세내역서 1부, 법인세 별지 3·4·8호, 또는 현안 메모</p>
+          <input id="leadSourceDetail" type="text" style="margin-top:8px;" placeholder="선택 입력: 참고하신 칼럼 제목 또는 추천인 성함">
         </div>
 
         <div class="form-group" style="margin-bottom:22px;">
@@ -179,14 +174,9 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a id="mailtoFallbackBtn" href="mailto:lh20261001@gmail.com" class="btn btn-primary" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">메일 앱으로 서류 1부 첨부 발송</a>
             <a id="gmailWebBtn" href="https://mail.google.com" target="_blank" rel="noopener" class="btn btn-outline" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">Gmail 웹으로 열기</a>
-            <button type="button" id="copySummaryBtn" class="btn btn-outline" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">상담 내용 복사 (사내 웹메일용)</button>
-            <button type="button" id="copyEmailBtn" class="btn btn-outline" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">수신 주소 복사 (lh20261001@gmail.com)</button>
+            <button type="button" id="copySummaryBtn" class="btn btn-outline" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">상담 내용 복사</button>
+            <button type="button" id="copyEmailBtn" class="btn btn-outline" style="padding:9px 14px; font-size:0.82rem; border-radius:0;">이메일 주소 복사</button>
           </div>
-        </div>
-
-        <div style="margin-top:28px; padding-top:20px; border-top:1px solid #EAEAEA; font-size:0.84rem; color:#666666; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <span>직통 이메일: <a href="mailto:lh20261001@gmail.com" style="font-weight:700; color:#191919; text-decoration:underline;">lh20261001@gmail.com</a></span>
-          <a href="executive-brief.html" style="font-weight:600; color:#191919; text-decoration:underline;">임원 보고용 2쪽 요약서(PDF) 보기 →</a>
         </div>
       </form>
     </section>
@@ -206,7 +196,7 @@
         <ul class="ms-footer-nav">
           <li><a href="partners.html#intro">TWOLENS 소개</a></li>
           <li><a href="services.html">서비스</a></li>
-          <li><a href="partners.html#member">회계사·세무사 소개</a></li>
+          <li><a href="member.html">회계사·세무사 소개</a></li>
           <li><a href="track-record.html">수행 사례</a></li>
           <li><a href="insights.html">Blog</a></li>
           <li><a href="diagnose.html">상담신청</a></li>
@@ -219,6 +209,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=28"></script>
+  <script src="assets/app.js?v=29"></script>
 </body>
 </html>

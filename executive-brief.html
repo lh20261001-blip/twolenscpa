@@ -7,9 +7,9 @@
   <meta name="description" content="재무팀장과 행정책임자가 CFO·경영진 내부 품의에 바로 활용할 수 있는 TWOLENS 재산세·종부세·취득세 경정 시스템 및 4대 영역 정량 진단 요약서(A4 2쪽 PDF 인쇄·저장 전용).">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/executive-brief.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=28">
+  <link rel="stylesheet" href="assets/style.css?v=29">
 </head>
-<body style="background:var(--surface);">
+<body class="ms24" style="background:var(--surface);">
   <header class="site-header no-print">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="TWOLENS CPA&amp;CTA 홈">
@@ -18,9 +18,6 @@
           <circle cx="36" cy="19" r="12.2" stroke="#B0B8C2" stroke-width="0.8"/>
           <line x1="28" y1="3.5" x2="28" y2="34.5" stroke="#9EA7B3" stroke-width="0.85"/>
           <line x1="19" y1="19" x2="37" y2="19" stroke="#9EA7B3" stroke-width="0.85"/>
-          <line x1="11.5" y1="27.5" x2="8.2" y2="30.8" stroke="#A6AFB9" stroke-width="0.85"/>
-          <line x1="36" y1="2.2" x2="36" y2="6.8" stroke="#A6AFB9" stroke-width="0.85"/>
-          <line x1="44.5" y1="10.5" x2="47.8" y2="7.2" stroke="#A6AFB9" stroke-width="0.85"/>
           <circle cx="20" cy="19" r="14" stroke="#0D1B2A" stroke-width="1.55"/>
           <circle cx="36" cy="19" r="14" stroke="#0D1B2A" stroke-width="1.55"/>
         </svg>
@@ -31,12 +28,46 @@
       </a>
       <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-label="메뉴 열기">메뉴</button>
       <nav id="mainNav" class="main-nav">
-        <a href="partners.html#intro">TWOLENS 소개</a>
-        <a href="services.html">서비스</a>
-        <a href="index.html#simulator">사전 진단기</a>
-        <a href="partners.html#member">회계사·세무사 소개</a>
+        <div class="nav-item">
+          <a href="partners.html#intro">TWOLENS 소개</a>
+          <div class="nav-dropdown">
+            <a href="partners.html#intro">회사 소개</a>
+            <a href="partners.html#approach">일하는 방식</a>
+            <a href="partners.html#lectures">기업·기관 특강</a>
+            <a href="partners.html#alliance">세무사·PB 협업</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="services.html">서비스</a>
+          <div class="nav-dropdown">
+            <a href="services/property-tax.html">재산세·종부세 경정</a>
+            <a href="services/acquisition-tax.html">취득세·지방세 경정</a>
+            <a href="services/corporate-tax.html">법인세·세액공제</a>
+            <a href="services/audit.html">회계감사</a>
+            <a href="services/voluntary-audit.html">임의감사</a>
+            <a href="services/it-audit.html">IT전산감사</a>
+            <a href="services/infosec-disclosure.html">2027 정보보호공시</a>
+            <a href="services/ifrs-conversion.html">IFRS 전환 · K-IFRS 18</a>
+            <a href="services/xbrl.html">XBRL 전자공시</a>
+            <a href="services/tax-stock-valuation.html">세법상 주식평가</a>
+            <a href="services/valuation.html">기업가치평가</a>
+            <a href="services/due-diligence.html">재무실사 (FDD)</a>
+            <a href="services/merger-conversion.html">합병·분할 · 법인전환</a>
+            <a href="services/ma-succession.html">M&A · 가업승계 자문</a>
+          </div>
+        </div>
+        <a href="member.html">회계사·세무사 소개</a>
         <a href="track-record.html">수행 사례</a>
-        <a href="insights.html">Blog</a>
+        <div class="nav-item">
+          <a href="insights.html">Blog</a>
+          <div class="nav-dropdown">
+            <a href="insights.html#columns">칼럼</a>
+            <a href="insights.html#cases">업무사례</a>
+            <a href="insights.html#qna">Q&amp;A</a>
+            <a href="insights.html#inside">인사이드</a>
+            <a href="insights.html#newsletter">TWOLENS 레터</a>
+          </div>
+        </div>
         <a href="diagnose.html" class="nav-cta">상담신청</a>
       </nav>
     </div>
@@ -187,8 +218,8 @@
 
         <h2 style="font-size:1.08rem; margin:18px 0 10px;">4. 전담 수행 파트너 약력 (전 삼정회계법인 10·12년차 직접 수행)</h2>
         <div class="grid-2" style="gap:16px;">
-          <div class="partner-mini-card" style="align-items:flex-start; background:#FFFFFF; border-color:var(--line-strong);">
-            <img src="assets/img/twolens_partner_emblem_sky.svg" alt="TWOLENS CPA&amp;CTA 공식 로고" class="partner-photo" width="84" height="105">
+          <div class="partner-mini-card" style="align-items:flex-start; background:#FFFFFF; border:1px solid #EAEAEA; border-radius:0;">
+            <img src="assets/img/twolens_partner_emblem_white.svg" alt="TWOLENS CPA&amp;CTA 공식 로고" class="partner-photo" width="84" height="98">
             <div>
               <strong>허세환 회계사 · 세무사 · 전산전문가 (전 삼정KPMG 10년차)</strong>
               <span>
@@ -199,8 +230,8 @@
               </span>
             </div>
           </div>
-          <div class="partner-mini-card" style="align-items:flex-start; background:#FFFFFF; border-color:var(--line-strong);">
-            <img src="assets/img/twolens_partner_emblem_sky.svg" alt="TWOLENS CPA&amp;CTA 공식 로고" class="partner-photo" width="84" height="105">
+          <div class="partner-mini-card" style="align-items:flex-start; background:#FFFFFF; border:1px solid #EAEAEA; border-radius:0;">
+            <img src="assets/img/twolens_partner_emblem_white.svg" alt="TWOLENS CPA&amp;CTA 공식 로고" class="partner-photo" width="84" height="98">
             <div>
               <strong>이다니엘 회계사 · XBRL · 감사전문가 (전 삼정KPMG 12년차)</strong>
               <span>
@@ -213,7 +244,7 @@
           </div>
         </div>
 
-        <div style="margin-top:20px; padding:14px 18px; background:var(--surface); border:1px solid var(--line-strong); border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.84rem;">
+        <div style="margin-top:20px; padding:14px 18px; background:#FAFAFA; border:1px solid #EAEAEA; border-radius:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.84rem;">
           <span><strong>1차 예비 검토 안내:</strong> 최근 과세내역서 1부(또는 현안 메모)를 전달해 주시면 3영업일 안에 적정성 예비 의견을 회신드립니다.</span>
           <strong>lh20261001@gmail.com | blog.naver.com/twolenscpa</strong>
         </div>
@@ -224,6 +255,6 @@
     </article>
   </main>
 
-  <script src="assets/app.js?v=28"></script>
+  <script src="assets/app.js?v=29"></script>
 </body>
 </html>

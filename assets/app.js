@@ -695,7 +695,7 @@
   const casePager = setupPagination('trIndustryTrack', 'trPagination', 6);
   const insightPager = setupPagination('insightsCardTrack', 'insightsPagination', 6);
 
-  // 6-D. 상담신청 페이지 가로 칩 선택기 ([data-contact-chip])
+  // 6-D. 상담신청 페이지 5열 가로 칩 선택기 ([data-contact-chip])
   document.querySelectorAll('[data-contact-chip]').forEach(function (chip) {
     chip.addEventListener('click', function () {
       const grp = chip.getAttribute('data-chip-group') || 'enterprise';
@@ -705,6 +705,9 @@
       });
       if (typeof renderGroup === 'function') {
         renderGroup(grp, area);
+      }
+      if (areaSelect) {
+        areaSelect.value = area;
       }
     });
   });
@@ -1076,20 +1079,24 @@
       checkContainer.appendChild(lbl);
     });
     if (areaSelect) {
-      areaSelect.innerHTML = '';
-      cfg.areas.forEach(function (a) {
-        const opt = document.createElement('option');
-        opt.value = a;
-        opt.textContent = a;
-        if (presetArea && a === presetArea) opt.selected = true;
-        areaSelect.appendChild(opt);
-      });
+      if (areaSelect.tagName === 'SELECT') {
+        areaSelect.innerHTML = '';
+        cfg.areas.forEach(function (a) {
+          const opt = document.createElement('option');
+          opt.value = a;
+          opt.textContent = a;
+          if (presetArea && a === presetArea) opt.selected = true;
+          areaSelect.appendChild(opt);
+        });
+      } else if (presetArea) {
+        areaSelect.value = presetArea;
+      }
     }
     updateScore();
   }
 
   let detectedUtmTrace = '';
-  if (trackTabs.length) {
+  if (trackTabs.length || document.getElementById('diagnoseForm')) {
     trackTabs.forEach(function (tab) {
       tab.addEventListener('click', function () { renderGroup(tab.getAttribute('data-track-tab')); });
     });
@@ -1100,6 +1107,17 @@
     const rawSrc = (params.get('utm_source') || params.get('src') || '').toLowerCase();
     const rawCamp = params.get('utm_campaign') || params.get('ep') || params.get('topic') || '';
     renderGroup(groupData[preset] ? preset : 'enterprise', presetArea);
+    if (presetArea) {
+      if (areaSelect) areaSelect.value = presetArea;
+      const chips = Array.from(document.querySelectorAll('[data-contact-chip]'));
+      const hitChip = chips.find(function (c) {
+        const v = c.getAttribute('data-contact-chip') || '';
+        return presetArea.indexOf(v) !== -1 || v.indexOf(presetArea.slice(0, 4)) !== -1;
+      });
+      if (hitChip) {
+        chips.forEach(function (c) { c.classList.toggle('active', c === hitChip); });
+      }
+    }
     if (presetMemo && memoField) {
       memoField.value = presetMemo;
       if (memoCounter) memoCounter.textContent = memoField.value.length + ' / 500';

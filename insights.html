@@ -7,7 +7,7 @@
   <meta name="description" content="TWOLENS 회계사·세무사 Blog. 실무 칼럼, 14개 분야 업무사례, Q&A, 인사이드.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/insights.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=28">
+  <link rel="stylesheet" href="assets/style.css?v=29">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -56,7 +56,7 @@
             <a href="services/ma-succession.html">M&A · 가업승계 자문</a>
           </div>
         </div>
-        <a href="partners.html#member">회계사·세무사 소개</a>
+        <a href="member.html">회계사·세무사 소개</a>
         <a href="track-record.html">수행 사례</a>
         <div class="nav-item">
           <a href="insights.html" class="active">Blog</a>
@@ -144,10 +144,7 @@
 
           <div style="margin:22px 0 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <span id="insightCount" style="font-size:0.86rem; font-weight:600; color:#222222;">조회된 실무 칼럼: 16편</span>
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <span id="blogSyncStamp" style="font-size:0.82rem; color:#666666;">네이버 블로그 최종본 자동 동기화 연동</span>
-              <a href="https://www.google.com/preferences/source?q=lh20261001-blip.github.io/twolenscpa" target="_blank" rel="noopener" class="ms26-pref-source" title="구글 검색 선호 출처로 추가">+ 구글 선호 출처로 추가</a>
-            </div>
+            <span id="blogSyncStamp" style="font-size:0.82rem; color:#666666;">네이버 블로그 최종본 자동 동기화 연동</span>
           </div>
 
           <div id="insightsCardTrack" class="ms24-blog-grid">
@@ -607,53 +604,6 @@
       </section>
     </div>
 
-    <!-- Milestone 칼럼 하단 인라인 상담 폼 (#consultation · 페이지 이동 없는 즉시 접수) -->
-    <section id="consultation" class="ms26-inline-consult" aria-label="빠른 1차 사전검토 신청">
-      <div class="container">
-        <div class="ms26-inline-box">
-          <div style="margin-bottom:20px;">
-            <span class="ms26-nl-kicker">INLINE CONSULTATION · 3영업일 파트너 직접 회신</span>
-            <h2 style="font-size:1.45rem; margin:4px 0 8px;">읽으신 주제가 우리 기관에 해당되는지 바로 확인해 보십시오<span class="ms24-dot">.</span></h2>
-            <p style="margin:0; font-size:0.88rem; color:#555555;">서류를 전부 모으실 필요는 없습니다. 간단한 현안만 남겨주시면 허세환 회계사·세무사 또는 이다니엘 회계사가 직접 회신드립니다.</p>
-          </div>
-          <form class="ms26-inline-form" data-inline-consult-form data-default-area="블로그·레터 열람 후 1차 사전검토 문의">
-            <div class="ms26-inline-grid">
-              <input type="text" name="name" required placeholder="성함 · 직책 *">
-              <input type="text" name="org" required placeholder="업체 / 기관명 *">
-            </div>
-            <div class="ms26-inline-grid">
-              <input type="email" name="email" required placeholder="이메일 주소 *">
-              <input type="tel" name="phone" required placeholder="연락처 (010-0000-0000) *">
-            </div>
-            <div class="ms26-inline-grid">
-              <select name="area" aria-label="상담 분야 선택">
-                <option value="보유세·취득세 5개년 점검 및 2027년 개편 대비">보유세 · 취득세 경정 및 2027 5% 대비</option>
-                <option value="법인세 세액공제 및 특수 쟁점 5개년 점검">법인세 R&amp;D · 고용 · 투자공제 재설계</option>
-                <option value="IT전산감사 및 2027 정보보호공시(KISA) 대응">IT전산감사 · 2027 정보보호공시(KISA)</option>
-                <option value="K-IFRS 18, XBRL, 회계감사(PA)">K-IFRS 18 · XBRL · 회계감사</option>
-                <option value="M&amp;A, 가업승계, 주식평가, 법인전환">M&amp;A 실사 · 가업승계 · 주식평가 · 법인전환</option>
-              </select>
-              <select name="source" aria-label="알게 된 경로">
-                <option value="네이버 블로그">유입경로: 네이버 블로그 · 홈페이지 칼럼</option>
-                <option value="AI 추천(ChatGPT·Perplexity)">유입경로: AI 추천 (ChatGPT · Perplexity)</option>
-                <option value="구글·네이버 검색">유입경로: 구글 · 네이버 검색</option>
-                <option value="TWOLENS 레터·웨비나">유입경로: TWOLENS 레터 · 세미나</option>
-                <option value="지인·세무사/PB 추천">유입경로: 지인 · 세무사 · PB 추천</option>
-              </select>
-            </div>
-            <textarea name="memo" rows="3" maxlength="500" required placeholder="검토가 필요한 세목, 보유 부동산 유형, 또는 결산·공시 현안을 간단히 적어 주십시오."></textarea>
-            <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <label style="font-size:0.8rem; color:#555555; display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" required> 비밀유지 및 회신용 연락처 수집에 동의합니다.
-              </label>
-              <button type="submit" class="btn btn-primary" style="padding:11px 24px; font-size:0.9rem; border-radius:0;">1차 사전검토 신청하기 →</button>
-            </div>
-            <div class="ms26-nl-msg" data-inline-msg></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- Milestone /blog 동일 다크 뉴스레터 구독 배너 -->
     <section style="background:#262626; color:#FFFFFF; padding:68px 0; text-align:center;">
       <div class="container">
@@ -682,7 +632,7 @@
         <ul class="ms-footer-nav">
           <li><a href="partners.html#intro">TWOLENS 소개</a></li>
           <li><a href="services.html">서비스</a></li>
-          <li><a href="partners.html#member">회계사·세무사 소개</a></li>
+          <li><a href="member.html">회계사·세무사 소개</a></li>
           <li><a href="track-record.html">수행 사례</a></li>
           <li><a href="insights.html">Blog</a></li>
           <li><a href="diagnose.html">상담신청</a></li>
@@ -740,6 +690,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=28"></script>
+  <script src="assets/app.js?v=29"></script>
 </body>
 </html>

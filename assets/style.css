@@ -7499,3 +7499,38 @@ body.ms24 .ms-sim-note-dark strong {
   border-color: #C3DBEE !important;
   background: #EDF5FD !important;
 }
+
+
+/* ==========================================================================
+   v29 Pure White Emblem (Zero Background Box) + Milestone 1:1 Clean Parity
+   ========================================================================== */
+.partner-photo,
+.partner-photo-sm {
+  filter: none !important;
+  background: #FFFFFF !important;
+  border: none !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+}
+
+.ms24-topic-grid.cols-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 739px) {
+  .ms24-topic-grid.cols-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .ms24-topic-grid.cols-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ms25-bcard-thumb {
+  padding: 0 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EFEFEF !important;
+}

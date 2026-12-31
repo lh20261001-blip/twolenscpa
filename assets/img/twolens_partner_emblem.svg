@@ -11,7 +11,7 @@
     <circle cx="94" cy="120" r="47.5" fill="none" stroke="#0D1B2A" stroke-width="2.1"/>
     <circle cx="146" cy="120" r="47.5" fill="none" stroke="#0D1B2A" stroke-width="2.1"/>
   </g>
-  <text x="120" y="210" text-anchor="middle" fill="#0D1B2A" font-family="Pretendard, 'Segoe UI', sans-serif" font-size="16.5" font-weight="800" letter-spacing="2.2">TWOLENS</text>
-  <line x1="62" y1="222" x2="178" y2="222" stroke="#D5DCE4" stroke-width="1"/>
-  <text x="120" y="240" text-anchor="middle" fill="#636B75" font-family="Pretendard, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.4">CPA &amp; CTA</text>
+  <text x="120" y="210" text-anchor="middle" fill="#0D1B2A" font-family="Cinzel, 'Cormorant Garamond', Georgia, serif" font-size="18.5" font-weight="700" letter-spacing="3.2">TWOLENS</text>
+  <line x1="58" y1="223" x2="182" y2="223" stroke="#D5DCE4" stroke-width="1"/>
+  <text x="120" y="241" text-anchor="middle" fill="#52657A" font-family="Montserrat, Pretendard, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.8">CPA &amp; CTA</text>
 </svg>

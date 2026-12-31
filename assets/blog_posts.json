@@ -1,9 +1,75 @@
 {
-  "updated_at": "2027-01-01 00:35",
+  "updated_at": "2027-01-01 00:48",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
-  "post_count": 21,
+  "post_count": 24,
   "posts": [
+    {
+      "log_no": "224538802495",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "종업원분 주민세 사업소 분리·교원 면제와 부가가치세 가공거래 가산세·신탁 물적납세, 2026년 기타세목 핵심 판례·심판례는?",
+      "summary": "법인세와 보유세 점검을 마친 기업과 병원·학교법인이 가장 자주 놓치는 영역이 기타세목인 주민세(종업원분)와 부가가치세 가산세·물적납세의무 쟁점입니다. 매달 급여총액의 0.5%를 납부하는...",
+      "url": "https://blog.naver.com/twolenscpa/224538802495",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538801506",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "수입 부품 HSK 품목분류(0% 대 8%)와 선박 잔존유류 대 시운전 유류, 2026년 관세·개별소비세 심판례가 나눈 환급 경계선은?",
+      "summary": "수입 제조사와 의료기기·조선 업종의 세무 점검에서 관세와 개별소비세·교통에너지환경세는 품목분류(HSK 코드) 한 자리나 원재료 해당 여부 해석에 따라 세율이 8%에서 0%로 바뀌거나 환급...",
+      "url": "https://blog.naver.com/twolenscpa/224538801506",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538800094",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "상속·증여세 과세관청 소급감정, 2026년 8월 대법원이 연달아 취소한 '가격변동의 특별한 사정' 기준은?",
+      "summary": "꼬마빌딩이나 비주거용 부동산을 기준시가(보충적 평가방법)로 상속·증여세 신고한 뒤, 세무조사 과정에서 국세청이 직접 감정평가기관에 소급감정을 의뢰해 거액의 세금을 추가 고지하는 사례가...",
+      "url": "https://blog.naver.com/twolenscpa/224538800094",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538797797",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "일괄취득·상속재산·가업상속 주식 양도소득세, 2026년 대법원·심판원이 인정한 취득가액 산정과 기각된 필요경비는?",
+      "summary": "양도소득세 세액을 좌우하는 핵심 변수는 양도가액보다 취득가액과 필요경비입니다. 오래전에 토지와 건물을 함께 일괄 매수했거나, 상속·재건축을 거친 자산을 팔 때 과세관청이 환산취득가액이나...",
+      "url": "https://blog.naver.com/twolenscpa/224538797797",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538796547",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "오피스텔 분양 경비율과 원천징수·명의대여 기납부세액, 2026년 대법원·심판원이 구분한 실질과세의 두 기준은?",
+      "summary": "종합소득세와 원천세 실무에서는 실질과세 원칙이 납세자에게 유리하게 작동하는 영역과 불리하게 작동하는 영역이 분명히 나뉩니다. 건축물대장상 업무시설로 적힌 오피스텔을 신축·분양한 사업자의...",
+      "url": "https://blog.naver.com/twolenscpa/224538796547",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538795116",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "특수관계법인 대여금과 비상장주식·사용료 거래, 2026년 대법원·심판원이 인정이자·부당행위 과세를 취소한 기준은?",
+      "summary": "법인 세무조사나 결산 검토에서 가장 빈번하게 쟁점이 되는 항목은 특수관계법인 간 자금대여(업무무관가지급금·인정이자)와 비상장주식·상표권 거래에 대한 부당행위계산부인입니다. 계열사 지원이나...",
+      "url": "https://blog.naver.com/twolenscpa/224538795116",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224538793420",
       "cat": "property",
@@ -201,39 +267,6 @@
       "url": "https://blog.naver.com/twolenscpa/224534635096",
       "image": "assets/img/v8/v8_13_law_enf101.png",
       "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224534615372",
-      "cat": "it",
-      "badge": "내부회계 · IT전산감사",
-      "updated": "2026.12.29",
-      "title": "기말감사 직전 IT감사(ITGC) 미비점 통보를 막는 3대 전산통제와 시정 기한은?",
-      "summary": "매년 1월 말 재무감사 일정을 무난히 맞추고 있다가, 뒤늦게 투입된 IT감사팀의 미비점 통보 하나로 결산 전체가 흔들리는 상장사가 적지 않습니다. 금융감독원 내부회계 감리에서 IT 내부통제...",
-      "url": "https://blog.naver.com/twolenscpa/224534615372",
-      "image": "assets/img/v8/v8_14_law_extaudit8.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224534608849",
-      "cat": "it",
-      "badge": "2027 정보보호공시",
-      "updated": "2026.12.29",
-      "title": "2027년 정보보호공시 의무화, 상장사와 대형병원이 2026년 결산 전에 회계원장부터 봐야 하는 이유는?",
-      "summary": "\"정보보호공시 준비를 전산팀에 맡겨 두었는데, 왜 지정 회계법인 사후검증에서는 재무팀 원장을 먼저 보자고 할까요?\" 2027년 1월 1일부터 유가증권·코스닥 전체 상장법인(소기업 2029년...",
-      "url": "https://blog.naver.com/twolenscpa/224534608849",
-      "image": "assets/img/v8/v8_15_law_infosec13.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224534570811",
-      "cat": "all",
-      "badge": "공지 · 사전진단 안내",
-      "updated": "2026.12.28",
-      "title": "과세내역서 1부 · 3영업일 교차 사전진단 안내",
-      "summary": "보안업체, 기장 세무사, 외부 강사가 각자 따로 움직이는 구조에서는 회계원장과 전산 로그, 지자체 과세대장 사이의 숫자가 자주 어긋납니다. 재산세·종부세·취득세·법인세 등 세목별 자체 분석...",
-      "url": "https://blog.naver.com/twolenscpa/224534570811",
-      "image": "assets/img/v8/v8_16_notice_excel.png",
-      "author": "TWOLENS CPA&CTA"
     }
   ]
 }

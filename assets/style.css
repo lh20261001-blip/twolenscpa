@@ -8040,3 +8040,180 @@ main,
 .ms24-contact-sub {
   color: #374151 !important;
 }
+
+/* ==========================================================================
+   v33 Executive Editorial Partner Profile Cards (member.html & partners.html)
+   ========================================================================== */
+.ms33-member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.ms33-member-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E7EE;
+  border-top: 3px solid #051C2C;
+  padding: 40px 38px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ms33-member-card:hover {
+  box-shadow: 0 14px 36px rgba(5, 28, 44, 0.06);
+  border-color: #CBD5E1;
+  border-top-color: #051C2C;
+}
+
+.ms33-member-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 116px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #EAEFF4;
+}
+
+.ms33-member-seal {
+  flex-shrink: 0;
+  padding-right: 22px;
+  border-right: 1px solid #EAEFF4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms33-member-seal img {
+  display: block;
+  width: 68px;
+  height: 76px;
+}
+
+.ms33-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1E4B7A;
+  margin-bottom: 6px;
+}
+
+.ms33-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: #051C2C;
+}
+
+.ms33-member-name {
+  font-size: 1.6rem !important;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px !important;
+  line-height: 1.25;
+}
+
+.ms33-member-sub {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.ms33-cred-strip {
+  background: #F8FAFC;
+  border: 1px solid #E6ECF2;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ms33-cred-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ms33-cred-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1E4B7A;
+  letter-spacing: 0.02em;
+}
+
+.ms33-cred-val {
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.ms33-sec-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: 0.03em;
+  margin: 0 0 12px;
+}
+
+.ms33-exp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ms33-exp-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.91rem;
+  line-height: 1.68;
+  color: #2D3748;
+}
+
+.ms33-exp-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 1.5px;
+  background: #1E4B7A;
+}
+
+.ms33-exp-list li strong {
+  color: #051C2C;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .ms33-member-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms33-member-card {
+    padding: 30px 24px;
+  }
+  .ms33-member-head {
+    gap: 16px;
+  }
+  .ms33-member-seal {
+    padding-right: 16px;
+  }
+  .ms33-cred-row {
+    grid-template-columns: 64px 1fr;
+  }
+}

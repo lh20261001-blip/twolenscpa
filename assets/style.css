@@ -7491,3 +7491,11 @@ body.ms24 .ms-sim-note-dark strong {
   color: #051C2C !important;
   font-weight: 700;
 }
+
+/* v28 Sky-Blue Partner Emblem Tile (disable legacy grayscale filter so sky-blue renders crisp) */
+.partner-photo,
+.partner-photo-sm {
+  filter: none !important;
+  border-color: #C3DBEE !important;
+  background: #EDF5FD !important;
+}

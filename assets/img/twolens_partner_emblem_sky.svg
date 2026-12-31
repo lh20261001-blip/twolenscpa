@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300" role="img" aria-label="TWOLENS CPA&amp;CTA 공식 엠블럼">
+  <defs>
+    <linearGradient id="skyCardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F7FD"/>
+      <stop offset="100%" stop-color="#DCECF9"/>
+    </linearGradient>
+    <clipPath id="leftLensClip">
+      <circle cx="96" cy="134" r="49"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="238.5" height="298.5" rx="12" fill="url(#skyCardBg)" stroke="#BDD7ED" stroke-width="1.5"/>
+  <rect x="9" y="9" width="222" height="282" rx="8" fill="none" stroke="#A7CBE7" stroke-width="1"/>
+
+  <!-- Double-Ring Concentric Drafting Vesica Piscis (Sky-Blue Optical Edition) -->
+  <g transform="translate(0, -14)">
+    <circle cx="144" cy="134" r="49" clip-path="url(#leftLensClip)" fill="#B6D7F2" fill-opacity="0.48"/>
+
+    <circle cx="96" cy="134" r="44" fill="none" stroke="#6E9FC8" stroke-width="1"/>
+    <circle cx="144" cy="134" r="44" fill="none" stroke="#6E9FC8" stroke-width="1"/>
+
+    <line x1="120" y1="80" x2="120" y2="188" stroke="#5B91BE" stroke-width="1"/>
+    <line x1="92" y1="134" x2="148" y2="134" stroke="#5B91BE" stroke-width="1"/>
+
+    <line x1="68.5" y1="161.5" x2="57.5" y2="172.5" stroke="#5B91BE" stroke-width="1.15"/>
+    <line x1="144" y1="77" x2="144" y2="93" stroke="#5B91BE" stroke-width="1.15"/>
+    <line x1="171.5" y1="106.5" x2="182.5" y2="95.5" stroke="#5B91BE" stroke-width="1.15"/>
+
+    <circle cx="96" cy="134" r="49" fill="none" stroke="#154E7E" stroke-width="1.85"/>
+    <circle cx="144" cy="134" r="49" fill="none" stroke="#154E7E" stroke-width="1.85"/>
+  </g>
+
+  <line x1="56" y1="216" x2="184" y2="216" stroke="#8EB8DC" stroke-width="1.1"/>
+  <text x="120" y="241" text-anchor="middle" fill="#0D3B61" font-family="Pretendard, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="2.4">TWOLENS</text>
+  <text x="120" y="261" text-anchor="middle" fill="#376F9E" font-family="Pretendard, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.2">CPA &amp; CTA</text>
+</svg>

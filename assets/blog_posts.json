@@ -1,9 +1,64 @@
 {
-  "updated_at": "2026-12-31 20:23",
+  "updated_at": "2027-01-01 00:35",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
-  "post_count": 16,
+  "post_count": 21,
   "posts": [
+    {
+      "log_no": "224538793420",
+      "cat": "property",
+      "badge": "개정세법 · 2027 개편",
+      "updated": "2027.01.01",
+      "title": "2027년 재산세·지방세 주요 변화 5가지, 부속토지 5% 상향부터 빈집 철거 감면·탄력세율 정비까지",
+      "summary": "\"재산세는 매년 구청에서 고지서가 나오면 그대로 내는 세금 아닌가요? 2027년에 재산세와 지방세 규정이 달라진다는데, 법인과 개인이 각각 무엇을 봐야 하나요?\" 재산세는 납세자가 신고하지...",
+      "url": "https://blog.naver.com/twolenscpa/224538793420",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538792823",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "신축 공사비 중 외부 공공시설 비용과 대도시 본점 중과세, 2026년 심판례가 인정한 제외 범위와 기각된 유예기간 사유는?",
+      "summary": "법인이 사옥이나 공장, 공동주택을 신축·취득할 때 취득세 부담이 크게 늘어나는 지점은 세 곳입니다. 건축물 외부의 공공시설 공사비까지 취득세 과세표준에 일괄 포함해 신고한 경우, 수도권...",
+      "url": "https://blog.naver.com/twolenscpa/224538792823",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538792606",
+      "cat": "all",
+      "badge": "공지 · 자체시스템·교차감리",
+      "updated": "2027.01.01",
+      "title": "재산세·법인세 점검 전 요청 서류를 1부로 줄이기 위해 직접 구축한 공적장부 대조와 2인 감리 체계",
+      "summary": "기업 재무팀장님이나 의료·학교·종교법인 관재 책임자분들과 미팅을 해 보면, 보유세나 법인세 경정청구 검토를 미루게 되는 가장 큰 이유는 수수료가 아니라 초기 서류 준비 부담입니다. 환급...",
+      "url": "https://blog.naver.com/twolenscpa/224538792606",
+      "image": "assets/img/v8/v8_17_system_dual_audit_excel.png",
+      "author": "허세환 · 이다니엘"
+    },
+    {
+      "log_no": "224538791869",
+      "cat": "property",
+      "badge": "개정세법 · 2027 개편",
+      "updated": "2027.01.01",
+      "title": "2027년 시행 개정세법 9대 세목별 주요 변화 총정리, 재산세·종부세·취득세·법인세부터 관세까지",
+      "summary": "\"2027년부터 세법이 많이 바뀐다는데, 우리 회사와 대표님이 세목별로 무엇부터 챙겨야 할지 한 장으로 정리된 목차가 있을까요?\" 연말 국회를 통과한 개정세법은 부동산 보유·취득 세목부터...",
+      "url": "https://blog.naver.com/twolenscpa/224538791869",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538790954",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "지형도면이 고시된 토지의 도시지역분 비과세와 재산세 경감 토지 종부세 제외, 2026년 대법원·심판원 6건이 그은 경계선은?",
+      "summary": "지자체 재산세 고지서와 국세청 종합부동산세 과세물건명세서를 함께 검토할 때 자주 확인되는 오류가 있습니다. 도시계획시설이나 공공시설용지로 묶여 있는 토지에 재산세 도시지역분(0.14%)이...",
+      "url": "https://blog.naver.com/twolenscpa/224538790954",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224536217384",
       "cat": "property",

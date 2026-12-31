@@ -30,6 +30,7 @@ class PlainTextExtractor(HTMLParser):
 
 # V8.1 실물 원문 캡처(law.go.kr 조문 하이라이트 및 실제 엑셀 시트) 고정 매핑
 V8_IMAGE_BY_LOGNO = {
+    "224538792606": ("all", "공지 · 자체시스템·교차감리", "assets/img/v8/v8_17_system_dual_audit_excel.png", "허세환 · 이다니엘"),
     "224536217384": ("property", "재산세 · 사전진단", "assets/img/v8/v8_02_taxbill5_excel.png", "허세환 회계사·세무사"),
     "224536214744": ("case", "익명 업무사례 · 복합단지", "assets/img/v8/v8_03_clawback_excel.png", "허세환 · 이다니엘"),
     "224536208108": ("property", "재산세 · 취득세 경정", "assets/img/v8/v8_04_law_art38.png", "허세환 · 이다니엘"),

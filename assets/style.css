@@ -8217,3 +8217,363 @@ main,
     grid-template-columns: 64px 1fr;
   }
 }
+
+/* ==========================================================================
+   v34 Milestone-Calibrated Korean Readability & Breathing Room Upgrade
+   - Neutral 0em body tracking (removes cramped Hangul squeeze)
+   - Crisp Semibold (600-700) headings vs airy #475569/#374151 15.5-16px body
+   - Stacked 01/02/03 process card numbers + 760px focused reading columns
+   - Roomy Milestone /contact 28px form rhythm & high-contrast tabs/tags/footer
+   ========================================================================== */
+
+body.ms24 {
+  color: #151617;
+  letter-spacing: 0 !important;
+  line-height: 1.76;
+}
+
+/* 1. Headings: Refined Milestone Semibold/Bold Hierarchy + Relaxed Korean Tracking */
+body.ms24 h1,
+body.ms24 h2,
+body.ms24 h3 {
+  letter-spacing: -0.012em !important;
+}
+
+.ms24-hero h1 {
+  font-weight: 700 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.ms24-stats h2,
+.ms24-sec-title,
+.ms24-sub-hero h1,
+.ms25-svc-hero h1,
+.ms24-contact-wrap h1 {
+  font-weight: 700 !important;
+  color: #151617;
+}
+
+.ms24-sec-title.light {
+  color: #FFFFFF !important;
+}
+
+.ms24-diff-card h3,
+.ms24-svc-card h3,
+.ms25-strength-col h3,
+.ms25-task-card h3,
+.ms24-review-body h3,
+.ms25-bcard h3 {
+  font-weight: 600 !important;
+  color: #151617 !important;
+  letter-spacing: -0.008em !important;
+  line-height: 1.38 !important;
+}
+
+/* 2. Body Copy: Zero Negative Tracking + Airy Milestone Contrast Split */
+.ms24-diff-card p,
+.ms24-svc-card p,
+.ms24-review-body p,
+.ms25-strength-col p,
+.ms25-task-card p,
+.ms25-faq-ans,
+.ms25-flat-detail p,
+.ms25-bcard-desc,
+.ms33-exp-list li,
+.partner-clean-list li {
+  color: #475569 !important;
+  font-size: 0.975rem !important;
+  font-weight: 400;
+  line-height: 1.82 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms24-sec-desc:not(.light),
+.ms24-sub-hero p,
+.ms25-svc-hero p,
+.ms25-svc-tasks-lead,
+.ms24-contact-sub {
+  color: #4B5563 !important;
+  font-size: 1.04rem !important;
+  line-height: 1.78 !important;
+  letter-spacing: 0 !important;
+  max-width: 720px;
+}
+
+/* 3. Generous Milestone Card Padding, Grid Gaps & Section Vertical Rhythm */
+.ms24-sec-gray,
+.ms24-sec-white {
+  padding-top: 96px !important;
+  padding-bottom: 96px !important;
+}
+
+.ms24-diff-grid {
+  gap: 22px !important;
+}
+
+.ms24-diff-card {
+  padding: 44px 40px !important;
+  border-color: #E2E7EE !important;
+}
+
+.ms24-diff-card h3 {
+  margin-bottom: 20px !important;
+}
+
+.ms24-svc-grid {
+  gap: 22px !important;
+}
+
+.ms24-svc-card {
+  padding: 34px 28px 26px !important;
+  border-color: #DCE2EA !important;
+  min-height: 248px;
+}
+
+.ms24-svc-card h3 {
+  font-size: 1.24rem !important;
+  margin-bottom: 16px !important;
+}
+
+/* 4. Service Detail Process Cards: Stack 01/02/03 Cleanly Above Title (No Awkward Wrap) */
+.ms25-task-grid {
+  gap: 24px !important;
+}
+
+.ms25-task-card {
+  padding: 34px 30px !important;
+  border-color: #DCE2EA !important;
+}
+
+.ms25-task-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+}
+
+.ms25-task-no {
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  color: #051C2C !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1 !important;
+}
+
+.ms25-task-head h3 {
+  font-size: 1.18rem !important;
+  margin: 0 !important;
+}
+
+/* 5. Focused 760px Reading Column for FAQ Answers & Case Accordions */
+.ms25-faq-btn {
+  padding: 24px 0 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms25-faq-qtxt {
+  font-size: 1.06rem !important;
+  font-weight: 600 !important;
+  color: #151617 !important;
+  line-height: 1.5 !important;
+}
+
+.ms25-faq-ans {
+  max-width: 760px;
+  padding: 4px 0 28px 34px !important;
+}
+
+.ms25-flat-btn {
+  padding: 22px 0 !important;
+}
+
+.ms25-flat-title {
+  font-size: 1.03rem !important;
+  font-weight: 600 !important;
+  color: #151617 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms25-flat-detail {
+  max-width: 780px;
+  padding-bottom: 24px !important;
+}
+
+/* 6. Track Record Executive Dossier Rhythm & Crisp Tags */
+.ms24-review-row {
+  padding: 42px 0 !important;
+  gap: 36px !important;
+}
+
+.ms24-review-sector {
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  color: #1E4B7A !important;
+}
+
+.ms24-review-doc {
+  font-size: 0.86rem !important;
+  color: #475569 !important;
+  margin-top: 8px !important;
+}
+
+.ms24-review-body h3 {
+  font-size: 1.24rem !important;
+  margin-bottom: 14px !important;
+}
+
+.ms24-review-body p {
+  max-width: 720px;
+  margin-bottom: 18px !important;
+}
+
+.ms24-figure-tag {
+  display: inline-block;
+  padding: 6px 13px !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  background: #F4F7FA !important;
+  border: 1px solid #CBD5E1 !important;
+  margin: 0 8px 8px 0 !important;
+  letter-spacing: 0 !important;
+}
+
+/* 7. Insights Blog Filter Contrast & Editorial Card Spacing */
+.ms-blog-big-tab {
+  color: #8893A0 !important;
+}
+
+.ms-blog-big-tab:hover {
+  color: #334155 !important;
+}
+
+.ms-blog-big-tab.active {
+  color: #151617 !important;
+}
+
+.ms-topic-pipe {
+  color: #475569 !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms-topic-pipe.active {
+  color: #051C2C !important;
+  font-weight: 700 !important;
+}
+
+.ms24-blog-grid {
+  gap: 40px 28px !important;
+}
+
+.ms25-bcard h3 {
+  font-size: 1.12rem !important;
+  margin: 16px 0 10px !important;
+}
+
+.ms25-bcard-meta {
+  font-size: 0.86rem !important;
+  color: #64748B !important;
+  margin-top: 12px !important;
+}
+
+/* 8. Consultation Form (/diagnose.html): Milestone 28px Rhythm & Tappable Controls */
+.ms24-contact-wrap .form-group {
+  margin-bottom: 28px !important;
+}
+
+.ms24-contact-wrap .form-group label {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: #151617 !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 0 !important;
+}
+
+.ms24-contact-wrap input[type="text"],
+.ms24-contact-wrap input[type="email"],
+.ms24-contact-wrap input[type="tel"],
+.ms24-contact-wrap textarea {
+  min-height: 50px;
+  padding: 13px 16px !important;
+  font-size: 0.96rem !important;
+  color: #151617 !important;
+  border-color: #CBD5E1 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms24-contact-wrap input::placeholder,
+.ms24-contact-wrap textarea::placeholder {
+  color: #64748B !important;
+}
+
+.ms24-topic-grid.cols-5 {
+  gap: 10px !important;
+}
+
+.ms24-topic-chip {
+  min-height: 44px !important;
+  padding: 10px 8px !important;
+  font-size: 0.87rem !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms24-topic-chip.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.ms26-radio-pill {
+  padding: 12px 14px !important;
+  font-size: 0.9rem !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+  letter-spacing: 0 !important;
+}
+
+/* 9. Tables & Dark Footer Crisp Cool-Gray Parity */
+.mck-table th,
+.mck-table td {
+  padding: 16px 18px !important;
+  font-size: 0.94rem !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0 !important;
+}
+
+.site-footer.ms-dark-footer,
+.ms-footer-meta,
+.ms-footer-bottom,
+.ms-footer-nav a {
+  color: #CBD5E1 !important;
+  letter-spacing: 0 !important;
+}
+
+.ms-footer-nav a:hover,
+.ms-footer-meta a:hover {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 739px) {
+  .ms24-sec-gray,
+  .ms24-sec-white {
+    padding-top: 68px !important;
+    padding-bottom: 68px !important;
+  }
+  .ms24-diff-card,
+  .ms25-task-card {
+    padding: 28px 22px !important;
+  }
+  .ms24-svc-card {
+    padding: 26px 22px !important;
+    min-height: 0;
+  }
+  .ms25-faq-ans {
+    padding: 4px 0 22px 0 !important;
+  }
+}

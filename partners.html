@@ -197,18 +197,23 @@
           </article>
         </div>
 
-        <!-- 자체 구축 전산시스템 · 노션 2인 교차감리 프로세스 브리핑 (클릭 재생 경량 패널) -->
+        <!-- 자체 구축 전산시스템 · 노션 2인 교차감리 시그니처 프로세스 브리핑 (클릭 재생 플레이어) -->
         <div id="system-briefing" style="margin-top:36px; border:1px solid #D9D9D9; border-top:3px solid #051C2C; background:#F5F6F7; padding:28px 30px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
             <div>
-              <span style="display:inline-block; font-size:0.78rem; font-weight:700; color:#051C2C; letter-spacing:0.04em; margin-bottom:6px;">PROCESS BRIEFING · 60초 요약 브리핑</span>
+              <span style="display:inline-block; font-size:0.78rem; font-weight:700; color:#051C2C; letter-spacing:0.04em; margin-bottom:6px;">PROCESS BRIEFING · 시그니처 본편 (3분 44초) · 쇼츠 (47초)</span>
               <h3 style="font-size:1.24rem; margin:0 0 6px; color:#111111;">왜 착수 전 서류 15종 대신 과세내역서 1부면 충분할까요?</h3>
-              <p style="margin:0; font-size:0.9rem; color:#595959;">공적장부·246개 지자체 조례 선행 대조부터 추징 위험 사전 제외, 노션 2인 교차감리 보드 및 종부세 3개월 연동 관제 흐름을 영상으로 확인하실 수 있습니다.</p>
+              <p style="margin:0; font-size:0.9rem; color:#595959;">공적장부·246개 지자체 조례 선행 대조부터 추징 위험 사전 제외, 노션 2인 교차감리 보드 및 종부세 3개월 연동 관제 흐름을 허세환·이다니엘 회계사의 육성 브리핑으로 확인하실 수 있습니다.</p>
             </div>
-            <button type="button" id="btnToggleBriefing" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var btn=document.getElementById('btnToggleBriefing');if(box.style.display==='none'){box.style.display='block';if(!box.dataset.loaded){document.getElementById('briefingIframe').src='assets/system-briefing-player.html';box.dataset.loaded='1';}btn.textContent='프로세스 브리핑 닫기';}else{box.style.display='none';document.getElementById('briefingIframe').src='about:blank';delete box.dataset.loaded;btn.textContent='1분 프로세스 영상 보기';}})()" style="background:#051C2C; color:#FFFFFF; border:none; padding:12px 22px; font-size:0.9rem; font-weight:700; cursor:pointer; white-space:nowrap;">1분 프로세스 영상 보기</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnPlayLong" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='100%';v.style.aspectRatio='16/9';if(v.dataset.mode!=='long'){v.src='assets/video/twolens_system_signature_16x9.mp4';v.dataset.mode='long';v.load();}v.play();})()" style="background:#051C2C; color:#FFFFFF; border:none; padding:12px 20px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">본편 영상 보기 (3분 44초)</button>
+              <button type="button" id="btnPlayShorts" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='380px';v.style.aspectRatio='9/16';if(v.dataset.mode!=='shorts'){v.src='assets/video/twolens_system_signature_9x16.mp4';v.dataset.mode='shorts';v.load();}v.play();})()" style="background:#FFFFFF; color:#051C2C; border:1px solid #051C2C; padding:12px 18px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">47초 요약 보기</button>
+            </div>
           </div>
-          <div id="briefingFrameWrap" style="display:none; margin-top:22px; background:#FFFFFF; border:1px solid #D9D9D9;">
-            <iframe id="briefingIframe" title="TWOLENS 자체 구축 전산시스템 및 2인 교차감리 프로세스 브리핑" style="width:100%; aspect-ratio:16/9; min-height:360px; border:none; display:block;" loading="lazy"></iframe>
+          <div id="briefingFrameWrap" style="margin-top:22px; background:#101113; border:1px solid #2A2D34; text-align:center;">
+            <video id="briefingVideo" controls playsinline preload="metadata" poster="assets/img/poster_sys01_signature.jpg" data-mode="long" src="assets/video/twolens_system_signature_16x9.mp4" style="width:100%; max-width:100%; aspect-ratio:16/9; display:block; margin:0 auto; background:#101113;">
+              브라우저에서 HTML5 동영상을 지원하지 않습니다.
+            </video>
           </div>
         </div>
       </div>

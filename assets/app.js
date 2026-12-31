@@ -343,16 +343,11 @@
   function renderV8BlogCard(p, withFilterAttr) {
     const attr = withFilterAttr ? ' data-insight-cat="' + (p.cat || 'all') + '"' : '';
     return (
-      '<a class="ms-v8-card"' + attr + ' href="' + p.url + '" target="_blank" rel="noopener">' +
-        '<div class="ms-v8-docframe"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="580" height="340"></div>' +
-        '<div class="ms-v8-body">' +
-          '<div>' +
-            '<div class="ms-v8-meta"><span>' + p.badge + '</span><span class="ms-v8-date">' + p.updated + '</span></div>' +
-            '<h3>' + p.title + '</h3>' +
-            '<p class="ms-v8-desc">' + (p.summary || '') + '</p>' +
-          '</div>' +
-          '<div class="ms-v8-foot"><span>' + (p.author || 'TWOLENS 회계사·세무사') + '</span><strong>원문 보기 ↗</strong></div>' +
-        '</div>' +
+      '<a class="ms25-bcard"' + attr + ' href="' + p.url + '" target="_blank" rel="noopener">' +
+        '<div class="ms25-bcard-thumb"><img src="' + p.image + '" alt="' + p.title + '" loading="lazy" width="580" height="340"></div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p class="ms25-bcard-desc">' + (p.summary || '') + '</p>' +
+        '<p class="ms25-bcard-meta"><b>' + p.badge + '</b><span class="pipe">|</span>' + p.updated + '</p>' +
       '</a>'
     );
   }
@@ -361,9 +356,10 @@
   const insightsTrack = document.getElementById('insightsCardTrack');
   const insightsFeatSlider = document.getElementById('insightsFeaturedSlider');
   const syncStampEl = document.getElementById('blogSyncStamp');
+  const blogJsonUrl = window.location.pathname.indexOf('/services/') !== -1 ? '../assets/blog_posts.json' : 'assets/blog_posts.json';
 
   if (homeFeed || insightsTrack) {
-    fetch('assets/blog_posts.json')
+    fetch(blogJsonUrl)
       .then(function (r) { return r.json(); })
       .then(function (data) {
         const posts = data.posts || [];
@@ -453,6 +449,10 @@
           p.querySelectorAll('.impact-card, .compare-strip-card').forEach(function (c) { c.classList.add('bars-animated'); });
         }
       });
+      const blogTopSliderSec = document.getElementById('insightsFeaturedSection');
+      if (blogTopSliderSec) {
+        blogTopSliderSec.style.display = targetKey === 'columns' ? '' : 'none';
+      }
       if (scrollIntoViewFlag) {
         const navBar = root.querySelector('.ms-view-nav') || root;
         const y = navBar.getBoundingClientRect().top + (window.scrollY || 0) - 82;
@@ -716,6 +716,51 @@
       if (icon) icon.textContent = opened ? '−' : '+';
     });
   });
+
+  // v25: Milestone Service Detail FAQ (.ms25-faq-btn) & Blog Flat List Expand (.ms25-flat-btn) & Sub-filters
+  document.querySelectorAll('.ms25-faq-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const item = btn.closest('.ms25-faq-item');
+      if (!item) return;
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('.ms25-flat-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const row = btn.closest('.ms25-flat-row');
+      if (!row) return;
+      row.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('[data-flat-filter-group]').forEach(function (bar) {
+    const targetListId = bar.getAttribute('data-flat-filter-group');
+    const listEl = document.getElementById(targetListId);
+    if (!listEl) return;
+    const btns = bar.querySelectorAll('[data-flat-cat]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        const cat = b.getAttribute('data-flat-cat');
+        btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+        listEl.querySelectorAll('[data-row-cat]').forEach(function (row) {
+          const rcat = row.getAttribute('data-row-cat') || '';
+          row.style.display = (cat === 'all' || rcat.indexOf(cat) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  if (insightSearch) {
+    insightSearch.addEventListener('input', function () {
+      const q = (insightSearch.value || '').trim().toLowerCase();
+      document.querySelectorAll('#casesFlatList .ms25-flat-row, #qnaFlatList .ms25-flat-row, #insideGrid .ms25-bcard').forEach(function (el) {
+        const txt = (el.textContent || '').toLowerCase();
+        el.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+      });
+    });
+  }
 
   // 9. 상담 문의 유형 전환 및 1클릭 자동 서버 접수 (AJAX + 웹메일 백업)
   const groupData = {

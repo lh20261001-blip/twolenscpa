@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | TWOLENS CPA&amp;CTA</title>
-  <meta name="description" content="TWOLENS 회계사·세무사 공식 블로그 칼럼, 익명 업무사례, 조세심판 결정례 양면 비교 및 2027 주요 기한.">
+  <meta name="description" content="TWOLENS 회계사·세무사 Blog. 실무 칼럼, 14개 분야 업무사례, Q&A, 인사이드.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/insights.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=24">
+  <link rel="stylesheet" href="assets/style.css?v=25">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -31,25 +31,51 @@
         <div class="nav-item">
           <a href="partners.html#intro">TWOLENS 소개</a>
           <div class="nav-dropdown">
-            <a href="partners.html#intro">회사 소개 · 두 개의 시선</a>
-            <a href="partners.html#approach">일하는 방식 · 교차감리</a>
-            <a href="partners.html#lectures">기업·기관 실무 특강</a>
-            <a href="partners.html#alliance">세무사·금융기관 협업</a>
+            <a href="partners.html#intro">회사 소개</a>
+            <a href="partners.html#approach">일하는 방식</a>
+            <a href="partners.html#lectures">기업·기관 특강</a>
+            <a href="partners.html#alliance">세무사·PB 협업</a>
           </div>
         </div>
-        <a href="services.html">서비스</a>
+        <div class="nav-item">
+          <a href="services.html">서비스</a>
+          <div class="nav-dropdown">
+            <a href="services/property-tax.html">재산세·종부세 경정</a>
+            <a href="services/acquisition-tax.html">취득세·지방세 경정</a>
+            <a href="services/corporate-tax.html">법인세·세액공제</a>
+            <a href="services/audit.html">회계감사</a>
+            <a href="services/voluntary-audit.html">임의감사</a>
+            <a href="services/it-audit.html">IT전산감사</a>
+            <a href="services/infosec-disclosure.html">2027 정보보호공시</a>
+            <a href="services/ifrs-conversion.html">IFRS 전환 · K-IFRS 18</a>
+            <a href="services/xbrl.html">XBRL 전자공시</a>
+            <a href="services/tax-stock-valuation.html">세법상 주식평가</a>
+            <a href="services/valuation.html">기업가치평가</a>
+            <a href="services/due-diligence.html">재무실사 (FDD)</a>
+            <a href="services/merger-conversion.html">합병·분할 · 법인전환</a>
+            <a href="services/ma-succession.html">M&A · 가업승계 자문</a>
+          </div>
+        </div>
         <a href="partners.html#member">회계사·세무사 소개</a>
         <a href="track-record.html">수행 사례</a>
-        <a href="insights.html" class="active">Blog</a>
+        <div class="nav-item">
+          <a href="insights.html" class="active">Blog</a>
+          <div class="nav-dropdown">
+            <a href="insights.html#columns">칼럼</a>
+            <a href="insights.html#cases">업무사례</a>
+            <a href="insights.html#qna">Q&amp;A</a>
+            <a href="insights.html#inside">인사이드</a>
+          </div>
+        </div>
         <a href="diagnose.html" class="nav-cta">상담신청</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Milestone /blog 1:1 상단 12열 스플릿 추천 글 슬라이더 (네이버 블로그 RSS 자동 동기화) -->
-    <section style="background:#FFFFFF; padding:52px 0 36px;">
-      <div class="container">
+    <!-- Milestone /blog 상단 스플릿 추천 슬라이더 (칼럼 탭에서만 노출, 업무사례·Q&A·인사이드 전환 시 자동 숨김) -->
+    <section id="insightsFeaturedSection" style="background:#FFFFFF; padding:52px 0 20px;">
+      <div class="ms25-blog-wrap">
         <div id="insightsFeaturedSlider" class="ms-feat-slider" data-feat-slider>
           <div class="ms-feat-slide active">
             <div class="ms-feat-left">
@@ -71,53 +97,48 @@
       </div>
     </section>
 
-    <!-- Milestone /blog 1:1 2단 카테고리 바 + 검색창 -->
+    <!-- Milestone /blog 1:1 4대 탭 바 (칼럼 | 업무사례 | Q&A | 인사이드) + 우측 검색창 -->
     <div data-view-root>
-      <section style="background:#FFFFFF; padding-top:16px;">
-        <div class="container">
+      <section style="background:#FFFFFF; padding-top:44px;">
+        <div class="ms25-blog-wrap">
           <div class="ms-blog-cat-bar">
-            <div class="ms-blog-big-tabs" role="tablist">
-              <button type="button" class="ms-blog-big-tab active" role="tab" aria-selected="true" data-view-tab="columns">칼럼 · 업무사례</button>
-              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="rulings">심판례 비교</button>
-              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="calendar">2027 주요 기한</button>
+            <div class="ms-blog-big-tabs" role="tablist" aria-label="블로그 분류 탭">
+              <button type="button" class="ms-blog-big-tab active" role="tab" aria-selected="true" data-view-tab="columns">칼럼</button>
+              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="cases">업무사례</button>
+              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="qna">Q&amp;A</button>
+              <button type="button" class="ms-blog-big-tab" role="tab" aria-selected="false" data-view-tab="inside">인사이드</button>
             </div>
             <div class="ms-blog-search-box">
-              <input id="insightSearch" type="search" placeholder="검색어를 입력하세요 (예: 과세내역서, R&amp;D)" aria-label="실무 칼럼 검색">
+              <input id="insightSearch" type="search" placeholder="검색어를 입력하세요" aria-label="블로그 검색">
               <button type="button" aria-label="검색" onclick="document.getElementById('insightSearch').focus()">검색</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Tab 1: 칼럼 · 업무사례 (6시간 주기 네이버 블로그 자동 동기화 + 6개 페이지네이션) -->
-      <section class="ms-view-pane active" data-view-pane="columns" style="padding:20px 0 84px;">
-        <div class="container">
-          <div class="ms-topic-pipes" role="tablist" aria-label="세부 주제 필터">
+      <!-- Tab 1: 칼럼 (3열 무테두리 에디토리얼 카드 · 6시간 주기 네이버 블로그 자동 동기화) -->
+      <section class="ms-view-pane active" data-view-pane="columns" style="padding:20px 0 88px;">
+        <div class="ms25-blog-wrap">
+          <div class="ms-topic-pipes" role="tablist" aria-label="칼럼 세부 주제">
             <button type="button" class="ms-topic-pipe active" data-insight-tab="all">전체</button><span class="sep">|</span>
             <button type="button" class="ms-topic-pipe" data-insight-tab="property">보유세 · 취득세</button><span class="sep">|</span>
             <button type="button" class="ms-topic-pipe" data-insight-tab="corp">법인세 · 세액공제</button><span class="sep">|</span>
-            <button type="button" class="ms-topic-pipe" data-insight-tab="it">회계감사 · IT · 공시</button><span class="sep">|</span>
-            <button type="button" class="ms-topic-pipe" data-insight-tab="case">익명 업무사례</button><span class="sep">|</span>
-            <button type="button" class="ms-topic-pipe" data-insight-tab="growth">법인전환 · 승계</button><span class="sep">|</span>
-            <a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener" class="ms-topic-pipe" style="text-decoration:none;">네이버 블로그 전체 보기 ↗</a>
+            <button type="button" class="ms-topic-pipe" data-insight-tab="it">회계감사 · K-IFRS · IT공시</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-insight-tab="case">익명 사례 해설</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-insight-tab="growth">주식평가 · 법인전환 · 승계</button>
           </div>
 
-          <div style="margin:20px 0 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="margin:22px 0 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <span id="insightCount" style="font-size:0.86rem; font-weight:600; color:#222222;">조회된 실무 칼럼: 16편</span>
             <span id="blogSyncStamp" style="font-size:0.82rem; color:#666666;">네이버 블로그 최종본 자동 동기화 연동</span>
           </div>
 
           <div id="insightsCardTrack" class="ms24-blog-grid">
-            <a class="ms-v8-card" data-insight-cat="property" href="https://blog.naver.com/twolenscpa/224536217384" target="_blank" rel="noopener">
-              <div class="ms-v8-docframe"><img src="assets/img/v8/v8_02_taxbill5_excel.png" alt="재산세 과세내역서 다섯 칸으로 읽는 법" loading="lazy" width="580" height="340"></div>
-              <div class="ms-v8-body">
-                <div>
-                  <div class="ms-v8-meta"><span>재산세 · 사전진단</span><span class="ms-v8-date">2026.12.30</span></div>
-                  <h3>재산세 과세내역서, 이 다섯 칸만 읽으면 점검 방향이 나옵니다</h3>
-                  <p class="ms-v8-desc">최근 과세내역서 한 부에서 과세구분·감면율·시가표준액·부속토지 다섯 칸을 먼저 확인하는 기준입니다.</p>
-                </div>
-                <div class="ms-v8-foot"><span>허세환 회계사·세무사</span><strong>원문 보기 ↗</strong></div>
-              </div>
+            <a class="ms25-bcard" data-insight-cat="property" href="https://blog.naver.com/twolenscpa/224536217384" target="_blank" rel="noopener">
+              <div class="ms25-bcard-thumb"><img src="assets/img/v8/v8_02_taxbill5_excel.png" alt="재산세 과세내역서 다섯 칸으로 읽는 법" loading="lazy" width="580" height="340"></div>
+              <h3>재산세 과세내역서, 이 다섯 칸만 읽으면 점검 방향이 나옵니다</h3>
+              <p class="ms25-bcard-desc">최근 과세내역서 한 부에서 과세구분·감면율·시가표준액·부속토지 다섯 칸을 먼저 확인하는 기준입니다.</p>
+              <p class="ms25-bcard-meta"><b>재산세 · 사전진단</b><span class="pipe">|</span>2026.12.30</p>
             </a>
           </div>
 
@@ -125,75 +146,355 @@
         </div>
       </section>
 
-      <!-- Tab 2: 조세심판 결정례 양면 비교 -->
-      <section class="ms-view-pane" data-view-pane="rulings" style="background:#FAFAFA; padding:56px 0 88px;">
-        <div class="container">
-          <h2 style="font-size:1.65rem; margin:0 0 10px;">조세심판 · 판례 인용 대 기각 양면 비교<span class="ms24-dot">.</span></h2>
-          <p style="margin:0 0 24px; font-size:0.94rem; color:#555555;">유리한 인용 사례만 보지 않고 기각 결정례의 역추징 요건을 먼저 대조해 위험 구간을 청구에서 제외합니다.</p>
-          <div class="table-wrap" style="margin:0; background:#FFFFFF;">
-            <table class="mck-table">
-              <thead>
-                <tr>
-                  <th>세목 · 쟁점</th>
-                  <th>인용(환급) 핵심 요건</th>
-                  <th>기각 · 역추징 주의 요건 (청구 제외)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>병원 · 학원 · 재단 부속토지</strong></td>
-                  <td>건물분 고유목적 감면 확정 + 부속토지 직접사용 일관성 입증 시 9월 토지분·종부세 연쇄 감액</td>
-                  <td>외부 위탁매점, 유료주차장, 미신고 가설건축물 혼재 필지는 현장실사 추징 우려로 사전 제외</td>
-                </tr>
-                <tr>
-                  <td><strong>공장용지 분리과세 · 신축</strong></td>
-                  <td>입지 기준면적 내 0.2% 분리과세 전환 및 구내 사무동 공장 용도지수 정정, 생산설비 과표 분리</td>
-                  <td>유예기간 내 미착공 나대지 또는 관계사 임대 구획은 면적 안분 전 청구 보류</td>
-                </tr>
-                <tr>
-                  <td><strong>법인세 R&amp;D · 고용공제</strong></td>
-                  <td>전담부서 독립 공간·전임 연구원 확인 후 비과세 R&amp;D와 농특세(20%) 과세 공제 5개년 순서 재편</td>
-                  <td>거래처 납품 양산 시제품 원가 및 타 부서 겸직 임원 인건비는 전액 제외 후 청구</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- Tab 2: 업무사례 (Milestone /blog/cases 1:1 구조: 파이프 세부 필터 + 단일 컬럼 플랫 행 리스트) -->
+      <section class="ms-view-pane" data-view-pane="cases" style="padding:18px 0 92px;">
+        <div class="ms25-blog-wrap">
+          <div class="ms-topic-pipes" data-flat-filter-group="casesFlatList" role="tablist" aria-label="업무사례 세부 분야">
+            <button type="button" class="ms-topic-pipe active" data-flat-cat="all">전체</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="tax">경정청구(보유세·취득세)</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="corp">법인세·세액공제</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="audit">회계감사</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="voluntary-audit">임의감사</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="it-audit">IT전산감사</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="infosec-disclosure">정보보호공시</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="ifrs-conversion">K-IFRS 전환</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="xbrl">XBRL</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="tax-stock-valuation">세법상주식평가</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="valuation">기업가치평가</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="due-diligence">재무실사</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="merger-conversion">합병·분할·법인전환</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="ma-succession">M&amp;A·가업승계</button>
           </div>
+
+          <ul id="casesFlatList" class="ms25-flat-list">
+            <li class="ms25-flat-row" data-row-cat="tax">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">보유세 경정</span>
+                <h2 class="ms25-flat-title">대형 의료재단 7·9월 감면 단절 복원 및 종부세 후발 연동 (연 −78% 감액)</h2>
+                <span class="ms25-flat-date">2026.12.28</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">7월 건물분만 감면되고 9월 부속토지가 일반과세로 분리된 대장 단절을 과세내역서 1부로 확인했습니다. 5개년 재산세 환급 결정 직후 3개월 내 관할 세무서 종부세 후발 경정까지 완료해 연간 보유세를 약 9억 원에서 2억 원으로 낮췄습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="tax">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">보유세 위험통제</span>
+                <h2 class="ms25-flat-title">100여 필지 복합시설 위험 지번 사전 제외 및 안전 필지 분리 청구 (30억+ 예방)</h2>
+                <span class="ms25-flat-date">2026.12.24</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">일괄 청구 시 위탁매점·가설건축물 혼재 필지에 대한 구청 현장실사로 거액의 역추징이 예상되던 사안입니다. 위험 필지를 청구 전에 제외하고 직접사용 요건이 명확한 안전 지번만 분리 청구해 역추징 0원으로 인용받았습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="due-diligence">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">재무실사</span>
+                <h2 class="ms25-flat-title">자동차부품 대기업 M사 사업부 분할 재무실사(FDD) 및 순차입금 조정</h2>
+                <span class="ms25-flat-date">2026.12.17</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">사업부 분할 및 거래 구조 산정을 위해 사업부 귀속 손익(QoE), 공통비 배부 기준, 퇴직급여·리스 등 순차입금성 항목과 정상 운전자본 기준선을 정밀 검증했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="tax-stock-valuation">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">세법상주식평가</span>
+                <h2 class="ms25-flat-title">특수관계자 지분 이전 대비 외감 제조사 상증세법 보충적 주식평가</h2>
+                <span class="ms25-flat-date">2026.12.11</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">주주 간 지분 이동 전에 과거 3개년 순손익액 세무조정 가감과 보유 토지·건물 공시지가 반영 순자산가치를 산정해 저가·고가 양도에 따른 증여세 및 부당행위계산부인 리스크를 해소했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="merger-conversion">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">법인전환</span>
+                <h2 class="ms25-flat-title">제조·유통 개인사업자 세감면 포괄양수도 법인전환 및 이월과세 검토</h2>
+                <span class="ms25-flat-date">2026.12.05</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">일반양수도·세감면 포괄양수도·현물출자 3방식의 취득세 75% 감면 요건과 순자산가액 이상 자본금 불입 기준, 향후 5년 주식 처분·임대 전용 사후관리 리스크를 비교 설계했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="corp">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">법인세 경정</span>
+                <h2 class="ms25-flat-title">중견 제조법인 5개년 비과세 R&D·농특세(20%) 공제 순서 재설계 (+15억 실수령)</h2>
+                <span class="ms25-flat-date">2026.11.27</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">외부 기경정 이후에도 농특세 차감 공제가 먼저 충당되어 있던 5개년 별지 제3·4·8호 서식을 재산정했습니다. 양산 시제품 위험 원가는 제외하고 비과세 R&D 우선 충당으로 통장 실수령액을 15억 원 늘렸습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="ifrs-conversion">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">K-IFRS 전환</span>
+                <h2 class="ms25-flat-title">코스닥 상장 추진 기술기업 K-IFRS 전환(PA) 및 RCPS·주석 구축</h2>
+                <span class="ms25-flat-date">2026.11.19</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">지정감사 착수 6개월 전에 전환을 마쳤습니다. 전환상환우선주(RCPS) 부채 평가, 수익인식(1115호) 기간 귀속, 전체 주석 패키지를 구축해 무수정 통과했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="infosec-disclosure">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">정보보호공시</span>
+                <h2 class="ms25-flat-title">유가증권 상장 제조그룹 2027 정보보호공시 23항목 및 결산 시산표 정합</h2>
+                <span class="ms25-flat-date">2026.11.12</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">비보안 8종 오분류 항목을 먼저 덜어냈습니다. 감가상각명세서·원천징수부와 1:1로 일치하는 KISA 사후검증 대비 증빙 바인더를 완성했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="audit">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">회계감사</span>
+                <h2 class="ms25-flat-title">신규 외감 진입 제조법인 초도감사 대응(PA) 및 공정별 원가수불 정비</h2>
+                <span class="ms25-flat-date">2026.11.04</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">초도감사의 핵심은 기초잔액과 수불부입니다. 기초 재고자산 실재성과 공정별 원가수불 배부 로직을 ERP 데이터 기준으로 재구축해 적정 의견을 수령했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="voluntary-audit">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">임의감사</span>
+                <h2 class="ms25-flat-title">시리즈 B 투자 유치 기업 투자자 제출용 재무제표 임의감사 및 자금 검증</h2>
+                <span class="ms25-flat-date">2026.10.24</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">3주 안에 현장 검증과 보고서 발행을 마쳤습니다. 기관 투자자 약정에 따라 주요 수익 컷오프, 특수관계자 거래, 투자금 용도 준수 여부를 점검했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="it-audit">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">IT전산감사</span>
+                <h2 class="ms25-flat-title">코스닥 상장사 기말감사 직전 ERP 접근권한·변경로그·추출정보(IPE) 보완</h2>
+                <span class="ms25-flat-date">2026.10.15</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">기말감사 직전 전산 통제 미비를 보완했습니다. 퇴사자 계정 회수와 전표 수정 로그를 원천 로그 대조와 대체통제로 입증해 중요 취약점 0건을 유지했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="xbrl">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">XBRL공시</span>
+                <h2 class="ms25-flat-title">상장 중견기업 사업보고서 재무제표 본문·주석 XBRL 택소노미 구축</h2>
+                <span class="ms25-flat-date">2026.10.06</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">유효성 검증 오류 0건으로 기한 내 공시했습니다. 복잡한 금융상품·법인세·부문별 주석 표를 금감원 표준 택소노미에 맞게 매핑했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="valuation">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">기업가치평가</span>
+                <h2 class="ms25-flat-title">부동산 비중이 높은 물류·운수 외감법인의 DCF 가치평가 및 손상검사</h2>
+                <span class="ms25-flat-date">2026.09.22</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">영업 현금흐름 기반 DCF 평가와 보유 부동산 시가 구조를 함께 반영하여 외부감사 품질관리실 기준을 통과하는 가치평가 보고서를 제공했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+            <li class="ms25-flat-row" data-row-cat="ma-succession">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">M&A·가업승계</span>
+                <h2 class="ms25-flat-title">외감 제조사 창업주 가업승계 증여특례 대 제3자 지분매각 세후 현금 설계</h2>
+                <span class="ms25-flat-date">2026.09.10</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0 0 12px;">사업무관자산 비율에 따른 가업승계 세제 부담과 제3자 매각(양도세 22~27.5%) 시 세후 순현금을 한 장의 표로 비교해 오너 의사결정 기준을 수립했습니다.</p>
+                <a href="diagnose.html" style="font-weight:700; color:#051C2C; text-decoration:underline; font-size:0.86rem;">동일 쟁점 1차 사전검토 신청하기 →</a>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- Tab 3: 2027 주요 기한 -->
-      <section class="ms-view-pane" data-view-pane="calendar" style="background:#FAFAFA; padding:56px 0 88px;">
-        <div class="container">
-          <h2 style="font-size:1.65rem; margin:0 0 10px;">2026 결산 ~ 2027 제도 개편 주요 기한<span class="ms24-dot">.</span></h2>
-          <p style="margin:0 0 24px; font-size:0.94rem; color:#555555;">기한이 지나면 경정청구 권리가 소멸하거나 과세구분이 바뀌는 핵심 일정입니다.</p>
-          <div class="ms24-diff-grid">
-            <div class="ms24-diff-card">
-              <span class="ms24-idx">2027. 01. 25</span>
-              <h3>2021년 2기 부가세 경정청구 시효 만료</h3>
-              <p>유통·커머스·플랫폼 기업의 판매자 부담 할인쿠폰 및 프로모션 에누리 과세표준 정정 시효입니다.</p>
-            </div>
-            <div class="ms24-diff-card">
-              <span class="ms24-idx">2027. 03 결산</span>
-              <h3>정보보호공시 의무 확대 및 K-IFRS 18 비교표시</h3>
-              <p>유가증권·코스닥 상장사 및 상급종합병원 정보보호공시 원장 대조와 K-IFRS 18 손익 범주 매핑 시점입니다.</p>
-            </div>
-            <div class="ms24-diff-card">
-              <span class="ms24-idx">2027. 06. 01</span>
-              <h3>법인 부속토지 5% 기준 상향 과세기준일</h3>
-              <p>건축물 시가표준액이 토지 시가표준액의 5%에 미달하는 구간이 종합합산으로 전환되는 첫 과세기준일입니다.</p>
-            </div>
-            <div class="ms24-diff-card">
-              <span class="ms24-idx">재산세 결정 + 3개월</span>
-              <h3>종합부동산세 후발적 경정청구 기한</h3>
-              <p>지방세(재산세) 감면·분리과세 경정 결정을 받은 날로부터 3개월 이내에 관할 세무서에 종부세 연동을 청구해야 합니다.</p>
-            </div>
+      <!-- Tab 3: Q&A (Milestone /blog/qna 1:1 구조: 파이프 필터 없음 + 단일 컬럼 질문답변 행 리스트) -->
+      <section class="ms-view-pane" data-view-pane="qna" style="padding:18px 0 92px;">
+        <div class="ms25-blog-wrap">
+          <ul id="qnaFlatList" class="ms25-flat-list">
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">경정청구를 제기하면 세무조사나 구청 현장실사 대상이 되지 않나요?</h2>
+                <span class="ms25-flat-date">2026.12.29</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">국세기본법 제81조의6에 따라 적법한 경정청구 자체는 세무조사 선정 사유에 해당하지 않습니다. 다만 지방세나 R&D 공제에서 임대·가설물 혼재 필지나 납품용 시제품 원가를 가리지 않고 청구하면 사실관계 확인 과정에서 역추징이 생길 수 있으므로, TWOLENS는 다툼 소지가 있는 구간을 청구 전에 먼저 제외합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">상증세법 비상장주식평가 시 부동산과다보유법인은 어떻게 판정하나요?</h2>
+                <span class="ms25-flat-date">2026.12.22</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">총자산가액 중 토지·건물·부동산에 관한 권리 등의 합계액이 50% 이상이면 순손익가치와 순자산가치를 2 대 3으로 가중평균하고, 80% 이상이면 순자산가치(100%)로만 평가합니다. 이때 장부가액과 세법상 보충적 평가액 중 큰 금액 기준 등 세부 판정 산식을 정확히 적용해야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">2027년 6월 법인 부속토지 5% 기준 상향은 어떤 필지부터 점검해야 하나요?</h2>
+                <span class="ms25-flat-date">2026.12.18</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">넓은 토지 위에 단층 공장·창고·구옥 건물이 자리 잡고 있어 '건축물 시가표준액 ÷ 토지 시가표준액' 비율이 2%~5% 사이에 걸려 있는 법인 보유 필지입니다. 2027년 6월 1일 과세기준일 전에 대장 면적 구분이나 증축·분리과세 전환 요건을 먼저 검토해야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">100% 자회사와 연결재무제표를 작성할 때 단순 합산만 하면 안 되나요?</h2>
+                <span class="ms25-flat-date">2026.12.12</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">단순 합산하면 안 됩니다. 모회사의 종속기업투자주식과 자회사 자본 상계, 취득 시점 식별가능 무형자산·영업권 산정, 내부거래 매출·매입 및 재고자산 미실현손익 제거, 회계정책 일치 조정이 반드시 수반되어야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">재산세 경정 결정을 받은 뒤 종합부동산세는 언제까지 청구해야 하나요?</h2>
+                <span class="ms25-flat-date">2026.12.04</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">구청으로부터 재산세 감액 경정 결정통지를 받은 날로부터 3개월 이내(국세기본법 제45조의2 제2항 후발적 경정청구)에 관할 세무서에 별도로 청구해야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">개인사업자 법인전환 시 일반양수도와 세감면 포괄양수도는 무엇이 다른가요?</h2>
+                <span class="ms25-flat-date">2026.11.26</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">부동산이 없는 사업자는 절차가 간명한 일반 사업양수도가 유리한 경우가 많지만, 공장·사옥 등 부동산 비중이 큰 사업자는 취득세 75% 감면과 양도소득세 이월과세가 적용되는 세감면 포괄양수도(또는 현물출자)가 초기 현금 유출을 크게 줄여 줍니다. 다만 5년 사후관리 요건을 함께 따져야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">외부 기경정을 이미 한 번 받은 제조법인도 법인세 추가 환급이 가능한가요?</h2>
+                <span class="ms25-flat-date">2026.11.18</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">네, 농어촌특별세(20%)가 부과되는 고용·통합투자세액공제와 농특세가 비과세되는 연구인력개발비 세액공제의 5개년 최저한세 충당 순서를 재설계하는 것만으로 추가 실수령액이 나오는 사례가 많습니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">임의감사와 법정 외부회계감사는 준비 자료와 기간이 어떻게 다른가요?</h2>
+                <span class="ms25-flat-date">2026.11.09</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">적용하는 감사 기법은 동일합니다. 다만 임의감사는 투자자·주주·금융기관 등 제출처가 요구하는 시점과 범위에 맞춰 2~3주 내외로 유연하게 진행할 수 있습니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">2027년 정보보호공시에서 보안팀 집계 금액과 재무제표 원장이 왜 자주 어긋나나요?</h2>
+                <span class="ms25-flat-date">2026.10.30</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">집계 기준이 현금주의와 발생주의로 다르기 때문입니다. KISA 사후검증은 계약서 총액이 아니라 결산 시산표의 당기 비용·감가상각비 및 원천징수 인건비 원장과 일치하는지를 봅니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">2027년 K-IFRS 18 시행 시 외환차손익도 영업이익에 포함될 수 있나요?</h2>
+                <span class="ms25-flat-date">2026.10.21</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">원인 거래의 성격을 따라 분류가 달라집니다. 매출채권·매입채무에서 발생한 외환차손익은 영업 범주로, 차입금에서 발생한 외환차손익은 재무 범주로 각각 구분해야 합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">비상장주식 평가 시 회사가 보유한 자기주식(자사주)은 어떻게 처리하나요?</h2>
+                <span class="ms25-flat-date">2026.10.11</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">자산과 주식 수 양쪽에서 모두 차감합니다. 자기주식은 순자산가액에서 제외함과 동시에 발행주식총수에서도 빼고 1주당 순자산·순손익가치를 계산합니다.</p>
+              </div>
+            </li>
+            <li class="ms25-flat-row">
+              <button type="button" class="ms25-flat-btn">
+                <span class="ms25-flat-cat">질문답변</span>
+                <h2 class="ms25-flat-title">초기 1차 사전검토를 신청할 때 비용이나 착수금이 발생하나요?</h2>
+                <span class="ms25-flat-date">2026.10.02</span>
+              </button>
+              <div class="ms25-flat-detail">
+                <p style="margin:0;">초기 1차 예비 검토 비용은 없습니다. 검토 의견을 받아보신 뒤 내부 논의를 거쳐 진행하지 않으셔도 별도 비용은 청구되지 않습니다.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tab 4: 인사이드 (Milestone /blog/inside 1:1 구조: 파이프 세부 필터 + 2열 대형 무테두리 카드) -->
+      <section class="ms-view-pane" data-view-pane="inside" style="padding:18px 0 92px;">
+        <div class="ms25-blog-wrap">
+          <div class="ms-topic-pipes" data-flat-filter-group="insideGrid" role="tablist" aria-label="인사이드 세부 분류" style="margin-bottom:28px;">
+            <button type="button" class="ms-topic-pipe active" data-flat-cat="all">전체</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="seminar">강연 · 세미나</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="briefing">제도개편 브리핑</button><span class="sep">|</span>
+            <button type="button" class="ms-topic-pipe" data-flat-cat="note">파트너 노트</button>
+          </div>
+
+          <div id="insideGrid" class="ms25-inside-grid">
+            <a class="ms25-bcard large" data-row-cat="seminar" href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">
+              <div class="ms25-bcard-thumb"><img src="assets/img/v8/v8_15_law_infosec13.png" alt="2027 상장사·상급병원 정보보호공시 및 ITGC 감리 대응 실무 브리핑" loading="lazy" width="580" height="340"></div>
+              <h3>2027 상장사·상급병원 정보보호공시 및 ITGC 감리 대응 실무 브리핑</h3>
+              <p class="ms25-bcard-desc">공시 숫자는 회계원장과 맞아야 합니다. 사후검증 23개 항목과 시산표·원천징수 원장을 일치시키는 점검 기준을 공유했습니다.</p>
+              <p class="ms25-bcard-meta"><b>강연 · 세미나</b><span class="pipe">|</span>2026.12.27</p>
+            </a>
+            <a class="ms25-bcard large" data-row-cat="briefing" href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">
+              <div class="ms25-bcard-thumb"><img src="assets/img/v8/v8_05_land5pct_excel.png" alt="2027년 6월 법인 부속토지 5% 상향 시행령 개정과 연차별 세부담 시뮬레이션" loading="lazy" width="580" height="340"></div>
+              <h3>2027년 6월 법인 부속토지 5% 상향 시행령 개정과 연차별 세부담 시뮬레이션</h3>
+              <p class="ms25-bcard-desc">건축물 비율 2~5% 구간 필지가 대상입니다. 종합합산 전환 세액과 세부담상한(150%) 누적 영향을 산식으로 분석했습니다.</p>
+              <p class="ms25-bcard-meta"><b>제도개편 브리핑</b><span class="pipe">|</span>2026.12.20</p>
+            </a>
+            <a class="ms25-bcard large" data-row-cat="seminar" href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">
+              <div class="ms25-bcard-thumb"><img src="assets/img/v8/v8_11_ifrs18_excel.png" alt="K-IFRS 18 손익계산서 3범주 개편 대비 4대 ERP 계정 매핑 체크포인트" loading="lazy" width="580" height="340"></div>
+              <h3>K-IFRS 18 손익계산서 3범주 개편 대비 4대 ERP 계정 매핑 체크포인트</h3>
+              <p class="ms25-bcard-desc">전) 삼정회계법인 대표강사 출신 파트너 2인이 2026 비교표시 재무제표 준비를 위한 계정 분리 실무를 정리했습니다.</p>
+              <p class="ms25-bcard-meta"><b>강연 · 세미나</b><span class="pipe">|</span>2026.12.10</p>
+            </a>
+            <a class="ms25-bcard large" data-row-cat="note" href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">
+              <div class="ms25-bcard-thumb"><img src="assets/img/v8/v8_16_notice_excel.png" alt="하나의 원장을 세무와 회계감사 두 개의 시선으로 함께 검토하는 이유" loading="lazy" width="580" height="340"></div>
+              <h3>하나의 원장을 세무와 회계감사 두 개의 시선으로 함께 검토하는 이유</h3>
+              <p class="ms25-bcard-desc">환급 규모만 앞세운 무리한 청구를 배제하고, 과세관청 대면 소명과 외부감사 기준을 동시에 통과하는 TWOLENS의 교차감리 원칙입니다.</p>
+              <p class="ms25-bcard-meta"><b>파트너 노트</b><span class="pipe">|</span>2026.11.28</p>
+            </a>
           </div>
         </div>
       </section>
     </div>
 
     <!-- Milestone /blog 동일 다크 뉴스레터 구독 배너 -->
-    <section style="background:#262626; color:#FFFFFF; padding:64px 0; text-align:center;">
+    <section style="background:#262626; color:#FFFFFF; padding:68px 0; text-align:center;">
       <div class="container">
         <p style="font-size:1.04rem; color:rgba(255,255,255,0.9); margin:0 0 22px; line-height:1.65;">
           격주 화요일 오전, 재무팀과 행정책임자가 놓치기 쉬운 세법·회계 개정 일정과 심판례 해설을 보내드립니다.
@@ -211,9 +512,12 @@
           <div class="ms-footer-sub">ACCOUNTING · TAX · IT AUDIT</div>
           <div class="ms-footer-meta">
             <div>TWOLENS CPA&amp;CTA &nbsp;|&nbsp; 회계 · 세무 · 전산감사 &nbsp;|&nbsp; 전담 파트너 : 허세환 회계사·세무사, 이다니엘 회계사</div>
+            <div>전) 삼정회계법인(KPMG) 10·12년차 &nbsp;|&nbsp; 보유세·법인세 경정 · 회계감사·IFRS 전환 · IT전산감사·정보보호공시 · 주식평가·M&amp;A</div>
             <div>Email. <a href="mailto:lh20261001@gmail.com">lh20261001@gmail.com</a> &nbsp;|&nbsp; Blog. <a href="https://blog.naver.com/twolenscpa" target="_blank" rel="noopener">blog.naver.com/twolenscpa ↗</a> &nbsp;|&nbsp; <a href="executive-brief.html">임원 보고용 2쪽 요약서(PDF)</a></div>
+            <div style="margin-top:10px; font-size:0.75rem; color:rgba(255,255,255,0.46);">※ 사전검토는 위임계약 전 초기 적정성 1차 예비 의견 회신 절차이며, 최종 세액 및 평가액은 관할 과세관청 사실관계 확인 및 본 원장 대조 결과에 따라 달라질 수 있습니다.</div>
           </div>
         </div>
+
         <ul class="ms-footer-nav">
           <li><a href="partners.html#intro">TWOLENS 소개</a></li>
           <li><a href="services.html">서비스</a></li>
@@ -223,8 +527,11 @@
           <li><a href="diagnose.html">상담신청</a></li>
         </ul>
       </div>
+
       <div class="ms-footer-bottom">
-        <div><a href="diagnose.html">개인·기관 비밀유지 원칙</a> &nbsp;|&nbsp; <a href="diagnose.html">TWOLENS와 상담하기</a></div>
+        <div>
+          <a href="diagnose.html">개인·기관 비밀유지 원칙</a> &nbsp;|&nbsp; <a href="diagnose.html">TWOLENS와 상담하기</a>
+        </div>
         <div>Copyright © TWOLENS CPA&amp;CTA. All rights reserved.</div>
       </div>
     </div>
@@ -262,6 +569,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=24"></script>
+  <script src="assets/app.js?v=25"></script>
 </body>
 </html>

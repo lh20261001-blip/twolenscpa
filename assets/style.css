@@ -6092,3 +6092,764 @@ body.ms24 .ms-v8-card:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   v25 MILESTONE 1:1 DEEP CLONE:
+   1) Dark #212121 Square Centered GNB Hover Dropdown (14 Services / Intro / Blog)
+   2) /services/<slug>.html 6-Section Template (1088px container, 3-col divide-x
+      strengths, 3-col interactive task cards, Q1..Q6 line FAQ, 관련업무사례 track,
+      circular back link)
+   3) /blog (insights.html) Exact 4-Tab System:
+      - 칼럼 (Featured Slider + Pipes + 3-Col Borderless Cards)
+      - 업무사례 (Slider Hidden + 14-Service Pipes + Flat Single-Column Row List)
+      - Q&A (Slider Hidden + Flat Single-Column Expandable Row List)
+      - 인사이드 (Slider Hidden + Pipes + 2-Col Large Borderless Cards)
+   ========================================================================== */
+
+/* 1. Exact Milestone #212121 Square Centered Vertical Dropdown */
+body.ms24 .nav-item {
+  position: relative;
+}
+
+body.ms24 .nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  min-width: 184px;
+  padding: 20px 0;
+  background: #212121 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24) !important;
+  text-align: center;
+  z-index: 300;
+}
+
+body.ms24 .nav-item:hover .nav-dropdown,
+body.ms24 .nav-item:focus-within .nav-dropdown {
+  transform: translateX(-50%) translateY(0);
+}
+
+body.ms24 .nav-dropdown a {
+  display: block;
+  padding: 7px 26px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.45;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+body.ms24 .nav-dropdown a:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 2. Milestone Narrow Container (--layout-body: 1088px) for Service Detail & Client */
+.ms25-narrow {
+  max-width: 1088px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* Service Detail Section 0: Centered White Hero */
+.ms25-svc-hero {
+  background: #FFFFFF;
+  text-align: center;
+  padding: 92px 0 12px;
+}
+
+.ms25-svc-hero h1 {
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: #212121;
+  line-height: 1.36;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.ms25-svc-hero p {
+  margin: 22px auto 0;
+  max-width: 680px;
+  font-size: 1.08rem;
+  color: #636363;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* Service Detail Section 1: Strengths (3-Column Centered with #D0D0D0 Vertical Dividers) */
+.ms25-svc-strengths {
+  background: #FFFFFF;
+  padding: 82px 0 86px;
+}
+
+.ms25-svc-strengths h2 {
+  text-align: center;
+  font-size: clamp(1.55rem, 2.4vw, 1.88rem);
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 60px;
+  letter-spacing: -0.025em;
+}
+
+.ms25-strength-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ms25-strength-col {
+  padding: 4px 28px;
+  text-align: center;
+  border-right: 1px solid #D0D0D0;
+}
+
+.ms25-strength-col:last-child {
+  border-right: none;
+}
+
+.ms25-strength-num {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ms24-accent);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.ms25-strength-col h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #212121;
+  line-height: 1.4;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 18px;
+  word-break: keep-all;
+}
+
+.ms25-strength-col p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: #333333;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+
+/* Service Detail Section 2: Core Tasks (#FAFAFA + 3 Interactive Flat White Cards) */
+.ms25-svc-tasks {
+  background: #FAFAFA;
+  padding: 84px 0 88px;
+}
+
+.ms25-svc-tasks h2 {
+  font-size: clamp(1.55rem, 2.4vw, 1.88rem);
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 18px;
+  letter-spacing: -0.025em;
+}
+
+.ms25-svc-tasks-lead {
+  margin: 0 0 52px;
+  max-width: 660px;
+  font-size: 1.04rem;
+  color: #636363;
+  line-height: 1.66;
+  word-break: keep-all;
+}
+
+.ms25-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ms25-task-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  padding: 28px 26px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ms25-task-card:hover {
+  border-color: #CCCCCC;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+.ms25-task-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ms25-task-no {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ms24-accent);
+  line-height: 1.38;
+  flex-shrink: 0;
+}
+
+.ms25-task-head h3 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: #212121;
+  line-height: 1.38;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.ms25-task-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #555555;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+
+/* Service Detail Section 3: FAQ Accordion (Border-top/bottom #D0D0D0, Q1. Open by Default) */
+.ms25-svc-faq {
+  background: #FFFFFF;
+  padding: 84px 0 24px;
+}
+
+.ms25-svc-faq h2 {
+  font-size: clamp(1.55rem, 2.4vw, 1.88rem);
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 48px;
+  letter-spacing: -0.025em;
+}
+
+.ms25-faq-list {
+  border-top: 1px solid #D0D0D0;
+}
+
+.ms25-faq-item {
+  border-bottom: 1px solid #D0D0D0;
+}
+
+.ms25-faq-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 23px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ms25-faq-qno {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #777472;
+  flex-shrink: 0;
+}
+
+.ms25-faq-qtxt {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #555555;
+  line-height: 1.45;
+}
+
+.ms25-faq-chev {
+  font-size: 0.9rem;
+  color: #777472;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ms25-faq-item.open .ms25-faq-qno {
+  color: var(--ms24-accent);
+}
+
+.ms25-faq-item.open .ms25-faq-qtxt {
+  color: #212121;
+}
+
+.ms25-faq-item.open .ms25-faq-chev {
+  color: var(--ms24-accent);
+  transform: rotate(180deg);
+}
+
+.ms25-faq-ans {
+  display: none;
+  padding: 26px 8px 30px;
+  border-top: 1px solid #EBEBEB;
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.76;
+  word-break: keep-all;
+}
+
+.ms25-faq-item.open .ms25-faq-ans {
+  display: block;
+}
+
+/* Service Detail Section 4: 관련업무사례 Horizontal Snap Cards */
+.ms25-svc-rel {
+  background: #FFFFFF;
+  padding: 72px 0 36px;
+}
+
+.ms25-rel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.ms25-rel-head h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0;
+}
+
+.ms25-rel-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.ms25-rel-arrow {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #333333;
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms25-rel-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.ms25-rel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ms25-rel-card {
+  flex: 0 0 468px;
+  min-height: 248px;
+  background: #FAFAFA;
+  border: 1px solid #EFEFEF;
+  padding: 32px 30px;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: #212121;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ms25-rel-card:hover h3 {
+  text-decoration: underline;
+}
+
+.ms25-rel-author {
+  font-size: 0.84rem;
+  color: #616161;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.ms25-rel-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #212121;
+  line-height: 1.48;
+  margin: 0 0 12px;
+  max-width: 68%;
+  word-break: keep-all;
+}
+
+.ms25-rel-kpi {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ms24-accent);
+}
+
+.ms25-rel-watermark {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 112px;
+  height: 112px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Service Detail Section 5: Circular Back Link */
+.ms25-svc-back {
+  background: #FFFFFF;
+  padding: 18px 0 88px;
+}
+
+.ms25-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #212121;
+  text-decoration: none;
+}
+
+.ms25-back-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #D0D0D0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: background 0.15s ease;
+}
+
+.ms25-back-link:hover .ms25-back-circle {
+  background: #EBEBEB;
+}
+
+/* 3. Exact Milestone /blog 4-Tab Views (칼럼 | 업무사례 | Q&A | 인사이드) */
+.ms25-blog-wrap {
+  max-width: 1216px;
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* Borderless Editorial Blog Card (Milestone /blog & /blog/inside exact anatomy) */
+.ms25-bcard {
+  display: block;
+  text-decoration: none;
+  color: #212121;
+}
+
+.ms25-bcard-thumb {
+  position: relative;
+  aspect-ratio: 314 / 208;
+  width: 100%;
+  background: #F4F6F8;
+  border: 1px solid #EAEAEA;
+  padding: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ms25-bcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #FFFFFF;
+  transition: transform 0.25s ease;
+}
+
+.ms25-bcard:hover .ms25-bcard-thumb img {
+  transform: scale(1.015);
+}
+
+.ms25-bcard h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #191919;
+  line-height: 1.44;
+  margin: 0 0 8px;
+  word-break: keep-all;
+}
+
+.ms25-bcard.large h3 {
+  font-size: 1.22rem;
+}
+
+.ms25-bcard:hover h3 {
+  text-decoration: underline;
+}
+
+.ms25-bcard-desc {
+  font-size: 0.89rem;
+  color: #616161;
+  line-height: 1.62;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ms25-bcard-meta {
+  font-size: 0.84rem;
+  color: #8E8E8E;
+}
+
+.ms25-bcard-meta b {
+  font-weight: 600;
+  color: var(--ms24-accent);
+}
+
+.ms25-bcard-meta .pipe {
+  padding: 0 8px;
+  color: #DCDCDC;
+}
+
+/* 2-Column Grid for 인사이드 (media_1798684143657_e5bcef95.jpg) */
+.ms25-inside-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 26px;
+}
+
+/* Flat Single-Column Row List for 업무사례 & Q&A (step_25_shot_1.png & final_step_53.png) */
+.ms25-flat-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.ms25-flat-row {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+.ms25-flat-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 2px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  color: #212121;
+}
+
+.ms25-flat-cat {
+  width: 156px;
+  flex-shrink: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ms24-accent);
+}
+
+.ms25-flat-title {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.ms25-flat-btn:hover .ms25-flat-title {
+  text-decoration: underline;
+}
+
+.ms25-flat-date {
+  flex-shrink: 0;
+  font-size: 0.86rem;
+  color: rgba(0, 0, 0, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms25-flat-detail {
+  display: none;
+  padding: 6px 20px 24px 180px;
+  font-size: 0.92rem;
+  color: #4A4A4A;
+  line-height: 1.75;
+  background: #FAFAFA;
+  border-top: 1px solid #EFEFEF;
+}
+
+.ms25-flat-row.open .ms25-flat-detail {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .ms25-strength-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ms25-strength-col {
+    border-right: none;
+    border-bottom: 1px solid #E5E5E5;
+    padding-bottom: 28px;
+  }
+  .ms25-strength-col:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .ms25-strength-col h3 {
+    min-height: 0;
+  }
+  .ms25-task-grid,
+  .ms25-inside-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms25-rel-card {
+    flex: 0 0 86%;
+  }
+  .ms25-flat-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .ms25-flat-detail {
+    padding: 16px;
+  }
+}
+
+
+/* Exact Milestone /blog 4-Tab Bar (칼럼 | 업무사례 | Q&A | 인사이드) + Search + Pipe Filters */
+.ms-blog-cat-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ms-blog-big-tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+.ms-blog-big-tab {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 6px !important;
+  font-family: inherit;
+  font-size: clamp(1.5rem, 2.3vw, 1.88rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.ms-blog-big-tab:hover {
+  color: rgba(0, 0, 0, 0.52);
+}
+
+.ms-blog-big-tab.active {
+  color: #111111;
+}
+
+.ms-blog-search-box {
+  display: flex;
+  align-items: stretch;
+  width: 300px;
+  max-width: 100%;
+  height: 44px;
+  border: 1px solid #E0E0E0;
+  background: #FFFFFF;
+}
+
+.ms-blog-search-box input {
+  flex: 1;
+  border: none !important;
+  padding: 0 14px !important;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #212121;
+  background: transparent !important;
+  outline: none;
+}
+
+.ms-blog-search-box button {
+  border: none !important;
+  background: var(--ms24-accent) !important;
+  color: #FFFFFF !important;
+  padding: 0 16px !important;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ms-topic-pipes {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+}
+
+.ms-topic-pipe {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 0 !important;
+  font-family: inherit;
+  font-size: 0.91rem;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.44);
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.ms-topic-pipe:hover {
+  color: #111111;
+}
+
+.ms-topic-pipe.active {
+  font-weight: 700;
+  color: var(--ms24-accent);
+}
+
+.ms-topic-pipes .sep {
+  color: rgba(0, 0, 0, 0.15);
+  font-size: 0.84rem;
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .ms-blog-big-tabs {
+    gap: 20px;
+  }
+  .ms-blog-search-box {
+    width: 100%;
+  }
+}

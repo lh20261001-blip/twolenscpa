@@ -7,7 +7,7 @@
   <meta name="description" content="회계와 세무, 두 개의 시선. 前 삼정회계법인(KPMG) 10·12년차 파트너의 회사 소개, 일하는 방식, 실무 특강 및 세무사·PB 협업 안내.">
   <link rel="canonical" href="https://lh20261001-blip.github.io/twolenscpa/partners.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=10">
-  <link rel="stylesheet" href="assets/style.css?v=39">
+  <link rel="stylesheet" href="assets/style.css?v=40">
 </head>
 <body class="ms24">
   <header class="site-header">
@@ -207,10 +207,18 @@
               <p style="margin:0; font-size:0.9rem; color:#595959;">공적장부·246개 지자체 조례 선행 대조부터 추징 위험 사전 제외, 노션 2인 교차감리 보드 및 종부세 3개월 연동 관제 흐름을 허세환·이다니엘 회계사의 육성 브리핑으로 확인하실 수 있습니다.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="btnPlayDemo" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='100%';v.style.aspectRatio='16/9';if(v.dataset.mode!=='demo'){v.src='assets/video/twolens_automation_engine_demo_16x9.mp4';v.poster='assets/img/poster_automation_demo.jpg';v.dataset.mode='demo';v.load();}v.play();})()" style="background:#051C2C; color:#FFFFFF; border:none; padding:12px 18px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">자동화 시연 (27초)</button>
-              <button type="button" id="btnPlayLong" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='100%';v.style.aspectRatio='16/9';if(v.dataset.mode!=='long'){v.src='assets/video/twolens_system_signature_16x9.mp4';v.poster='assets/img/poster_sys01_signature.jpg';v.dataset.mode='long';v.load();}v.play();})()" style="background:#FFFFFF; color:#051C2C; border:1px solid #051C2C; padding:12px 18px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">육성 본편 (3분 47초)</button>
-              <button type="button" id="btnPlayShorts" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='380px';v.style.aspectRatio='9/16';if(v.dataset.mode!=='shorts'){v.src='assets/video/twolens_system_signature_9x16.mp4';v.poster='assets/img/poster_sys01_signature.jpg';v.dataset.mode='shorts';v.load();}v.play();})()" style="background:#FFFFFF; color:#051C2C; border:1px solid #CBD5E1; padding:12px 16px; font-size:0.88rem; font-weight:600; cursor:pointer; white-space:nowrap;">50초 요약</button>
+              <button type="button" id="btnPlayDemo" data-partner-tax-demo="property" style="background:#051C2C; color:#FFFFFF; border:none; padding:12px 18px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">전 세목 자동시연 (27초)</button>
+              <button type="button" id="btnPlayLong" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='100%';v.style.aspectRatio='16/9';if(v.dataset.mode!=='long'){v.src='assets/video/twolens_system_signature_16x9.mp4';v.poster='assets/img/poster_sys01_signature.jpg';v.dataset.mode='long';v.load();}v.play();document.querySelectorAll('[data-partner-tax-demo]').forEach(function(b){b.classList.remove('active');});})()" style="background:#FFFFFF; color:#051C2C; border:1px solid #051C2C; padding:12px 18px; font-size:0.88rem; font-weight:700; cursor:pointer; white-space:nowrap;">육성 본편 (3분 47초)</button>
+              <button type="button" id="btnPlayShorts" onclick="(function(){var box=document.getElementById('briefingFrameWrap');var v=document.getElementById('briefingVideo');box.style.display='block';v.style.maxWidth='380px';v.style.aspectRatio='9/16';if(v.dataset.mode!=='shorts'){v.src='assets/video/twolens_system_signature_9x16.mp4';v.poster='assets/img/poster_sys01_signature.jpg';v.dataset.mode='shorts';v.load();}v.play();document.querySelectorAll('[data-partner-tax-demo]').forEach(function(b){b.classList.remove('active');});})()" style="background:#FFFFFF; color:#051C2C; border:1px solid #CBD5E1; padding:12px 16px; font-size:0.88rem; font-weight:600; cursor:pointer; white-space:nowrap;">50초 요약</button>
             </div>
+          </div>
+          <div class="ms40-partner-tax-bar" role="group" aria-label="세목별 자동분석 시연 영상 바로 재생">
+            <span class="ms40-partner-tax-label">세목별 자동분석 시연:</span>
+            <button type="button" class="ms40-ptax-btn" data-partner-tax-demo="property">보유세(재산·종부)</button>
+            <button type="button" class="ms40-ptax-btn" data-partner-tax-demo="acquisition">취득세·지방세</button>
+            <button type="button" class="ms40-ptax-btn" data-partner-tax-demo="corporate">법인세·세액공제</button>
+            <button type="button" class="ms40-ptax-btn" data-partner-tax-demo="vat_customs">부가세·관세</button>
+            <button type="button" class="ms40-ptax-btn" data-partner-tax-demo="transfer_inherit">원천·양도·상증세</button>
           </div>
           <div id="briefingFrameWrap" style="margin-top:22px; background:#101113; border:1px solid #2A2D34; text-align:center;">
             <video id="briefingVideo" controls playsinline preload="metadata" poster="assets/img/poster_sys01_signature.jpg" data-mode="long" src="assets/video/twolens_system_signature_16x9.mp4" style="width:100%; max-width:100%; aspect-ratio:16/9; display:block; margin:0 auto; background:#101113;">
@@ -329,6 +337,6 @@
   </div>
   <button type="button" id="scrollTopBtn" class="ms-top-fab" aria-label="맨 위로 이동">↑</button>
 
-  <script src="assets/app.js?v=39"></script>
+  <script src="assets/app.js?v=40"></script>
 </body>
 </html>

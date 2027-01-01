@@ -9217,3 +9217,176 @@ body.ms24 h3 {
     padding: 26px 22px;
   }
 }
+
+/* ==========================================================================
+   v40 Multi-Tax Automated Engine Demo Switcher (Hero + Partners + Services)
+   ========================================================================== */
+.ms40-tax-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ms40-tax-tab {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(203, 213, 225, 0.84);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 9px 6px;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ms40-tax-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(147, 197, 253, 0.42);
+}
+
+.ms40-tax-tab.active {
+  background: rgba(147, 197, 253, 0.17);
+  border-color: #93C5FD;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #93C5FD;
+}
+
+/* Partners page light-theme 5-tax switcher bar */
+.ms40-partner-tax-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.ms40-partner-tax-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.ms40-ptax-btn {
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ms40-ptax-btn:hover {
+  border-color: #051C2C;
+  color: #051C2C;
+}
+
+.ms40-ptax-btn.active {
+  background: #051C2C;
+  border-color: #051C2C;
+  color: #FFFFFF;
+}
+
+/* Service Detail Page Embedded Automated Demo Band */
+.ms40-svc-demo-sec {
+  background: #07111C;
+  color: #FFFFFF;
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ms40-svc-demo-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.ms40-svc-demo-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #93C5FD;
+  margin-bottom: 10px;
+}
+
+.ms40-svc-demo-copy h2 {
+  font-size: 1.56rem;
+  line-height: 1.38;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+}
+
+.ms40-svc-demo-copy p {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: rgba(226, 232, 240, 0.84);
+  margin: 0 0 18px;
+}
+
+.ms40-svc-demo-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ms40-svc-demo-list li {
+  font-size: 0.86rem;
+  color: rgba(241, 245, 249, 0.9);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ms40-svc-demo-list strong {
+  color: #93C5FD;
+  margin-right: 8px;
+}
+
+.ms40-svc-demo-tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ms40-svc-demo-link {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #93C5FD;
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .ms40-svc-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ms40-tax-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ms40-tax-tab {
+    font-size: 0.72rem;
+    padding: 8px 4px;
+  }
+}

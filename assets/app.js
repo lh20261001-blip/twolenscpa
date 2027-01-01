@@ -1801,4 +1801,110 @@
       flowWraps.forEach(function (el) { flowIo.observe(el); });
     }
   }
+
+  // 13. v40 전 세목 자동분석 엔진 데모 영상 스위처 (Hero · Partners · Service 상세 공통)
+  const TAX_DEMO_MAP = {
+    property: {
+      label: '보유세(재산·종부)',
+      src: 'assets/video/twolens_automation_engine_demo_16x9.mp4',
+      poster: 'assets/img/poster_automation_demo.jpg',
+      steps: ['1부 자동 판독', '246개 조례 대조', '위험 필지 제외', '2인 교차감리']
+    },
+    acquisition: {
+      label: '취득세·지방세',
+      src: 'assets/video/twolens_demo_acquisition_16x9.mp4',
+      poster: 'assets/img/poster_demo_acquisition.jpg',
+      steps: ['취득신고서 판독', '설비·중과 대조', '추징 위험 제외', '2인 교차감리']
+    },
+    corporate: {
+      label: '법인세·세액공제',
+      src: 'assets/video/twolens_demo_corporate_16x9.mp4',
+      poster: 'assets/img/poster_demo_corporate.jpg',
+      steps: ['별지 3·4·8호 판독', '공제·농특세 대조', '부인 위험 제외', '2인 교차감리']
+    },
+    vat_customs: {
+      label: '부가세·관세',
+      src: 'assets/video/twolens_demo_vat_customs_16x9.mp4',
+      poster: 'assets/img/poster_demo_vat_customs.jpg',
+      steps: ['신고·수입필증 판독', '에누리·FTA 대조', '상계·면세 제외', '2인 교차감리']
+    },
+    transfer_inherit: {
+      label: '원천·양도·상증세',
+      src: 'assets/video/twolens_demo_transfer_inherit_16x9.mp4',
+      poster: 'assets/img/poster_demo_transfer_inherit.jpg',
+      steps: ['원천·주식표 판독', '시가·할증 대조', '기각 쟁점 제외', '2인 교차감리']
+    }
+  };
+
+  document.querySelectorAll('[data-tax-demo-root]').forEach(function (root) {
+    const videoEl = root.querySelector('video[data-tax-demo-video]');
+    const captionEl = root.querySelector('[data-tax-demo-caption]');
+    const prefix = root.getAttribute('data-asset-prefix') || '';
+    const tabs = root.querySelectorAll('[data-tax-demo]');
+    if (!videoEl || !tabs.length) return;
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-tax-demo');
+        const item = TAX_DEMO_MAP[key];
+        if (!item) return;
+
+        tabs.forEach(function (b) {
+          const isMatch = b === btn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        const nextSrc = prefix + item.src;
+        const nextPoster = prefix + item.poster;
+        const sourceEl = videoEl.querySelector('source');
+        videoEl.poster = nextPoster;
+        if (sourceEl) {
+          sourceEl.setAttribute('src', nextSrc);
+        } else {
+          videoEl.setAttribute('src', nextSrc);
+        }
+        videoEl.setAttribute('aria-label', 'TWOLENS ' + item.label + ' 전산자동화 분석 엔진 시연');
+        videoEl.load();
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+
+        if (captionEl && item.steps) {
+          const spans = captionEl.querySelectorAll('span');
+          item.steps.forEach(function (txt, idx) {
+            if (spans[idx]) {
+              spans[idx].innerHTML = '<strong>0' + (idx + 1) + '</strong> ' + txt;
+            }
+          });
+        }
+      });
+    });
+  });
+
+  // Partners 페이지 브리핑 플레이어 세목별 시연 버튼 연동
+  const briefingVideo = document.getElementById('briefingVideo');
+  const partnerTaxBtns = document.querySelectorAll('[data-partner-tax-demo]');
+  if (briefingVideo && partnerTaxBtns.length) {
+    partnerTaxBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-partner-tax-demo');
+        const item = TAX_DEMO_MAP[key];
+        if (!item) return;
+        const box = document.getElementById('briefingFrameWrap');
+        if (box) box.style.display = 'block';
+        briefingVideo.style.maxWidth = '100%';
+        briefingVideo.style.aspectRatio = '16/9';
+        briefingVideo.src = item.src;
+        briefingVideo.poster = item.poster;
+        briefingVideo.dataset.mode = 'demo-' + key;
+        briefingVideo.load();
+        const p = briefingVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+
+        partnerTaxBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+  }
 })();

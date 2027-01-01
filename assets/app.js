@@ -1804,6 +1804,14 @@
 
   // 13. v44 8대 세목별 특화 자동분석 엔진 데모 + 미주일기식 육성 구술 스위처
   const TAX_DEMO_MAP = {
+    summary: {
+      label: '업무 요약',
+      src: 'assets/video/twolens_system_signature_16x9.mp4?v=52',
+      poster: 'assets/img/poster_sys01_signature.jpg?v=52',
+      arch: '공적장부·246개 조례 선행 대조 + 추징 위험 사전 제외 + 회계사·세무사 2인 감리',
+      dur: '2인 대담 포함',
+      steps: ['공적장부 선행조회', '서류 1부·3영업일', '위험 필지 제외', '2인 교차감리·연동']
+    },
     property: {
       label: '보유세(재산·종부)',
       src: 'assets/video/twolens_automation_engine_demo_16x9.mp4?v=50',

@@ -9438,9 +9438,34 @@ body.ms24 h3 {
   }
 }
 
+.ms40-tax-tabs.ms52-nine-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 1180px) {
+  .ms37-hero-actions {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .ms37-btn-primary {
+    padding: 13px 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .ms37-btn-ghost {
+    padding: 13px 15px;
+    font-size: 0.87rem;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 640px) {
-  .ms40-tax-tabs {
+  .ms40-tax-tabs,
+  .ms40-tax-tabs.ms52-nine-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ms40-tax-tabs.ms52-nine-tabs > .ms40-tax-tab:first-child {
+    grid-column: 1 / -1;
   }
   .ms40-tax-tab {
     font-size: 0.76rem;

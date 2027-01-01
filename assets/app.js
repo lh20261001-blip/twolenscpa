@@ -1806,7 +1806,7 @@
   const TAX_DEMO_MAP = {
     property: {
       label: '보유세(재산·종부)',
-      src: 'assets/video/twolens_automation_engine_demo_16x9.mp4?v=47',
+      src: 'assets/video/twolens_automation_engine_demo_16x9.mp4?v=48',
       poster: 'assets/img/poster_automation_demo.jpg?v=47',
       arch: '공간·필지 엔진 · 7·9월 감면 단절 + 246개 지자체 조례 + 위험 필지 격리',
       dur: '육성구술 포함',
@@ -1814,7 +1814,7 @@
     },
     corporate: {
       label: '법인세·세액공제',
-      src: 'assets/video/twolens_demo_corporate_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_corporate_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_corporate.jpg?v=47',
       arch: '유기적 파이프라인 · 서식스캔 → NPS·병역 FTE 변환 → 5개년 실시간 순서교체',
       dur: '심층 육성구술',
@@ -1822,7 +1822,7 @@
     },
     acquisition: {
       label: '취득세·지방세',
-      src: 'assets/video/twolens_demo_acquisition_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_acquisition_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_acquisition.jpg?v=47',
       arch: '3갈래 원가라우터 · 건설중인자산 380억 분해 → 중과·시도조례 → 투자공제 연결',
       dur: '육성구술 포함',
@@ -1830,7 +1830,7 @@
     },
     vat: {
       label: '부가가치세',
-      src: 'assets/video/twolens_demo_vat_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_vat_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_vat.jpg?v=47',
       arch: '전표스캔·면적변환기 · 전표묶음 기공제 소거 → 확정면적 38%→64.5% 실시간 전환',
       dur: '육성구술 포함',
@@ -1838,7 +1838,7 @@
     },
     customs: {
       label: '관세·수입환급',
-      src: 'assets/video/twolens_demo_customs_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_customs_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_customs.jpg?v=47',
       arch: '4단 상계파이프 · 총수입 620억→실납부 145억 특정 → UNI-PASS 양허·FTA 대조',
       dur: '육성구술 포함',
@@ -1846,7 +1846,7 @@
     },
     fuel: {
       label: '유류세·개소세',
-      src: 'assets/video/twolens_demo_fuel_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_fuel_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_fuel.jpg?v=47',
       arch: '탄력단가 추적·증폭기 · 72개월 고시단가 곡선 매칭 → 본세+교육+주행 ×1.41배 증폭',
       dur: '육성구술 포함',
@@ -1854,7 +1854,7 @@
     },
     income: {
       label: '소득세·원천세',
-      src: 'assets/video/twolens_demo_income_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_income_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_income.jpg?v=47',
       arch: '투트랙 분기엔진 · 개인 최저한세(35·45%) 비과세 재편 + 국외 20→5~15% 조약매칭',
       dur: '육성구술 포함',
@@ -1862,7 +1862,7 @@
     },
     transfer: {
       label: '양도·상속증여',
-      src: 'assets/video/twolens_demo_transfer_16x9.mp4?v=47',
+      src: 'assets/video/twolens_demo_transfer_16x9.mp4?v=48',
       poster: 'assets/img/poster_demo_transfer.jpg?v=47',
       arch: '시가 3분기 라우터 · 부동산비율별 3:2/2:3 자동 분기 + 중소 20% 할증취소 + 후발시계',
       dur: '육성구술 포함',

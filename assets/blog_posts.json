@@ -1,9 +1,20 @@
 {
-  "updated_at": "2027-01-01 07:04",
+  "updated_at": "2027-01-01 11:29",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
+    {
+      "log_no": "224539156630",
+      "cat": "property",
+      "badge": "대법원 · 심판원 판례분석",
+      "updated": "2027.01.01",
+      "title": "착공·공사중단 토지와 철거예정주택·부설주차장, 2026년 재산세 별도합산과 비과세 경계선은?",
+      "summary": "법인이 신축 부지를 착공하거나 공사가 중단된 기간, 공장·사업장 부속토지나 부설주차장을 운영하는 기간, 혹은 정비구역 철거예정주택을 보유한 과세기준일(6월 1일)에는 지자체가 해당 토지를...",
+      "url": "https://blog.naver.com/twolenscpa/224539156630",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224538940279",
       "cat": "property",
@@ -256,17 +267,6 @@
       "url": "https://blog.naver.com/twolenscpa/224536208108",
       "image": "assets/img/v8/v8_04_law_art38.png",
       "author": "허세환 · 이다니엘"
-    },
-    {
-      "log_no": "224536200021",
-      "cat": "property",
-      "badge": "제조업 · 지방세 점검",
-      "updated": "2026.12.30",
-      "title": "공장 사무동 용도지수와 신축 송전설비, 법인세 환급을 끝낸 회사도 지방세는 따로 봐야 합니다",
-      "summary": "\"법인세 경정청구는 작년에 다 끝냈습니다. 지방세도 볼 게 있나요?\" 법인세는 세무 대리인이 신고서를 다시 보지만, 재산세와 취득세는 관청 고지서나 회계 장부 총액을 그대로 받아들이는...",
-      "url": "https://blog.naver.com/twolenscpa/224536200021",
-      "image": "assets/img/v8/v8_01_factory_excel.png",
-      "author": "허세환 회계사·세무사"
     }
   ]
 }

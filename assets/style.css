@@ -9219,30 +9219,59 @@ body.ms24 h3 {
 }
 
 /* ==========================================================================
-   v40 Multi-Tax Automated Engine Demo Switcher (Hero + Partners + Services)
+   v41 8-Tax Bespoke Automated Engine Console (Hero 4x2 + Partners + Services)
    ========================================================================== */
 .ms40-tax-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ms40-tax-tab {
   appearance: none;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.13);
-  color: rgba(203, 213, 225, 0.84);
+  color: rgba(203, 213, 225, 0.86);
   font-family: inherit;
-  font-size: 0.77rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  padding: 9px 6px;
+  padding: 9px 8px;
   text-align: center;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ms41-engine-arch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  margin-bottom: 8px;
+  background: rgba(15, 29, 46, 0.78);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  font-size: 0.76rem;
+  color: #CBD5E1;
+}
+
+.ms41-engine-arch-bar strong {
+  color: #93C5FD;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ms41-engine-arch-dur {
+  font-family: monospace;
+  font-size: 0.73rem;
+  color: #6EE7B7;
+  background: rgba(52, 211, 153, 0.13);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 2px 7px;
+  white-space: nowrap;
 }
 
 .ms40-tax-tab:hover {
@@ -9361,9 +9390,10 @@ body.ms24 h3 {
 }
 
 .ms40-svc-demo-tabs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .ms40-svc-demo-link {
@@ -9383,10 +9413,15 @@ body.ms24 h3 {
 
 @media (max-width: 640px) {
   .ms40-tax-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ms40-tax-tab {
-    font-size: 0.72rem;
-    padding: 8px 4px;
+    font-size: 0.76rem;
+    padding: 8px 6px;
+  }
+  .ms41-engine-arch-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }

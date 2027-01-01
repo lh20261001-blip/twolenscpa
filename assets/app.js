@@ -1802,43 +1802,79 @@
     }
   }
 
-  // 13. v40 전 세목 자동분석 엔진 데모 영상 스위처 (Hero · Partners · Service 상세 공통)
+  // 13. v41 8대 세목별 특화 자동분석 엔진 데모 스위처 (각 세목 고유 엔진 아키텍처 반영)
   const TAX_DEMO_MAP = {
     property: {
       label: '보유세(재산·종부)',
       src: 'assets/video/twolens_automation_engine_demo_16x9.mp4',
       poster: 'assets/img/poster_automation_demo.jpg',
-      steps: ['1부 자동 판독', '246개 조례 대조', '위험 필지 제외', '2인 교차감리']
-    },
-    acquisition: {
-      label: '취득세·지방세',
-      src: 'assets/video/twolens_demo_acquisition_16x9.mp4',
-      poster: 'assets/img/poster_demo_acquisition.jpg',
-      steps: ['취득신고서 판독', '설비·중과 대조', '추징 위험 제외', '2인 교차감리']
+      arch: '공간·필지 엔진 · 7·9월 감면 단절 + 246개 지자체 조례 + 위험 필지 격리',
+      dur: '27s LIVE',
+      steps: ['과세내역서 판독', '246개 조례 대조', '위험 필지 제외', '종부세 연동·감리']
     },
     corporate: {
       label: '법인세·세액공제',
       src: 'assets/video/twolens_demo_corporate_16x9.mp4',
       poster: 'assets/img/poster_demo_corporate.jpg',
-      steps: ['별지 3·4·8호 판독', '공제·농특세 대조', '부인 위험 제외', '2인 교차감리']
+      arch: '심층 매트릭스 엔진 · 별도주석 5행 + NPS→FTE 5단 브리지 + 5개년 비과세 순서 재편',
+      dur: '37s DEEP',
+      steps: ['5행주석·15종서식', 'NPS→FTE·병역청년', '5개년 순서매트릭스', '마법사검산·2인감리']
     },
-    vat_customs: {
-      label: '부가세·관세',
-      src: 'assets/video/twolens_demo_vat_customs_16x9.mp4',
-      poster: 'assets/img/poster_demo_vat_customs.jpg',
-      steps: ['신고·수입필증 판독', '에누리·FTA 대조', '상계·면세 제외', '2인 교차감리']
+    acquisition: {
+      label: '취득세·지방세',
+      src: 'assets/video/twolens_demo_acquisition_16x9.mp4',
+      poster: 'assets/img/poster_demo_acquisition.jpg',
+      arch: '원가분해 엔진 · 건설중인자산(CIP) 3갈래 설비 분리 + 대도시 중과(9.4%) + 유예기간 방어',
+      dur: '27s LIVE',
+      steps: ['CIP 원가 3분해', '중과·17시도조례', '시효·추징유예방어', '법인세연동·감리']
     },
-    transfer_inherit: {
-      label: '원천·양도·상증세',
-      src: 'assets/video/twolens_demo_transfer_inherit_16x9.mp4',
-      poster: 'assets/img/poster_demo_transfer_inherit.jpg',
-      steps: ['원천·주식표 판독', '시가·할증 대조', '기각 쟁점 제외', '2인 교차감리']
+    vat: {
+      label: '부가가치세',
+      src: 'assets/video/twolens_demo_vat_16x9.mp4',
+      poster: 'assets/img/poster_demo_vat.jpg',
+      arch: '전표클러스터 엔진 · 더존·SAP (일자,전표번호) 기공제 소거 + 공통매입 확정면적 재계산',
+      dur: '27s LIVE',
+      steps: ['전표클러스터 소거', '에누리·확정면적', '보유세 면세모순차단', '10개기수·원가감리']
+    },
+    customs: {
+      label: '관세·수입환급',
+      src: 'assets/video/twolens_demo_customs_16x9.mp4',
+      poster: 'assets/img/poster_demo_customs.jpg',
+      arch: '상계퍼널·UNI-PASS 엔진 · 수출환급 차감 퍼널 + ITA 0% 품목재분류 + 5년/1년 이중시효',
+      dur: '27s LIVE',
+      steps: ['수출상계 차감퍼널', 'HS양허·소요량·FTA', '1년시효·TP착시차단', '세관청구·원가감리']
+    },
+    fuel: {
+      label: '유류세·개소세',
+      src: 'assets/video/twolens_demo_fuel_16x9.mp4',
+      poster: 'assets/img/poster_demo_fuel.jpg',
+      arch: '시계열 탄력단가 엔진 · 2021~2026 월별 탄력세율 매핑 + 교육세(+15%)·주행세(+26%) 1.41배 연쇄',
+      dur: '27s LIVE',
+      steps: ['월별 탄력세율곡선', '시운전·나프타면세', '1.41배 3세목연쇄', '세무서·구청감리']
+    },
+    income: {
+      label: '소득세·원천세',
+      src: 'assets/video/twolens_demo_income_16x9.mp4',
+      poster: 'assets/img/poster_demo_income.jpg',
+      arch: '투트랙 엔진 · 병의원·개인 최저한세(35·45%) 순서재편 + 국외 로열티 조세조약 제한세율',
+      dur: '27s LIVE',
+      steps: ['종소·국외원천스캔', '최저한세·조세조약', '복지포인트영구차단', '지방소득10%·감리']
+    },
+    transfer: {
+      label: '양도·상속증여',
+      src: 'assets/video/twolens_demo_transfer_16x9.mp4',
+      poster: 'assets/img/poster_demo_transfer.jpg',
+      arch: '비상장 시가엔진 · 부동산비율별 가중평균(3:2/2:3) + 중소 20% 할증취소 + 2M/6M 후발시계',
+      dur: '27s LIVE',
+      steps: ['비상장 3분기가중', '20%할증·양도경정', '2·6개월 후발시계', '세후순현금·감리']
     }
   };
 
   document.querySelectorAll('[data-tax-demo-root]').forEach(function (root) {
     const videoEl = root.querySelector('video[data-tax-demo-video]');
     const captionEl = root.querySelector('[data-tax-demo-caption]');
+    const archTextEl = root.querySelector('[data-tax-demo-arch]');
+    const archDurEl = root.querySelector('[data-tax-demo-dur]');
     const prefix = root.getAttribute('data-asset-prefix') || '';
     const tabs = root.querySelectorAll('[data-tax-demo]');
     if (!videoEl || !tabs.length) return;
@@ -1864,12 +1900,15 @@
         } else {
           videoEl.setAttribute('src', nextSrc);
         }
-        videoEl.setAttribute('aria-label', 'TWOLENS ' + item.label + ' 전산자동화 분석 엔진 시연');
+        videoEl.setAttribute('aria-label', 'TWOLENS ' + item.label + ' 특화 자동분석 엔진 시연');
         videoEl.load();
         const playPromise = videoEl.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(function () {});
         }
+
+        if (archTextEl && item.arch) archTextEl.textContent = item.arch;
+        if (archDurEl && item.dur) archDurEl.textContent = item.dur;
 
         if (captionEl && item.steps) {
           const spans = captionEl.querySelectorAll('span');

@@ -8966,3 +8966,254 @@ body.ms24 h3 {
     padding: 8px 6px;
   }
 }
+
+/* v39: 5-Tab Self-Diagnostic, Webinar & VOD, B2B2B Collab Grid */
+.ms-sim-top-tabs.ms39-sim-tabs-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.ms-sim-top-tabs.ms39-sim-tabs-5 .ms-sim-top-tab {
+  padding: 16px 14px;
+}
+.ms-sim-top-tabs.ms39-sim-tabs-5 .ms-sim-top-tab strong {
+  font-size: 0.88rem;
+}
+.ms-sim-top-tabs.ms39-sim-tabs-5 .ms-sim-top-tab span {
+  font-size: 0.75rem;
+}
+.sim-pill.sim-check-pill::before {
+  content: "☐ ";
+  font-weight: 700;
+}
+.sim-pill.sim-check-pill.active::before {
+  content: "☑ ";
+}
+
+.ms39-webinar-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 32px;
+  background: #051C2C;
+  color: #FFFFFF;
+  padding: 36px 38px;
+  border: 1px solid #051C2C;
+}
+.ms39-wb-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #CBD5E1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+.ms39-webinar-copy h2 {
+  font-size: 1.48rem;
+  line-height: 1.38;
+  color: #FFFFFF;
+  margin: 0 0 14px;
+}
+.ms39-webinar-copy p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 18px;
+}
+.ms39-wb-agenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.ms39-wb-agenda li {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ms39-wb-agenda strong {
+  color: #93C5FD;
+  margin-right: 6px;
+}
+.ms39-webinar-form-box {
+  background: #FFFFFF;
+  color: #111111;
+  padding: 26px 24px;
+}
+.ms39-webinar-form-box h3 {
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+  color: #051C2C;
+}
+.ms39-webinar-form-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ms39-webinar-form-box input,
+.ms39-webinar-form-box select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  font-size: 0.86rem;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #111111;
+}
+.ms39-webinar-form-box button[type="submit"] {
+  background: #051C2C;
+  color: #FFFFFF;
+  border: 0;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.ms39-webinar-form-box button[type="submit"]:hover {
+  background: #0F2E46;
+}
+
+.ms39-vod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.ms39-vod-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ms39-vod-thumb {
+  position: relative;
+  border-bottom: 1px solid #E5E7EB;
+  background: #F8FAFC;
+  overflow: hidden;
+}
+.ms39-vod-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ms39-vod-dur {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(5, 28, 44, 0.9);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.ms39-vod-card h4 {
+  font-size: 1rem;
+  line-height: 1.45;
+  margin: 18px 18px 8px;
+  color: #111111;
+}
+.ms39-vod-card p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0 18px 16px;
+}
+.ms39-vod-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #F1F5F9;
+}
+.ms39-vod-foot a {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #051C2C;
+  text-decoration: underline;
+}
+
+/* collab.html B2B2B Partner Page */
+.ms39-principle-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+.ms39-principle-card {
+  background: #FFFFFF;
+  border-top: 2px solid #051C2C;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 22px 20px;
+}
+.ms39-principle-no {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #64748B;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.ms39-principle-card h3 {
+  font-size: 1.06rem;
+  margin: 0 0 8px;
+  color: #051C2C;
+}
+.ms39-principle-card p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #444444;
+  margin: 0;
+}
+.ms39-collab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+}
+.ms39-collab-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 28px 26px;
+}
+.ms39-collab-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #051C2C;
+  border-bottom: 1.5px solid #051C2C;
+  padding-bottom: 3px;
+  margin-bottom: 12px;
+}
+.ms39-collab-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+  color: #111111;
+}
+.ms39-collab-card p {
+  font-size: 0.89rem;
+  line-height: 1.68;
+  color: #444444;
+  margin: 0 0 14px;
+}
+.ms39-collab-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.68;
+  color: #333333;
+}
+
+@media (max-width: 980px) {
+  .ms-sim-top-tabs.ms39-sim-tabs-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ms39-webinar-hero,
+  .ms39-vod-grid,
+  .ms39-principle-row,
+  .ms39-collab-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms39-webinar-hero {
+    padding: 26px 22px;
+  }
+}

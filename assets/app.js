@@ -503,6 +503,150 @@
     renderExitSim();
   }
 
+  // 5-C. v39 2027 정보보호공시 30초 판정기
+  const kisaSimRoot = document.getElementById('kisaSimPanel');
+  if (kisaSimRoot) {
+    const kisaState = { org: 'listed', method: 'contract', flags: { cctv: true, prepaid: true, outsourcing: false } };
+    const kisaOrgMap = {
+      listed: { label: '코스피·코스닥 상장법인 · 의무공시 대상', extra: '소기업 한시 유예(2029년) 외 전체 상장법인 2027.6.30 최초 공시 의무' },
+      hospital: { label: '상급종합병원 · 의무공시 대상', extra: 'EMR·OCS 내 일반 전산과 보안 기능 안분 기준 내부 결재 문서 필수' },
+      univ: { label: '주요 사립대학 · 의무공시 대상', extra: '학사행정시스템 안분 및 산학협력단·부속기관 범위 분리 점검 필요' },
+      other: { label: '외감법인 · 자율공시·조달 가점 검토', extra: '대기업 납품·금융권 제휴 및 내부회계(ITGC) 연계 시 공시 신뢰성 확보' }
+    };
+
+    function renderKisaSim() {
+      const cfg = kisaOrgMap[kisaState.org] || kisaOrgMap.listed;
+      const flagCnt = Object.keys(kisaState.flags).filter(function (k) { return kisaState.flags[k]; }).length;
+      const isContract = kisaState.method === 'contract';
+      const score = (isContract ? 2 : 0) + flagCnt;
+
+      let heroTxt = '원장 정합성 양호 (최종 교차검증 권장)';
+      let w1 = '38%', t1 = '결산 시산표 기준 집계 중 · 23개 세부 항목 최종 대조 권장';
+      if (score >= 3) {
+        heroTxt = '보완 위험 높음 (수정공시 주의)';
+        w1 = '88%'; t1 = '계약서 합산·비보안 혼입으로 시산표·발생주의 괴리 위험 높음';
+      } else if (score >= 1) {
+        heroTxt = '보완 위험 주의 (사전 정정 필요)';
+        w1 = '64%'; t1 = '일부 선급비용·외주 공수 증빙 보완 시 사후검증 통과 가능';
+      }
+      const w2 = kisaState.flags.outsourcing || isContract ? '78%' : '42%';
+      const t2 = kisaState.flags.outsourcing ? '비상주 외주 월 160시간 실투입 확인서 확보 필수' : '급여원장 월할·겸직 인력 안분 기준 대조 권장';
+
+      const heroEl = document.getElementById('simKisaHeroVal');
+      const badgeEl = document.getElementById('simKisaBadge');
+      const b1 = document.getElementById('simKisaBar1');
+      const tx1 = document.getElementById('simKisaTxt1');
+      const b2 = document.getElementById('simKisaBar2');
+      const tx2 = document.getElementById('simKisaTxt2');
+      const noteEl = document.getElementById('simKisaNote');
+      const ctaEl = document.getElementById('simKisaCta');
+
+      if (heroEl) heroEl.textContent = heroTxt;
+      if (badgeEl) badgeEl.textContent = cfg.label;
+      if (b1) b1.style.width = w1;
+      if (tx1) tx1.textContent = t1;
+      if (b2) b2.style.width = w2;
+      if (tx2) tx2.textContent = t2;
+      if (noteEl) noteEl.innerHTML = '<strong>판정 근거:</strong> ' + cfg.extra + ' KISA 사후검증 보완 요구의 90% 이상이 회계 시산표(부가세 제외·감가상각·선급비용)와 급여·외주 공수 불일치에서 발생합니다.';
+      if (ctaEl) {
+        const memo = '[2027 정보보호공시 판정기] ' + cfg.label + ' / 집계방식: ' + (isContract ? '계약서 합산' : '시산표 대조') + ' / 위험체크 ' + flagCnt + '건 (' + heroTxt + ')';
+        ctaEl.setAttribute('href', 'diagnose.html?src=sim&ep=kisa-2027&type=enterprise&area=' + encodeURIComponent('IT전산감사 및 2027 정보보호공시(KISA) 대응') + '&memo=' + encodeURIComponent(memo));
+      }
+    }
+
+    kisaSimRoot.querySelectorAll('[data-kisa-org]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        kisaState.org = btn.getAttribute('data-kisa-org');
+        kisaSimRoot.querySelectorAll('[data-kisa-org]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderKisaSim();
+      });
+    });
+    kisaSimRoot.querySelectorAll('[data-kisa-method]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        kisaState.method = btn.getAttribute('data-kisa-method');
+        kisaSimRoot.querySelectorAll('[data-kisa-method]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderKisaSim();
+      });
+    });
+    kisaSimRoot.querySelectorAll('[data-kisa-flag]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const k = btn.getAttribute('data-kisa-flag');
+        kisaState.flags[k] = !kisaState.flags[k];
+        btn.classList.toggle('active', kisaState.flags[k]);
+        renderKisaSim();
+      });
+    });
+    renderKisaSim();
+  }
+
+  // 5-D. v39 2027 K-IFRS 18 · XBRL 체크기
+  const ifrsSimRoot = document.getElementById('ifrsSimPanel');
+  if (ifrsSimRoot) {
+    const ifrsState = { tier: 'kospi', flags: { fx: true, impair: true, equity: false, mpm: false } };
+    const tierMap = {
+      kospi: { label: '유가증권 상장법인 · 2026 비교표시·XBRL 필수', xbrl: '2026 하반기 ERP 계정 분리 및 XBRL 5범주 택소노미 사전 매핑 필수' },
+      kosdaq: { label: '코스닥 상장법인 · 단계적 XBRL 주석 확대', xbrl: '전기 감사보고서 기준 주석 차원·부호 사전 태깅으로 3월 반려 예방' },
+      private: { label: '대형 비상장 · IPO 준비 법인', xbrl: 'K-IFRS 전환(PA)과 K-IFRS 18 손익 표시를 한 번에 설계해 재작업 방지' }
+    };
+
+    function renderIfrsSim() {
+      const cfg = tierMap[ifrsState.tier] || tierMap.kospi;
+      const cnt = Object.keys(ifrsState.flags).filter(function (k) { return ifrsState.flags[k]; }).length;
+      let heroTxt = '영업이익 변동 제한적 (계정 확인 권장)';
+      let w1 = '42%';
+      if (cnt >= 3) {
+        heroTxt = '영업이익·약정 영향 큼 (즉시 ERP 매핑 필요)';
+        w1 = '90%';
+      } else if (cnt >= 2) {
+        heroTxt = '영업이익 변동 폭 큼 (ERP 사전 매핑 필요)';
+        w1 = '76%';
+      } else if (cnt === 1) {
+        heroTxt = '일부 항목 재분류 (비교연도 매핑 필요)';
+        w1 = '58%';
+      }
+      const w3 = ifrsState.flags.mpm ? '86%' : '48%';
+      const t3 = ifrsState.flags.mpm ? '대주단 차입약정(Covenant) 영업이익 정의 조정·MPM 감사 공시 필수' : 'IR 지표와 손익계산서 중간합계 일치 여부 사전 확인 권장';
+
+      const heroEl = document.getElementById('simIfrsHeroVal');
+      const badgeEl = document.getElementById('simIfrsBadge');
+      const b1 = document.getElementById('simIfrsBar1');
+      const tx2 = document.getElementById('simIfrsTxt2');
+      const b3 = document.getElementById('simIfrsBar3');
+      const tx3 = document.getElementById('simIfrsTxt3');
+      const noteEl = document.getElementById('simIfrsNote');
+      const ctaEl = document.getElementById('simIfrsCta');
+
+      if (heroEl) heroEl.textContent = heroTxt;
+      if (badgeEl) badgeEl.textContent = cfg.label;
+      if (b1) b1.style.width = w1;
+      if (tx2) tx2.textContent = cfg.xbrl;
+      if (b3) b3.style.width = w3;
+      if (tx3) tx3.textContent = t3;
+      if (noteEl) noteEl.innerHTML = '<strong>점검 포인트:</strong> ' + cfg.xbrl + '. 외화 매출채권(영업)·외화 차입금(재무)·지분법이익(투자)의 원천 거래 코드를 2026년 비교 표시 연도부터 분리해 두어야 합니다.';
+      if (ctaEl) {
+        const memo = '[2027 K-IFRS 18·XBRL 체크기] ' + cfg.label + ' / 영향 항목 ' + cnt + '건 (' + heroTxt + ')';
+        ctaEl.setAttribute('href', 'diagnose.html?src=sim&ep=ifrs18-2027&type=enterprise&area=' + encodeURIComponent('K-IFRS 18, XBRL, 회계감사(PA)') + '&memo=' + encodeURIComponent(memo));
+      }
+    }
+
+    ifrsSimRoot.querySelectorAll('[data-ifrs-tier]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ifrsState.tier = btn.getAttribute('data-ifrs-tier');
+        ifrsSimRoot.querySelectorAll('[data-ifrs-tier]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderIfrsSim();
+      });
+    });
+    ifrsSimRoot.querySelectorAll('[data-ifrs-flag]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const k = btn.getAttribute('data-ifrs-flag');
+        ifrsState.flags[k] = !ifrsState.flags[k];
+        btn.classList.toggle('active', ifrsState.flags[k]);
+        renderIfrsSim();
+      });
+    });
+    renderIfrsSim();
+  }
+
   // 6. 네이버 블로그 V8.1 최신 최종본 자동 연동 (메인 3편 + 실무 칼럼 페이지 전체 동적 바인딩)
   function renderV8BlogCard(p, withFilterAttr) {
     const attr = withFilterAttr ? ' data-insight-cat="' + (p.cat || 'all') + '"' : '';
@@ -1450,7 +1594,7 @@
   window.addEventListener('hashchange', highlightDeepLinkedCase);
   highlightDeepLinkedCase();
 
-  // 15. v26 insights.html 5영역 통합 검색 (칼럼 · 업무사례 · Q&A · 인사이드 · 레터)
+  // 15. v39 insights.html 6영역 통합 검색 (칼럼 · 업무사례 · Q&A · 인사이드 · 레터 · 웨비나/VOD)
   const unifiedBar = document.getElementById('unifiedSearchBar');
   const unifiedLabel = document.getElementById('unifiedSearchLabel');
   if (insightSearch && unifiedBar) {
@@ -1461,9 +1605,10 @@
         cases: document.querySelectorAll('#casesFlatList .ms25-flat-row'),
         qna: document.querySelectorAll('#qnaFlatList .ms25-flat-row'),
         inside: document.querySelectorAll('#insideGrid [data-row-cat]'),
-        newsletter: document.querySelectorAll('#newsletterArchiveGrid [data-letter-item]')
+        newsletter: document.querySelectorAll('#newsletterArchiveGrid [data-letter-item]'),
+        webinar: document.querySelectorAll('[data-view-pane="webinar"] [data-webinar-item]')
       };
-      const counts = { columns: 0, cases: 0, qna: 0, inside: 0, newsletter: 0 };
+      const counts = { columns: 0, cases: 0, qna: 0, inside: 0, newsletter: 0, webinar: 0 };
 
       Object.keys(panes).forEach(function (key) {
         panes[key].forEach(function (el) {
@@ -1479,10 +1624,10 @@
         unifiedBar.classList.remove('visible');
         return;
       }
-      const totalHits = counts.columns + counts.cases + counts.qna + counts.inside + counts.newsletter;
+      const totalHits = counts.columns + counts.cases + counts.qna + counts.inside + counts.newsletter + counts.webinar;
       unifiedBar.classList.add('visible');
       if (unifiedLabel) unifiedLabel.textContent = '"' + insightSearch.value.trim() + '" 통합 검색 결과 총 ' + totalHits + '건';
-      const idMap = { columns: 'usCntColumns', cases: 'usCntCases', qna: 'usCntQna', inside: 'usCntInside', newsletter: 'usCntNewsletter' };
+      const idMap = { columns: 'usCntColumns', cases: 'usCntCases', qna: 'usCntQna', inside: 'usCntInside', newsletter: 'usCntNewsletter', webinar: 'usCntWebinar' };
       Object.keys(idMap).forEach(function (k) {
         const span = document.getElementById(idMap[k]);
         if (span) span.textContent = String(counts[k]);
@@ -1522,6 +1667,45 @@
       })
       .catch(function () {});
   }
+
+  // 18. v39 초청제 웨비나 사전등록 및 48시간 후속 자료집 안내 폼
+  document.querySelectorAll('[data-webinar-reg-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const nameVal = fd.get('name') || '';
+      const orgVal = fd.get('org') || '';
+      const priorityVal = fd.get('priority') || '2027 3대 개편 웨비나';
+      const payload = {
+        _subject: '[TWOLENS 웨비나 사전등록] ' + orgVal + ' / ' + priorityVal,
+        _template: 'table',
+        lead_kind: '웨비나 사전등록',
+        성함직책: nameVal,
+        소속기관: orgVal,
+        회신이메일: fd.get('email') || '',
+        관심세그먼트: priorityVal,
+        알게된경로: 'TWOLENS 웨비나·VOD'
+      };
+      const webhook = form.getAttribute('data-webhook');
+      const endpoint = (webhook && (webhook.indexOf('https://') === 0 || webhook.indexOf('/api/') === 0)) ? webhook : AJAX_SUBMIT_ENDPOINT;
+      const msgEl = form.querySelector('[data-webinar-msg]');
+      const btnEl = form.querySelector('button[type="submit"]');
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '등록 처리 중...'; }
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .catch(function () {})
+        .finally(function () {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = '사전등록 완료'; }
+          if (msgEl) {
+            msgEl.innerHTML = orgVal + ' (' + nameVal + ') 사전등록이 접수되었습니다. 행사 전 Zoom 접속 링크와 종료 후 48시간 내 요약 PDF·30분 비공개 오피스아워 안내를 보내드립니다. <a href="https://www.notion.so/faa027614d0b44a082e1b3020df59153" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700; color:#051C2C;">2027 1p 체크리스트 먼저 열기 ↗</a>';
+            msgEl.style.display = 'block';
+          }
+        });
+    });
+  });
 
   // 17. v26 서비스 상세 및 블로그 하단 인라인 상담 폼 (#consultation) 처리
   document.querySelectorAll('[data-inline-consult-form]').forEach(function (form) {

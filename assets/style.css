@@ -10161,3 +10161,299 @@ body.ms24 h3 {
     font-size: 0.98rem;
   }
 }
+
+/* ==========================================================================
+   v54 Deep Real-Ledger Track Record Upgrade (Web & Mobile)
+   - Domain filter bar + live case counter
+   - Representative-level outcome callout box + Before/After bar on ALL 19 cases
+   - 4-cell structured verification ledger grid (검증 원장 / 핵심 정정 / 추징 방어 / 확정·장래 효과)
+   ========================================================================== */
+.ms54-tr-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 0 0 20px;
+  margin-bottom: 4px;
+}
+
+.ms54-tr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ms54-filter-btn {
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid #D5DCE4;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 15px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ms54-filter-btn:hover {
+  border-color: #051C2C;
+  color: #051C2C;
+  background: #F8FAFC;
+}
+
+.ms54-filter-btn.active {
+  background: #051C2C;
+  border-color: #051C2C;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.ms54-case-count {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #051C2C;
+  white-space: nowrap;
+}
+
+.ms54-feat-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #BFDBFE;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.45);
+  padding-bottom: 2px;
+}
+
+.ms54-feat-jump:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+
+.ms24-review-row.ms54-case-card {
+  grid-template-columns: 332px 1fr;
+  gap: 36px;
+  padding: 40px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ms24-review-row.ms26-case-highlight {
+  background: #F8FAFC;
+  padding-left: 18px;
+  padding-right: 18px;
+  margin-left: -18px;
+  margin-right: -18px;
+  box-shadow: inset 0 3px 0 #051C2C;
+}
+
+.ms54-case-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ms54-outcome-box {
+  background: #F0F5FA;
+  border: 1px solid #C6D6E8;
+  border-left: 4px solid #051C2C;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms54-outcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ms54-outcome-num {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms54-outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #0B3B66;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.ms54-outcome-badge.shield {
+  background: #051C2C;
+}
+
+.ms54-outcome-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.ms54-mini-bars {
+  background: #FAFAFA;
+  border: 1px solid #E5EAF0;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ms54-mini-bar-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 64px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.ms54-mini-lbl {
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.ms54-mini-track {
+  height: 10px;
+  background: #E9EEF5;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ms54-mini-fill {
+  display: block;
+  height: 100%;
+  background: #CBD5E1;
+}
+
+.ms54-mini-fill.after {
+  background: #051C2C;
+}
+
+.ms54-mini-val {
+  text-align: right;
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ms54-mini-val.hi {
+  background: #051C2C;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-weight: 800;
+}
+
+.ms54-doc-meta {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #526071;
+  line-height: 1.5;
+  padding-left: 2px;
+}
+
+.ms54-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0 14px;
+  border-top: 1.5px solid #051C2C;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 14px 0;
+}
+
+.ms54-ledger-cell {
+  background: #F8FAFC;
+  border: 1px solid #E5EAF0;
+  padding: 12px 14px;
+}
+
+.ms54-ledger-cell.shield-cell {
+  background: #F3F6FA;
+  border-left: 3px solid #051C2C;
+}
+
+.ms54-ledger-lbl {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: -0.01em;
+  margin-bottom: 5px;
+}
+
+.ms54-ledger-txt {
+  margin: 0;
+  font-size: 0.84rem !important;
+  color: #26303D !important;
+  line-height: 1.6 !important;
+  word-break: keep-all;
+}
+
+.ms54-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ms54-basis-note {
+  margin-top: 26px;
+  padding: 16px 18px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 0.8rem;
+  color: #526071;
+  line-height: 1.65;
+}
+
+@media (max-width: 920px) {
+  .ms24-review-row.ms54-case-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 30px 0;
+  }
+  .ms24-review-row.ms26-case-highlight {
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+  .ms54-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+  .ms54-tr-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .ms54-tr-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .ms54-tr-filters::-webkit-scrollbar {
+    display: none;
+  }
+}

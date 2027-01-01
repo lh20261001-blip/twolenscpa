@@ -834,10 +834,10 @@
     });
 
     renderPage(1);
-    return { renderPage: renderPage };
+    return { renderPage: renderPage, perPage: perPage };
   }
 
-  const casePager = setupPagination('trIndustryTrack', 'trPagination', 6);
+  const casePager = setupPagination('trIndustryTrack', 'trPagination', 8);
   const insightPager = setupPagination('insightsCardTrack', 'insightsPagination', 6);
 
   // 6-D. 상담신청 페이지 5열 가로 칩 선택기 ([data-contact-chip])
@@ -1572,20 +1572,30 @@
     }
   }
 
-  // 14. v26 track-record.html #case-01~10 딥링크 자동 페이지네이션 이동 및 하이라이트
+  // 14. v26/v54 track-record.html #case-01~19 딥링크 자동 필터 해제 · 페이지네이션 이동 및 하이라이트
   function highlightDeepLinkedCase() {
     const h = (window.location.hash || '').replace(/^#/, '');
     if (!h || h.indexOf('case-') !== 0) return;
     const targetRow = document.getElementById(h);
     const track = document.getElementById('trIndustryTrack');
     if (!targetRow || !track) return;
-    const rows = Array.from(track.children);
-    const idx = rows.indexOf(targetRow);
+    const allRows = Array.from(track.children);
+    allRows.forEach(function (r) { r.setAttribute('data-filtered-out', '0'); });
+    const fBtns = document.querySelectorAll('[data-filter-btn]');
+    if (fBtns.length) {
+      fBtns.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-filter-btn') === 'all');
+      });
+    }
+    const cLbl = document.getElementById('caseCountLabel');
+    if (cLbl) cLbl.textContent = '조회된 수행 사례: ' + allRows.length + '건';
+    const idx = allRows.indexOf(targetRow);
     if (idx !== -1 && casePager) {
-      const targetPage = Math.floor(idx / 6) + 1;
+      const pp = casePager.perPage || 8;
+      const targetPage = Math.floor(idx / pp) + 1;
       casePager.renderPage(targetPage);
     }
-    rows.forEach(function (r) { r.classList.remove('ms26-case-highlight'); });
+    allRows.forEach(function (r) { r.classList.remove('ms26-case-highlight'); });
     targetRow.classList.add('ms26-case-highlight');
     setTimeout(function () {
       targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });

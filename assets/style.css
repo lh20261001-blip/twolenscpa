@@ -9425,3 +9425,25 @@ body.ms24 h3 {
     gap: 4px;
   }
 }
+
+/* v44: Responsive Intro Split on partners.html (#intro) */
+.ms44-intro-split {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 44px;
+  margin-bottom: 48px;
+  align-items: start;
+}
+
+.ms44-intro-split h2,
+.ms44-intro-split p {
+  word-break: keep-all;
+}
+
+@media (max-width: 768px) {
+  .ms44-intro-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+}

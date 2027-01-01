@@ -1,9 +1,20 @@
 {
-  "updated_at": "2027-01-01 14:23",
+  "updated_at": "2027-01-01 18:52",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
+    {
+      "log_no": "224539405839",
+      "cat": "all",
+      "badge": "공지 · 사전진단",
+      "updated": "2027.01.01",
+      "title": "TWOLENS 자체 분석 시스템 시연 영상과 홈페이지·유튜브 공식 채널 안내",
+      "summary": "TWOLENS CPA & CTA는 세목별 자체 전산 분석 시스템을 통해 건축물·토지 공적장부, 전국 246개 지자체 조례, 전자공시 원장을 먼저 대조한 뒤 고객사 요청자료를 과세내역서 등...",
+      "url": "https://blog.naver.com/twolenscpa/224539405839",
+      "image": "assets/img/v8/v8_16_notice_excel.png",
+      "author": "TWOLENS CPA&CTA"
+    },
     {
       "log_no": "224539156630",
       "cat": "property",
@@ -142,7 +153,7 @@
       "badge": "판례 · 실무 Q＆A",
       "updated": "2027.01.01",
       "title": "특수관계법인 대여금과 비상장주식·사용료 거래, 2026년 대법원·심판원이 인정이자·부당행위 과세를 취소한 기준은?",
-      "summary": "법인 세무조사나 결산 검토에서 가장 빈번하게 쟁점이 되는 항목은 특수관계법인 간 자금대여(업무무관가지급금·인정이자)와 비상장주식·상표권 거래에 대한 부당행위계산부인입니다. 계열사 지원이나...",
+      "summary": "법인 세무조사나 결산 검토에서 가장 빈번하게 쟁점이 되는 항목은 특수관계법인 간 자금대여(업무무관가지 급금·인정이자)와 비상장주식·상표권 거래에 대한 부당행위계산부인입니다. 계열사 지원이나...",
       "url": "https://blog.naver.com/twolenscpa/224538795116",
       "image": "assets/img/v8/v8_02_taxbill5_excel.png",
       "author": "허세환 회계사·세무사"
@@ -164,7 +175,7 @@
       "badge": "월간 결산 · 세법",
       "updated": "2027.01.01",
       "title": "2027년 재산세·지방세 주요 변화 5가지, 부속토지 5% 상향부터 빈집 철거 감면·탄력세율 정비까지",
-      "summary": "\"재산세는 매년 구청에서 고지서가 나오면 그대로 내는 세금 아닌가요? 2027년에 재산세와 지방세 규정이 달라진다는데, 법인과 개인이 각각 무엇을 봐야 하나요?\" 재산세는 지자체가...",
+      "summary": "\"재산세는 매년 구청에서 고지서가 나오면 그대로 내는 세금 아닌가요? 2027년에 재산세와 지방세 규정이 달라진 다는데, 법인과 개인이 각각 무엇을 봐야 하나요?\" 재산세는 지자체가...",
       "url": "https://blog.naver.com/twolenscpa/224538793420",
       "image": "assets/img/v8/v8_02_taxbill5_excel.png",
       "author": "허세환 회계사·세무사"
@@ -255,17 +266,6 @@
       "summary": "\"몇천만 원 돌려받으려다가 구청 실사가 나오면 어떻게 하나요?\" 본원과 부속동을 여러 필지에 걸쳐 운영하는 기관에서 가장 먼저 나오는 걱정입니다. 저희도 복합단지를 볼 때 기대 환급액보다...",
       "url": "https://blog.naver.com/twolenscpa/224536214744",
       "image": "assets/img/v8/v8_03_clawback_excel.png",
-      "author": "허세환 · 이다니엘"
-    },
-    {
-      "log_no": "224536208108",
-      "cat": "property",
-      "badge": "재산세 · 취득세 경정",
-      "updated": "2026.12.30",
-      "title": "재산세·취득세 경정청구, 담당 주무관이 받아들이는 근거와 받아들이기 어려운 근거",
-      "summary": "\"판례가 있는데 왜 구청에서 바로 안 받아주나요?\" 경정청구를 접수한 뒤 가장 많이 듣는 질문입니다. 담당 주무관 입장에서는 이미 부과한 세금을 줄여 주는 결정이 나중에 상급기관 감사에서...",
-      "url": "https://blog.naver.com/twolenscpa/224536208108",
-      "image": "assets/img/v8/v8_04_law_art38.png",
       "author": "허세환 · 이다니엘"
     }
   ]

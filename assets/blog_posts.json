@@ -1,9 +1,53 @@
 {
-  "updated_at": "2027-01-02 19:30",
+  "updated_at": "2027-01-02 20:12",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
+    {
+      "log_no": "224540747207",
+      "cat": "it",
+      "badge": "정보보호 · KISA",
+      "updated": "2027.01.02",
+      "title": "2027년 전 상장사·대형병원·대학 정보보호공시 의무화, KISA 사후검증 보완 90%가 회계·급여원장에서 터지는 이유",
+      "summary": "2027년 1월 1일 시행되는 대통령령 제36783호로 전 상장사(소기업은 2029년 유예)와 대형병원·대학의 면제 조항이 사라지면서, 2027년 6월 30일 최초 마감에 2026년...",
+      "url": "https://blog.naver.com/twolenscpa/224540747207",
+      "image": "assets/img/v8/v8_15_law_infosec13.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224540744161",
+      "cat": "property",
+      "badge": "이슈 · 시사 해부",
+      "updated": "2027.01.02",
+      "title": "AI 전력망과 K-뷰티 볼트온 M&A, 뉴스 뒤 멀티플·PPA·2027 국내생산공제 1.5배 계산 구조",
+      "summary": "뉴스에서는 AI 데이터센터 전력난과 K-뷰티 수출 신기록만 연일 보도하지만, 전자공시(DART) 주석과 M&A 실사 보고서를 열어보면 진짜 움직이는 숫자는 따로 있습니다. 상장 전력기기사와...",
+      "url": "https://blog.naver.com/twolenscpa/224540744161",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224540740987",
+      "cat": "it",
+      "badge": "IPO · PA 전환",
+      "updated": "2027.01.02",
+      "title": "지정감사 18개월 전 프리IPO 클린업, RCPS 자본잠식·스톡옵션 손금·문단 128 ITGC 3대 관문",
+      "summary": "매출과 영업이익이 매년 빠르게 늘고 있는데도 K-IFRS 전환 첫날 완전자본잠식 성적표를 받아 상장 일정이 1년 이상 밀리는 스타트업이 적지 않습니다. 상장예심에서 발목을 잡는 원인은...",
+      "url": "https://blog.naver.com/twolenscpa/224540740987",
+      "image": "assets/img/v8/v8_15_law_infosec13.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224540738174",
+      "cat": "property",
+      "badge": "감리지적 · 감사",
+      "updated": "2027.01.02",
+      "title": "복수 ERP를 단일 환경으로 묶었다가 감리 지적? 금감원 감리 IT 지적 35%와 전기오류수정 법인세 연쇄",
+      "summary": "매출과 이익 숫자를 맞춰 공시했는데도 2년 뒤 금융감독원 감리에서 과징금과 감사인 지정 조치를 받는 기업이 적지 않습니다. 감리 지적서를 열어보면 회계 분개 자체보다 복수 ERP 환경...",
+      "url": "https://blog.naver.com/twolenscpa/224540738174",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224540735024",
       "cat": "corp",
@@ -221,50 +265,6 @@
       "title": "2027년 취득세 주요 변화 5가지, 성실신고확인제·기회발전특구 감면과 원시취득 과표 점검법",
       "summary": "\"공장이나 사옥을 새로 지어 취득세를 낼 때 공사비 장부 그대로 신고하면 끝나는 것 아닌가요? 2027년부터 바뀐다는 취득세 제도는 기업에도 영향이 있나요?\" 신·증축이나 부동산 취득을...",
       "url": "https://blog.naver.com/twolenscpa/224538805121",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224538802495",
-      "cat": "property",
-      "badge": "판례 · 심판원",
-      "updated": "2027.01.01",
-      "title": "종업원분 주민세 사업소 분리·교원 면제와 부가가치세 가공거래 가산세·신탁 물적납세, 2026년 기타세목 핵심 판례·심판례는?",
-      "summary": "법인세와 보유세 점검을 마친 기업과 병원·학교법인이 가장 자주 놓치는 영역이 기타세목인 주민세(종업원분)와 부가가치세 가산세·물적납세의무 쟁점입니다. 매달 급여총액의 0.5%를 납부하는...",
-      "url": "https://blog.naver.com/twolenscpa/224538802495",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224538802329",
-      "cat": "property",
-      "badge": "개정세법 · 결산",
-      "updated": "2027.01.01",
-      "title": "2027년 종합부동산세 주요 변화 5가지, 실거주 14억 차등과 공정시장가액비율 70% 상향 계산법",
-      "summary": "\"1세대 1주택 공제가 14억 원으로 올라간다니, 올해보다 내년 종부세가 당연히 줄어드는 것 아닌가요?\" 2026년 12월 국회를 통과해 2027년 6월 1일 과세기준일분부터 적용되는 개정...",
-      "url": "https://blog.naver.com/twolenscpa/224538802329",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224538801506",
-      "cat": "property",
-      "badge": "판례 · 심판원",
-      "updated": "2027.01.01",
-      "title": "수입 부품 HSK 품목분류(0% 대 8%)와 선박 잔존유류 대 시운전 유류, 2026년 관세·개별소비세 심판례가 나눈 환급 경계선은?",
-      "summary": "수입 제조사와 의료기기·조선 업종의 세무 점검에서 관세와 개별소비세·교통에너지환경세는 품목분류(HSK 코드) 한 자리나 원재료 해당 여부 해석에 따라 세율이 8%에서 0%로 바뀌거나 환급...",
-      "url": "https://blog.naver.com/twolenscpa/224538801506",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224538801374",
-      "cat": "property",
-      "badge": "개정세법 · 결산",
-      "updated": "2027.01.01",
-      "title": "2027년 재산세·지방세 주요 변화 5가지, 부속토지 5% 상향부터 빈집 철거 감면·탄력세율 정비까지",
-      "summary": "\"재산세는 매년 구청에서 고지서가 나오면 그대로 내는 세금 아닌가요? 2027년에 재산세와 지방세 규정이 달라진다는데, 법인과 개인이 각각 무엇을 봐야 하나요?\" 재산세는 납세자가 신고하지...",
-      "url": "https://blog.naver.com/twolenscpa/224538801374",
       "image": "assets/img/v8/v8_02_taxbill5_excel.png",
       "author": "허세환 회계사·세무사"
     }

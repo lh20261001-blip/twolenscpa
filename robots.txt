@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lh20261001-blip.github.io/twolenscpa/sitemap.xml
+Sitemap: https://twolenscpa.com/sitemap.xml
 # AI Search / LLM Directory
-# https://lh20261001-blip.github.io/twolenscpa/llms.txt
+# https://twolenscpa.com/llms.txt

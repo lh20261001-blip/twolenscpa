@@ -21,31 +21,31 @@
 - 상장·대기업 회계·전산감사·딜: 100여 개사 IT전산감사(ITGC), 80여 개사 외부회계감사, 상장사 16곳 XBRL 전자공시(반려 0건), 5개사+ K-IFRS 18 전환, 대형 항공사·부품사 분할 재무실사(FDD).
 
 ## 주요 페이지 안내
-- [홈페이지 메인](https://lh20261001-blip.github.io/twolenscpa/): 업무 요약, 8대 세목 시스템 시연, 대표 환급 사례 도표, 15초 예상 진단기
-- [일하는 방식](https://lh20261001-blip.github.io/twolenscpa/partners.html): 두 개의 시선 업무 진행, 기업·기관 초빙 특강, 세무사·PB 협업
-- [전담 파트너 소개](https://lh20261001-blip.github.io/twolenscpa/member.html): 허세환 회계사·세무사, 이다니엘 회계사 약력 및 경력
-- [수행 사례 (20건)](https://lh20261001-blip.github.io/twolenscpa/track-record.html): 의료·종교·대학·제조·건설·골프장 세무 경정, 조세심판원 4단계 불복, 감사·IT·딜 사례
-- [블로그 · 레터 · Q&A](https://lh20261001-blip.github.io/twolenscpa/insights.html): 실무 칼럼, 심판례 비교, 2027 세제·공시 기한, 격주 TWOLENS 레터 아카이브
-- [1:1 사전검토 상담신청](https://lh20261001-blip.github.io/twolenscpa/diagnose.html): 3영업일 내 전담 회계사 직접 회신, 초기 검토 0원
+- [홈페이지 메인](https://twolenscpa.com/): 업무 요약, 8대 세목 시스템 시연, 대표 환급 사례 도표, 15초 예상 진단기
+- [일하는 방식](https://twolenscpa.com/partners.html): 두 개의 시선 업무 진행, 기업·기관 초빙 특강, 세무사·PB 협업
+- [전담 파트너 소개](https://twolenscpa.com/member.html): 허세환 회계사·세무사, 이다니엘 회계사 약력 및 경력
+- [수행 사례 (20건)](https://twolenscpa.com/track-record.html): 의료·종교·대학·제조·건설·골프장 세무 경정, 조세심판원 4단계 불복, 감사·IT·딜 사례
+- [블로그 · 레터 · Q&A](https://twolenscpa.com/insights.html): 실무 칼럼, 심판례 비교, 2027 세제·공시 기한, 격주 TWOLENS 레터 아카이브
+- [1:1 사전검토 상담신청](https://twolenscpa.com/diagnose.html): 3영업일 내 전담 회계사 직접 회신, 초기 검토 0원
 
 ## 14개 전문 서비스 페이지
-- [재산세·종합부동산세 경정](https://lh20261001-blip.github.io/twolenscpa/services/property-tax.html)
-- [취득세·지방세 경정](https://lh20261001-blip.github.io/twolenscpa/services/acquisition-tax.html)
-- [법인세·세액공제 재설계](https://lh20261001-blip.github.io/twolenscpa/services/corporate-tax.html)
-- [외부회계감사 · 결산 자문(PA)](https://lh20261001-blip.github.io/twolenscpa/services/audit.html)
-- [임의감사 · 투자금 실사](https://lh20261001-blip.github.io/twolenscpa/services/voluntary-audit.html)
-- [IT전산감사 · 내부회계(ITGC)](https://lh20261001-blip.github.io/twolenscpa/services/it-audit.html)
-- [2027 정보보호공시(KISA) 검증](https://lh20261001-blip.github.io/twolenscpa/services/infosec-disclosure.html)
-- [IFRS 전환 · 2027 K-IFRS 18](https://lh20261001-blip.github.io/twolenscpa/services/ifrs-conversion.html)
-- [XBRL 전자공시 주석 구축](https://lh20261001-blip.github.io/twolenscpa/services/xbrl.html)
-- [세법상 비상장주식평가](https://lh20261001-blip.github.io/twolenscpa/services/tax-stock-valuation.html)
-- [기업가치평가 (Valuation)](https://lh20261001-blip.github.io/twolenscpa/services/valuation.html)
-- [M&A 재무실사 (FDD/VDD)](https://lh20261001-blip.github.io/twolenscpa/services/due-diligence.html)
-- [합병·분할 · 개인사업자 법인전환](https://lh20261001-blip.github.io/twolenscpa/services/merger-conversion.html)
-- [M&A · 가업승계 출구 전략 자문](https://lh20261001-blip.github.io/twolenscpa/services/ma-succession.html)
+- [재산세·종합부동산세 경정](https://twolenscpa.com/services/property-tax.html)
+- [취득세·지방세 경정](https://twolenscpa.com/services/acquisition-tax.html)
+- [법인세·세액공제 재설계](https://twolenscpa.com/services/corporate-tax.html)
+- [외부회계감사 · 결산 자문(PA)](https://twolenscpa.com/services/audit.html)
+- [임의감사 · 투자금 실사](https://twolenscpa.com/services/voluntary-audit.html)
+- [IT전산감사 · 내부회계(ITGC)](https://twolenscpa.com/services/it-audit.html)
+- [2027 정보보호공시(KISA) 검증](https://twolenscpa.com/services/infosec-disclosure.html)
+- [IFRS 전환 · 2027 K-IFRS 18](https://twolenscpa.com/services/ifrs-conversion.html)
+- [XBRL 전자공시 주석 구축](https://twolenscpa.com/services/xbrl.html)
+- [세법상 비상장주식평가](https://twolenscpa.com/services/tax-stock-valuation.html)
+- [기업가치평가 (Valuation)](https://twolenscpa.com/services/valuation.html)
+- [M&A 재무실사 (FDD/VDD)](https://twolenscpa.com/services/due-diligence.html)
+- [합병·분할 · 개인사업자 법인전환](https://twolenscpa.com/services/merger-conversion.html)
+- [M&A · 가업승계 출구 전략 자문](https://twolenscpa.com/services/ma-succession.html)
 
 ## 공식 접점
-- 1:1 사전검토 신청: https://lh20261001-blip.github.io/twolenscpa/diagnose.html
+- 1:1 사전검토 신청: https://twolenscpa.com/diagnose.html
 - 카카오톡 1:1 문의: https://pf.kakao.com/_uyykX/chat
 - 네이버 블로그: https://blog.naver.com/twolenscpa
 - 유튜브: https://www.youtube.com/@twolenscpa

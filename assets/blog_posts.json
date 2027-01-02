@@ -1,27 +1,16 @@
 {
-  "updated_at": "2027-01-02 08:23",
+  "updated_at": "2027-01-02 13:45",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
     {
-      "log_no": "224538935422",
-      "cat": "property",
-      "badge": "판례 · 실무 Q＆A",
-      "updated": "2027.01.02",
-      "title": "신축 공사비 중 외부 공공시설 비용과 대도시 본점 중과세, 2026년 심판례가 인정한 제외 범위와 기각된 유예기간 사유는?",
-      "summary": "법인이 사옥이나 공장, 공동주택을 신축·취득할 때 취득세 부담이 크게 늘어나는 지점은 세 곳입니다. 건축물 외부의 공공시설 공사비까지 취득세 과세표준에 일괄 포함해 신고한 경우, 수도권...",
-      "url": "https://blog.naver.com/twolenscpa/224538935422",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
       "log_no": "224539405839",
       "cat": "all",
       "badge": "공지 · 사전진단",
       "updated": "2027.01.01",
-      "title": "TWOLENS 자체 분석 시스템 시연 영상과 홈페이지·유튜브 공식 채널 안내",
-      "summary": "TWOLENS CPA & CTA는 세목별 자체 전산 분석 시스템을 통해 건축물·토지 공적장부, 전국 246개 지자 체 조례, 전자공시 원장을 먼저 대조한 뒤 고객사 요청자료를 과세내역서 등...",
+      "title": "TWOLENS 자체 분석 시스템 시연 영상 · 공식 홈페이지·유튜브·카카오톡 1:1 문의",
+      "summary": "TWOLENS CPA & CTA는 자체 전산 분석 시스템으로 건축물·토지 공적장부, 전국 246개 지자체 조례, 전자공시 원장을 먼저 대조합니다. 고객사 요청 자료를 과세내역서 등 1부로...",
       "url": "https://blog.naver.com/twolenscpa/224539405839",
       "image": "assets/img/v8/v8_16_notice_excel.png",
       "author": "TWOLENS CPA&CTA"
@@ -265,6 +254,17 @@
       "title": "2027년 재산세·지방세 주요 변화 5가지, 부속토지 5% 상향부터 빈집 철거 감면·탄력세율 정비까지",
       "summary": "\"재산세는 매년 구청에서 고지서가 나오면 그대로 내는 세금 아닌가요? 2027년에 재산세와 지방세 규정이 달라진다는데, 법인과 개인이 각각 무엇을 봐야 하나요?\" 재산세는 납세자가 신고하지...",
       "url": "https://blog.naver.com/twolenscpa/224538801374",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
+    {
+      "log_no": "224538800094",
+      "cat": "property",
+      "badge": "판례 · 실무 Q＆A",
+      "updated": "2027.01.01",
+      "title": "상속·증여세 과세관청 소급감정, 2026년 8월 대법원이 연달아 취소한 '가격변동의 특별한 사정' 기준은?",
+      "summary": "꼬마빌딩이나 비주거용 부동산을 기준시가(보충적 평가방법)로 상속·증여세 신고한 뒤, 세무조사 과정에서 국세청이 직접 감정평가기관에 소급감정을 의뢰해 거액의 세금을 추가 고지하는 사례가...",
+      "url": "https://blog.naver.com/twolenscpa/224538800094",
       "image": "assets/img/v8/v8_02_taxbill5_excel.png",
       "author": "허세환 회계사·세무사"
     }

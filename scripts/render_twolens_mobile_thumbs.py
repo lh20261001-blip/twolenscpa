@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-TWOLENS CPA & CTA 모바일 피드 가독성 대표 썸네일 생성기 (1200x750px, 16:10)
-- Pretendard + HTML/CSS + Playwright Chromium 정밀 렌더링
-- 상/하단 절제형 브랜드 컬러 바 + 은은한 TWOLENS 워터마크 + 2줄 대형 핵심 제목 + 1줄 서브라인
+TWOLENS CPA & CTA 모바일 피드 대표 썸네일 생성기 (1200x675px, 16:9)
+- 공식 로고(twolens_master_banner_v12.svg) 및 모션 지침서(90-8-2 딥 잉크 #0D1B2A · 무채색) 100% 일치
+- 상/하단 미드나잇 딥 잉크·그라파이트 바 + 공식 이중 렌즈(Vesica Piscis) 제도 워터마크 + 2줄 대형 Pretendard 제목
 - 단건 CLI 모드(--out) 및 일괄 배치 모드(--batch-json) 동시 지원
 """
 
@@ -17,29 +17,26 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+# 공식 TWOLENS 로고 & 영상 기조 팔레트 (twolens_master_banner_v12.svg / twolens_partner_emblem.svg)
 THEMES = {
     "precedent": {
-        "bar": "#051C2C",
-        "accent": "#1D5B8C",
-        "watermark": "rgba(5, 28, 44, 0.045)",
+        "bar": "#0D1B2A",      # 공식 로고 메인 미드나잇 딥 잉크
+        "accent": "#3B5168",   # 딥 슬레이트
         "tagline": "대법원 · 조세심판원 판례 정밀분석",
     },
     "reform": {
-        "bar": "#1E3A5F",
-        "accent": "#1F5E8E",
-        "watermark": "rgba(30, 58, 95, 0.045)",
+        "bar": "#1A2C40",      # 미드나잇 네이비 슬레이트
+        "accent": "#435A70",
         "tagline": "2027 개정세법 · 결산 실무 가이드",
     },
     "it_ifrs": {
-        "bar": "#1B4353",
-        "accent": "#1B6B7A",
-        "watermark": "rgba(27, 67, 83, 0.045)",
+        "bar": "#243547",      # 아키텍처럴 차콜 네이비
+        "accent": "#4A6075",
         "tagline": "IT전산감사 · K-IFRS 18 · XBRL",
     },
     "advisory": {
-        "bar": "#2B3A4A",
-        "accent": "#1D5B8C",
-        "watermark": "rgba(43, 58, 74, 0.045)",
+        "bar": "#303841",      # 공식 로고 렌즈 외곽 그라파이트
+        "accent": "#52657A",   # 공식 로고 보조 슬레이트
         "tagline": "두 개의 시선 · 세무·회계 실무 진단",
     },
 }
@@ -55,7 +52,6 @@ def build_html(
     theme = THEMES.get(theme_key, THEMES["precedent"])
     bar = theme["bar"]
     accent = theme["accent"]
-    wm = theme["watermark"]
     tagline = html.escape(tagline_override or theme["tagline"])
     e1 = html.escape(line1)
     e2 = html.escape(line2)
@@ -63,11 +59,11 @@ def build_html(
 
     max_len = max(len(line1), len(line2))
     if max_len <= 11:
-        title_px = 78
+        title_px = 84
     elif max_len <= 14:
-        title_px = 68
+        title_px = 74
     else:
-        title_px = 60
+        title_px = 64
 
     line2_html = f'<div class="title-line">{e2}</div>' if line2.strip() else ""
 
@@ -103,17 +99,17 @@ def build_html(
   }}
   html, body {{
     width: 1200px;
-    height: 750px;
+    height: 675px;
     overflow: hidden;
-    background: #F7F8FA;
+    background: #F5F6F8;
     font-family: 'PretendardLocal', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
   .card {{
     position: relative;
     width: 1200px;
-    height: 750px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+    height: 675px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F6F8 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -122,23 +118,27 @@ def build_html(
   }}
   .bar-top, .bar-bottom {{
     width: 100%;
-    height: 30px;
+    height: 32px;
     background: {bar};
     flex-shrink: 0;
   }}
-  .watermark {{
+  .bar-accent-line {{
+    width: 100%;
+    height: 3px;
+    background: #D2D7DD;
+    flex-shrink: 0;
+  }}
+  .lens-watermark {{
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -48%);
-    font-size: 208px;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    color: {wm};
-    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    width: 680px;
+    height: 440px;
     pointer-events: none;
     user-select: none;
     z-index: 1;
+    opacity: 0.42;
   }}
   .content {{
     position: relative;
@@ -149,66 +149,66 @@ def build_html(
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 40px 72px 46px 72px;
+    padding: 20px 64px 24px 64px;
     text-align: center;
   }}
   .brand-header {{
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 44px;
+    gap: 8px;
+    margin-bottom: 30px;
   }}
   .tagline-row {{
     display: flex;
     align-items: center;
-    gap: 16px;
-    color: #5C6B7A;
-    font-size: 21px;
-    font-weight: 500;
+    gap: 14px;
+    color: #52657A;
+    font-size: 20px;
+    font-weight: 600;
     letter-spacing: -0.01em;
   }}
   .tagline-line {{
-    width: 44px;
+    width: 40px;
     height: 1.5px;
-    background: #B8C4D0;
+    background: #C2C8D0;
   }}
   .brand-wordmark {{
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 10px;
   }}
   .brand-main {{
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: {bar};
+    letter-spacing: 0.16em;
+    color: #0D1B2A;
   }}
   .brand-sub {{
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    color: {accent};
+    letter-spacing: 0.14em;
+    color: #52657A;
   }}
   .title-block {{
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 42px;
+    gap: 8px;
+    margin-bottom: 28px;
   }}
   .title-line {{
     font-size: {title_px}px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.18;
     letter-spacing: -0.035em;
-    color: #141B24;
+    color: #0D1B2A;
     word-break: keep-all;
   }}
   .subtitle {{
     font-size: 30px;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     color: {accent};
     word-break: keep-all;
@@ -217,8 +217,21 @@ def build_html(
 </head>
 <body>
   <div class="card">
-    <div class="bar-top"></div>
-    <div class="watermark">TWOLENS</div>
+    <div style="width:100%;">
+      <div class="bar-top"></div>
+      <div class="bar-accent-line"></div>
+    </div>
+    <svg class="lens-watermark" viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="272" cy="220" r="146" fill="none" stroke="#C2C8D0" stroke-width="1.4"/>
+      <circle cx="408" cy="220" r="146" fill="none" stroke="#C2C8D0" stroke-width="1.4"/>
+      <line x1="340" y1="54" x2="340" y2="386" stroke="#B6BDC6" stroke-width="1.3"/>
+      <line x1="262" y1="220" x2="418" y2="220" stroke="#B6BDC6" stroke-width="1.3"/>
+      <line x1="178" y1="312" x2="144" y2="346" stroke="#B6BDC6" stroke-width="1.4"/>
+      <line x1="408" y1="44" x2="408" y2="86" stroke="#B6BDC6" stroke-width="1.4"/>
+      <line x1="502" y1="128" x2="536" y2="94" stroke="#B6BDC6" stroke-width="1.4"/>
+      <circle cx="272" cy="220" r="162" fill="none" stroke="#8C97A4" stroke-width="2.0"/>
+      <circle cx="408" cy="220" r="162" fill="none" stroke="#8C97A4" stroke-width="2.0"/>
+    </svg>
     <div class="content">
       <div class="brand-header">
         <div class="tagline-row">
@@ -237,7 +250,10 @@ def build_html(
       </div>
       <div class="subtitle">{esub}</div>
     </div>
-    <div class="bar-bottom"></div>
+    <div style="width:100%;">
+      <div class="bar-accent-line"></div>
+      <div class="bar-bottom"></div>
+    </div>
   </div>
 </body>
 </html>
@@ -255,7 +271,7 @@ def render_items(items: list[dict]) -> None:
                 exe = cand
                 break
         browser = p.chromium.launch(headless=True, executable_path=exe) if exe else p.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1200, "height": 750}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1200, "height": 675}, device_scale_factor=1)
         for item in items:
             out_path = Path(item["out"])
             out_path.parent.mkdir(parents=True, exist_ok=True)

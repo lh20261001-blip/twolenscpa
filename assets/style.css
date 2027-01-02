@@ -10979,3 +10979,100 @@ body.ms24 h3 {
     line-height: 1.55;
   }
 }
+
+/* ==========================================================================
+   v56: 조세심판원 4단계 직접 대리 프로세스 스트립 (.ms56-tribunal-flow)
+   ========================================================================== */
+.ms56-tribunal-box {
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  background: #F8FAFC;
+  border: 1px solid #D5DCE4;
+  border-top: 2px solid #051C2C;
+}
+
+.ms56-tribunal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ms56-tribunal-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: -0.01em;
+}
+
+.ms56-tribunal-note {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  padding: 2px 8px;
+}
+
+.ms56-tribunal-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ms56-step-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 11px 12px;
+  position: relative;
+}
+
+.ms56-step-num {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #051C2C;
+  padding: 2px 6px;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.ms56-step-card strong {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 4px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.ms56-step-card p {
+  margin: 0 !important;
+  font-size: 0.77rem !important;
+  line-height: 1.5 !important;
+  color: #475569 !important;
+  word-break: keep-all;
+}
+
+@media (max-width: 1024px) {
+  .ms56-tribunal-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ms56-tribunal-box {
+    padding: 12px;
+  }
+  .ms56-tribunal-flow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ms56-step-card {
+    padding: 10px 12px;
+  }
+}

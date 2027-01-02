@@ -1,9 +1,20 @@
 {
-  "updated_at": "2027-01-02 20:12",
+  "updated_at": "2027-01-02 20:37",
   "sync_source": "https://rss.blog.naver.com/twolenscpa.xml",
   "blog_home_url": "https://blog.naver.com/twolenscpa",
   "post_count": 24,
   "posts": [
+    {
+      "log_no": "224540793247",
+      "cat": "property",
+      "badge": "판례 · 심판원",
+      "updated": "2027.01.02",
+      "title": "외국법인 독점배급권·소프트웨어 지급액, 사용료 원천징수와 사업소득 비과세의 경계선은?",
+      "summary": "\"미국 제약사에 의약품 국내 독점판매배급권 대가를 송금하거나, 해외 공급사에 소프트웨어 유지보수료를 지급할 때마다 법인세 원천징수를 해야 하나요? 국내에 출원·등재되지 않은 외국 특허권...",
+      "url": "https://blog.naver.com/twolenscpa/224540793247",
+      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
+      "author": "허세환 회계사·세무사"
+    },
     {
       "log_no": "224540747207",
       "cat": "it",
@@ -254,17 +265,6 @@
       "title": "2027년 법인세 주요 변화 5가지, 자기주식 의제배당·국내생산공제·업무용승용차 한도까지",
       "summary": "\"2027년부터 법인세에서 자기주식 규정이 바뀐다는 얘기는 들었는데, 제조·중견기업 재무팀이 결산 전에 같이 챙겨야 할 개정 사항이 또 무엇인가요?\" 법인세는 한 조문만 바뀌어도...",
       "url": "https://blog.naver.com/twolenscpa/224538807161",
-      "image": "assets/img/v8/v8_02_taxbill5_excel.png",
-      "author": "허세환 회계사·세무사"
-    },
-    {
-      "log_no": "224538805121",
-      "cat": "property",
-      "badge": "개정세법 · 결산",
-      "updated": "2027.01.01",
-      "title": "2027년 취득세 주요 변화 5가지, 성실신고확인제·기회발전특구 감면과 원시취득 과표 점검법",
-      "summary": "\"공장이나 사옥을 새로 지어 취득세를 낼 때 공사비 장부 그대로 신고하면 끝나는 것 아닌가요? 2027년부터 바뀐다는 취득세 제도는 기업에도 영향이 있나요?\" 신·증축이나 부동산 취득을...",
-      "url": "https://blog.naver.com/twolenscpa/224538805121",
       "image": "assets/img/v8/v8_02_taxbill5_excel.png",
       "author": "허세환 회계사·세무사"
     }

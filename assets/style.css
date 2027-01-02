@@ -10457,3 +10457,525 @@ body.ms24 h3 {
     display: none;
   }
 }
+
+/* ==========================================================================
+   v55 Global Scannable Readability Overhaul (Web & Mobile)
+   1. Member Profile: 3-Metric Pill Strip + 1-Line Creds + Clean Career Blocks
+   2. Executive Brief: Airy Header, 3-Stat Strip, Zero-Cut Mobile Stacked Tables
+   3. Track Record: Crisp 2-Bullet Scannable Ledger Cells (Zero Dense Prose)
+   ========================================================================== */
+
+/* 1. Member Profile Scannable Architecture (member.html) */
+.ms55-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ms55-metric-box {
+  background: #F4F7FA;
+  border: 1px solid #DCE5F0;
+  border-top: 2px solid #051C2C;
+  padding: 11px 10px 10px;
+  text-align: center;
+}
+
+.ms55-metric-box strong {
+  display: block;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #051C2C;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms55-metric-box span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.ms55-cred-box {
+  background: #FAFAFA;
+  border: 1px solid #E5EAF0;
+  padding: 13px 16px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms55-cred-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ms55-cred-key {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1E4B7A;
+}
+
+.ms55-cred-val {
+  color: #111827;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.ms55-career-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ms55-career-block {
+  background: #FFFFFF;
+  border: 1px solid #E5EAF0;
+  border-left: 3px solid #051C2C;
+  padding: 12px 15px;
+}
+
+.ms55-career-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #051C2C;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+
+.ms55-career-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ms55-career-bullets li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.58;
+  word-break: keep-all;
+}
+
+.ms55-career-bullets li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 900;
+  color: #051C2C;
+}
+
+@media (max-width: 640px) {
+  .ms33-member-card {
+    padding: 24px 18px !important;
+  }
+  .ms33-member-head {
+    min-height: auto !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  .ms55-metric-strip {
+    gap: 6px;
+  }
+  .ms55-metric-box {
+    padding: 10px 6px 9px;
+  }
+  .ms55-metric-box strong {
+    font-size: 0.96rem;
+  }
+  .ms55-metric-box span {
+    font-size: 0.7rem;
+  }
+  .ms55-cred-box {
+    padding: 12px 13px;
+  }
+  .ms55-cred-item {
+    font-size: 0.84rem;
+  }
+  .ms55-career-block {
+    padding: 11px 13px;
+  }
+  .ms55-career-title {
+    font-size: 0.89rem;
+  }
+  .ms55-career-bullets li {
+    font-size: 0.83rem;
+  }
+}
+
+/* 2. Executive Brief Scannable Overhaul (executive-brief.html) */
+.ms55-brief-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #051C2C;
+}
+
+.ms55-brief-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1E4B7A;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.ms55-brief-header h1 {
+  font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+  font-weight: 800;
+  color: #051C2C;
+  line-height: 1.32;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.ms55-brief-meta {
+  text-align: right;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+
+.ms55-brief-meta strong {
+  color: #051C2C;
+}
+
+.ms55-brief-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.ms55-brief-kpi {
+  background: #F4F7FA;
+  border: 1px solid #D8E2EE;
+  border-top: 2.5px solid #051C2C;
+  padding: 11px 14px;
+}
+
+.ms55-brief-kpi span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.ms55-brief-kpi strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #051C2C;
+  line-height: 1.35;
+}
+
+.ms55-brief-callout {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #051C2C;
+  padding: 14px 16px;
+  margin: 0 0 22px;
+}
+
+.ms55-brief-callout strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #051C2C;
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.ms55-brief-callout p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #334155;
+  line-height: 1.64;
+  word-break: keep-all;
+}
+
+.ms55-brief-sec-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #051C2C;
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ms55-brief-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+
+.ms55-brief-prin-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 12px 14px;
+}
+
+.ms55-brief-prin-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #051C2C;
+  margin-bottom: 5px;
+}
+
+.ms55-brief-prin-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #334155;
+  line-height: 1.58;
+  word-break: keep-all;
+}
+
+.ms55-brief-partners {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ms55-brief-pcard {
+  background: #FFFFFF;
+  border: 1px solid #DCE4EE;
+  border-top: 2.5px solid #051C2C;
+  padding: 16px 18px;
+}
+
+.ms55-brief-phead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #EAEFF4;
+}
+
+.ms55-brief-phead img {
+  width: 44px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.ms55-brief-phead strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #051C2C;
+  line-height: 1.3;
+}
+
+.ms55-brief-phead span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.ms55-brief-plist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ms55-brief-plist li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 0.82rem;
+  color: #26303D;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.ms55-brief-plist li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  font-weight: 900;
+  color: #051C2C;
+}
+
+@media screen and (max-width: 760px) {
+  .brief-toolbar {
+    padding: 12px 0;
+  }
+  .brief-toolbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .brief-sheet {
+    margin: 14px 12px 32px !important;
+    padding: 22px 16px !important;
+  }
+  .ms55-brief-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  .ms55-brief-meta {
+    text-align: left;
+    font-size: 0.8rem;
+    background: #F8FAFC;
+    border: 1px solid #E5EAF0;
+    padding: 9px 12px;
+    width: 100%;
+  }
+  .ms55-brief-kpi-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ms55-brief-kpi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 13px;
+  }
+  .ms55-brief-kpi span {
+    margin-bottom: 0;
+  }
+  .ms55-brief-principles,
+  .ms55-brief-partners {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Responsive Mobile Stacked Cards for All Tables (Zero Column Clipping) */
+@media screen and (max-width: 760px) {
+  .table-wrap {
+    overflow: visible !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  table.ms55-resp-table,
+  table.ms55-resp-table tbody,
+  table.ms55-resp-table tr,
+  table.ms55-resp-table td {
+    display: block !important;
+    width: 100% !important;
+  }
+  table.ms55-resp-table {
+    border: none !important;
+  }
+  table.ms55-resp-table thead {
+    display: none !important;
+  }
+  table.ms55-resp-table tr {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EE !important;
+    border-top: 2.5px solid #051C2C !important;
+    padding: 13px 14px !important;
+    margin-bottom: 11px !important;
+  }
+  table.ms55-resp-table td {
+    border: none !important;
+    border-bottom: 1px dashed #EAEFF4 !important;
+    padding: 7px 0 !important;
+    text-align: left !important;
+    font-size: 0.85rem !important;
+    line-height: 1.56 !important;
+    word-break: keep-all !important;
+  }
+  table.ms55-resp-table td:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+  table.ms55-resp-table td:first-child {
+    padding-top: 0 !important;
+    padding-bottom: 9px !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    font-size: 0.92rem !important;
+    color: #051C2C !important;
+  }
+  table.ms55-resp-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1E4B7A;
+    margin-bottom: 2px;
+    letter-spacing: 0.01em;
+  }
+  table.ms55-resp-table td:first-child[data-label]::before {
+    color: #64748B;
+  }
+}
+
+/* 4. Track Record 3-Second Scannable Bullet Cells (track-record.html) */
+.ms55-cell-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ms55-cell-bullets li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 0.84rem;
+  color: #26303D;
+  line-height: 1.58;
+  word-break: keep-all;
+}
+
+.ms55-cell-bullets li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 900;
+  color: #051C2C;
+}
+
+.ms55-cell-bullets li strong {
+  color: #051C2C;
+  font-weight: 700;
+}
+
+.ms24-review-row.ms54-case-card .ms24-review-body > p {
+  font-size: 0.9rem !important;
+  line-height: 1.66 !important;
+  color: #374151 !important;
+  margin: 0 0 12px !important;
+}
+
+@media (max-width: 760px) {
+  .ms54-ledger-grid {
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .ms54-ledger-cell {
+    padding: 11px 12px;
+  }
+  .ms55-cell-bullets li {
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+}

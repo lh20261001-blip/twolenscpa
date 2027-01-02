@@ -1,0 +1,51 @@
+# TWOLENS CPA & CTA (투렌즈 회계사·세무사)
+
+> 회계와 세무, 두 개의 시선으로 세무 경정부터 조세심판원 불복, 외부회계감사, IT전산감사·정보보호공시, M&A·가업승계까지 직접 수행하는 前 삼정회계법인(KPMG) 10·12년차 회계사·세무사 팀입니다. (현대회계법인 소속)
+
+## 전담 파트너
+- **허세환 회계사·세무사 (CPA · CTA)**: 前 삼정회계법인(KPMG) 10년차 부장, KPMG 전산감사·대표강사, 세목별 자체 정밀분석 시스템 구축, 보유세·취득세·법인세 경정 및 조세심판원 불복 대리, IT전산감사·2027 정보보호공시(KISA) 총괄.
+- **이다니엘 회계사 (CPA)**: 前 삼정회계법인(KPMG) 12년차 이사, KPMG XBRL 법인 대표 TF팀·대표강사, 상장·대기업 80여 개사 외부회계감사·지정감사(PA)·K-IFRS 18 전환, 대기업 M&A 분할 재무실사(FDD), 조세진단 독립 교차감리 총괄.
+
+## 핵심 차별점
+1. **세무와 회계감사의 동시 검증**: 환급 가능 금액만 앞세우지 않고, 현장실사 역추징 위험과 기말 외부감사 주석 충돌을 청구 전에 먼저 가려내어 실제 손에 남는 세후 금액만 설계합니다.
+2. **세목별 자체 분석 시스템과 서류 1부 검토**: 공적 대장과 전국 246개 지자체 감면조례를 자체 시스템으로 먼저 대조해 실무팀의 초기 요청 서류를 핵심 1부(최근 1개년 과세내역서 또는 세무조정계산서 핵심 서식)로 줄이고 3영업일 내 1차 검토 결과를 회신합니다.
+3. **관할청 소명부터 조세심판원 4단계 직접 대리**: 관할 지자체나 세무서가 감사 부담으로 직권 감액을 보류하더라도 외부에 넘기지 않고 90일 내 심판청구서 접수, 처분청 답변서 반박 항변서, 조세심판관회의 의견진술, 인용 결정 후 3개월 내 종합부동산세 후발적 경정청구까지 직접 수행합니다.
+
+## 주요 비식별 수행 실적
+- 대형 의료재단·종합병원 그룹: 6개+ 관할청 대면 소명으로 총 34.9억 원 환급, 연간 보유세 9억→2억(−78%) 감액.
+- 동일 의료그룹 관계사 조세심판원 불복 대리: 관할청 직권 감액 보류 부속주차장 필지에 대해 90일 내 심판청구 접수 및 4단계 직접 대리(재산세·종부세 연동 별도 상한 약 2.08억).
+- 광역·경남권 종교유지재단 2곳: 12개 관할청 원리금 약 11.4억 확정, 추징 우려 12.7억 구간 사전 제외, 연간 3.1억 장래 절감.
+- 11개 병원 운영 의료재단 그룹: 4개 과세주체 129필지 점검으로 21.7억 원 역추징 위험 사전 차단 및 향후 5년 17.3억 절세 설계.
+- 부산·울산권 사립대학: 연간 11.6억 실물 고지서 대조로 무위험 4.27억 확정 및 신축 교사 취득세 4.87억 절세.
+- 유가증권 상장 제조사·중견 제조사: 공장 보유세 약 6.1억 소명, 법인세 공제 순서 재설계로 실수령 +15.0억 순증, 지급명세서 552건 대조 세후 효익 5.47억 확정.
+- 상장·대기업 회계·전산감사·딜: 100여 개사 IT전산감사(ITGC), 80여 개사 외부회계감사, 상장사 16곳 XBRL 전자공시(반려 0건), 5개사+ K-IFRS 18 전환, 대형 항공사·부품사 분할 재무실사(FDD).
+
+## 주요 페이지 안내
+- [홈페이지 메인](https://lh20261001-blip.github.io/twolenscpa/): 업무 요약, 8대 세목 시스템 시연, 대표 환급 사례 도표, 15초 예상 진단기
+- [일하는 방식](https://lh20261001-blip.github.io/twolenscpa/partners.html): 두 개의 시선 업무 진행, 기업·기관 초빙 특강, 세무사·PB 협업
+- [전담 파트너 소개](https://lh20261001-blip.github.io/twolenscpa/member.html): 허세환 회계사·세무사, 이다니엘 회계사 약력 및 경력
+- [수행 사례 (20건)](https://lh20261001-blip.github.io/twolenscpa/track-record.html): 의료·종교·대학·제조·건설·골프장 세무 경정, 조세심판원 4단계 불복, 감사·IT·딜 사례
+- [블로그 · 레터 · Q&A](https://lh20261001-blip.github.io/twolenscpa/insights.html): 실무 칼럼, 심판례 비교, 2027 세제·공시 기한, 격주 TWOLENS 레터 아카이브
+- [1:1 사전검토 상담신청](https://lh20261001-blip.github.io/twolenscpa/diagnose.html): 3영업일 내 전담 회계사 직접 회신, 초기 검토 0원
+
+## 14개 전문 서비스 페이지
+- [재산세·종합부동산세 경정](https://lh20261001-blip.github.io/twolenscpa/services/property-tax.html)
+- [취득세·지방세 경정](https://lh20261001-blip.github.io/twolenscpa/services/acquisition-tax.html)
+- [법인세·세액공제 재설계](https://lh20261001-blip.github.io/twolenscpa/services/corporate-tax.html)
+- [외부회계감사 · 결산 자문(PA)](https://lh20261001-blip.github.io/twolenscpa/services/audit.html)
+- [임의감사 · 투자금 실사](https://lh20261001-blip.github.io/twolenscpa/services/voluntary-audit.html)
+- [IT전산감사 · 내부회계(ITGC)](https://lh20261001-blip.github.io/twolenscpa/services/it-audit.html)
+- [2027 정보보호공시(KISA) 검증](https://lh20261001-blip.github.io/twolenscpa/services/infosec-disclosure.html)
+- [IFRS 전환 · 2027 K-IFRS 18](https://lh20261001-blip.github.io/twolenscpa/services/ifrs-conversion.html)
+- [XBRL 전자공시 주석 구축](https://lh20261001-blip.github.io/twolenscpa/services/xbrl.html)
+- [세법상 비상장주식평가](https://lh20261001-blip.github.io/twolenscpa/services/tax-stock-valuation.html)
+- [기업가치평가 (Valuation)](https://lh20261001-blip.github.io/twolenscpa/services/valuation.html)
+- [M&A 재무실사 (FDD/VDD)](https://lh20261001-blip.github.io/twolenscpa/services/due-diligence.html)
+- [합병·분할 · 개인사업자 법인전환](https://lh20261001-blip.github.io/twolenscpa/services/merger-conversion.html)
+- [M&A · 가업승계 출구 전략 자문](https://lh20261001-blip.github.io/twolenscpa/services/ma-succession.html)
+
+## 공식 접점
+- 1:1 사전검토 신청: https://lh20261001-blip.github.io/twolenscpa/diagnose.html
+- 카카오톡 1:1 문의: https://pf.kakao.com/_uyykX/chat
+- 네이버 블로그: https://blog.naver.com/twolenscpa
+- 유튜브: https://www.youtube.com/@twolenscpa

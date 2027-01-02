@@ -11148,3 +11148,523 @@ body.ms24 h3 {
     font-size: 0.8rem;
   }
 }
+
+/* ==========================================================================
+   v58: 고객 친화·탈AI 에디토리얼 전면 개편 (Hero 슬림 탭 · 4칸 입구 · 사례 아코디언 · 상담 2컬럼)
+   ========================================================================== */
+
+/* 1. Hero 슬림 1줄 가로 스크롤 탭 + 모바일 첫 화면 영상 노출 */
+.ms37-hero-grid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.ms37-hero-stage {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.ms58-hero-h1 {
+  font-size: clamp(2.05rem, 3.2vw, 2.85rem) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.03em !important;
+  margin: 0 0 18px !important;
+}
+
+.ms58-slim-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+  padding: 2px 2px 6px !important;
+  margin-bottom: 8px !important;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ms58-slim-tabs .ms40-tax-tab {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 7px 13px !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap !important;
+}
+
+.ms58-stage-foot {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 2. 메인 첫 화면 직하단 "어떤 고민으로 오셨나요?" 4칸 빠른 입구 */
+.ms58-entry-sec {
+  background: #FFFFFF;
+  padding: 56px 0 44px;
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.ms58-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ms58-entry-head h2 {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.025em;
+}
+
+.ms58-entry-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #595959;
+}
+
+.ms58-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ms58-entry-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-top: 2px solid #051C2C;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ms58-entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(5, 28, 44, 0.08);
+  border-color: #051C2C;
+}
+
+.ms58-entry-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #051C2C;
+  margin-bottom: 8px;
+}
+
+.ms58-entry-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.ms58-entry-card p {
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #525252;
+  word-break: keep-all;
+}
+
+.ms58-entry-go {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #051C2C;
+}
+
+/* 3. 수행 사례(track-record.html) 탈AI 에디토리얼 행 + 접기/펼치기 아코디언 */
+.ms58-case-row {
+  display: grid;
+  grid-template-columns: 272px 1fr;
+  gap: 36px;
+  padding: 34px 0;
+  border-bottom: 1px solid #E5E7EB;
+  align-items: start;
+}
+
+.ms58-case-row.ms57-linked-card {
+  background: #FAFBFD;
+  border-left: 3px solid #94A3B8;
+  border-top: 1px dashed #CBD5E1;
+  padding: 32px 22px 32px 26px !important;
+  margin-top: -1px;
+}
+
+.ms58-case-row.ms26-case-highlight {
+  background: #F4F8FC;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  margin-left: -20px;
+  margin-right: -20px;
+  border-left: 3px solid #051C2C;
+}
+
+.ms58-case-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms58-case-cat {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #52606D;
+  letter-spacing: -0.01em;
+}
+
+.ms58-case-figure {
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: #051C2C;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  margin: 2px 0;
+  word-break: keep-all;
+}
+
+.ms58-case-subfig {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.ms58-case-meta {
+  display: inline-block;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+  font-size: 0.82rem;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.ms58-case-main h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.ms58-case-summary {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: #334155;
+  word-break: keep-all;
+}
+
+.ms58-details {
+  margin-top: 8px;
+}
+
+.ms58-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #051C2C;
+  padding: 7px 14px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ms58-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ms58-details > summary::after {
+  content: "∨";
+  font-size: 0.78rem;
+  transition: transform 0.18s ease;
+}
+
+.ms58-details[open] > summary {
+  background: #051C2C;
+  color: #FFFFFF;
+  border-color: #051C2C;
+}
+
+.ms58-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.ms58-spec-list {
+  margin: 14px 0 0;
+  border-top: 1.5px solid #051C2C;
+  border-bottom: 1px solid #CBD5E1;
+  background: #FFFFFF;
+}
+
+.ms58-spec-row {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 16px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #EAECEF;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: #262626;
+}
+
+.ms58-spec-row:last-child {
+  border-bottom: none;
+}
+
+.ms58-spec-row dt {
+  font-weight: 700;
+  color: #051C2C;
+  font-size: 0.85rem;
+}
+
+.ms58-spec-row dd {
+  margin: 0;
+  word-break: keep-all;
+}
+
+.ms58-spec-row.shield {
+  background: #F8FAFC;
+}
+
+/* 4. 상담신청(diagnose.html) 2컬럼 안심 레이아웃 */
+.ms58-consult-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 124px 24px 104px;
+}
+
+.ms58-consult-head {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.ms58-consult-head h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.ms58-consult-head p {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #525252;
+  line-height: 1.7;
+}
+
+.ms58-consult-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.ms58-consult-aside {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ms58-reassure-box {
+  background: #F8FAFC;
+  border: 1px solid #DCE3EC;
+  border-top: 2px solid #051C2C;
+  padding: 22px 22px;
+}
+
+.ms58-reassure-box h2 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #051C2C;
+}
+
+.ms58-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ms58-step-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.ms58-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #051C2C;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.ms58-sample-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.ms58-sample-list li {
+  margin-bottom: 6px;
+}
+
+.ms58-kakao-card {
+  background: #051C2C;
+  color: #FFFFFF;
+  padding: 22px;
+}
+
+.ms58-kakao-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: #FFFFFF;
+}
+
+.ms58-kakao-card p {
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ms58-kakao-card a.ms58-kakao-btn {
+  display: block;
+  text-align: center;
+  background: #FFFFFF;
+  color: #051C2C;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+
+.ms58-kakao-card .ms58-direct-mail {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ms58-kakao-card .ms58-direct-mail a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* 반응형 브레이크포인트 및 모바일 최소 폰트 13.5px 보장 */
+@media (max-width: 1024px) {
+  .ms58-entry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ms58-case-row {
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+  }
+  .ms58-consult-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .ms58-consult-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .ms58-hero-h1 {
+    font-size: 1.72rem !important;
+    line-height: 1.32 !important;
+  }
+  .ms37-hero {
+    padding-top: 96px !important;
+    padding-bottom: 48px !important;
+  }
+  .ms58-entry-sec {
+    padding: 40px 0 34px;
+  }
+  .ms58-entry-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ms58-entry-card {
+    padding: 18px 18px;
+  }
+  .ms58-case-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px 0;
+  }
+  .ms58-case-row.ms57-linked-card {
+    padding: 22px 14px 22px 16px !important;
+  }
+  .ms58-case-row.ms26-case-highlight {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .ms58-case-figure {
+    font-size: 1.3rem;
+  }
+  .ms58-case-cat,
+  .ms58-case-subfig,
+  .ms58-case-meta,
+  .ms58-spec-row,
+  .ms58-spec-row dt,
+  .ms56-step-card p,
+  .ms56-tribunal-note,
+  .ms57-linked-badge {
+    font-size: 0.845rem !important;
+  }
+  .ms58-spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 11px 12px;
+  }
+  .ms58-consult-wrap {
+    padding: 100px 18px 72px;
+  }
+}

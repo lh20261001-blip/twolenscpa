@@ -837,7 +837,7 @@
     return { renderPage: renderPage, perPage: perPage };
   }
 
-  const casePager = setupPagination('trIndustryTrack', 'trPagination', 8);
+  const casePager = setupPagination('trIndustryTrack', 'trPagination', 10);
   const insightPager = setupPagination('insightsCardTrack', 'insightsPagination', 6);
 
   // 6-D. 상담신청 페이지 5열 가로 칩 선택기 ([data-contact-chip])
@@ -1591,10 +1591,12 @@
     if (cLbl) cLbl.textContent = '조회된 수행 사례: ' + allRows.length + '건';
     const idx = allRows.indexOf(targetRow);
     if (idx !== -1 && casePager) {
-      const pp = casePager.perPage || 8;
+      const pp = casePager.perPage || 10;
       const targetPage = Math.floor(idx / pp) + 1;
       casePager.renderPage(targetPage);
     }
+    const targetDetails = targetRow.querySelector('details.ms58-details');
+    if (targetDetails) targetDetails.open = true;
     allRows.forEach(function (r) { r.classList.remove('ms26-case-highlight'); });
     targetRow.classList.add('ms26-case-highlight');
     setTimeout(function () {
